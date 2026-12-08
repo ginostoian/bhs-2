@@ -16,6 +16,9 @@ import Invoice from "@/models/Invoice";
 import Quote from "@/models/Quote";
 import { formatDistanceToNow } from "date-fns";
 import Link from "next/link";
+import { countNewEnquiries } from "@/libs/adminInbox";
+import { CashFlowChart, StageBars } from "@/components/admin/charts";
+import { CRM_STAGES } from "@/libs/crmStages";
 import {
   Badge,
   LinkButton,
@@ -231,6 +234,62 @@ export default async function AdminDashboardPage() {
     getProjectAttention(now),
   ]);
 
+  const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+  const threeMonthsAhead = new Date(now.getFullYear(), now.getMonth() + 3, 1);
+  const ninetyDaysAgo = new Date(now.getTime() - 90 * 86400000);
+  const [newEnquiries, stageAgg, paidPayments, paidInvoices, upcoming, closed90, projectProgress] =
+    await Promise.all([
+      countNewEnquiries().catch(() => 0),
+      Lead.aggregate([
+        { $match: { isActive: true, isArchived: false, stage: OPEN_STAGES } },
+        { $group: { _id: "$stage", count: { $sum: 1 }, value: { $sum: { $ifNull: ["$value", 0] } } } },
+      ]),
+      Payment.find({ status: "Paid", updatedAt: { $gte: sixMonthsAgo } }).select("amount updatedAt").lean(),
+      Invoice.find({ status: "paid", paymentDate: { $gte: sixMonthsAgo } }).select("total paymentDate").lean(),
+      Payment.find({ status: { $ne: "Paid" }, dueDate: { $gte: new Date(now.getFullYear(), now.getMonth(), 1), $lt: threeMonthsAhead } })
+        .select("amount dueDate")
+        .lean(),
+      Lead.aggregate([
+        { $match: { stage: { $in: ["Won", "Lost"] }, updatedAt: { $gte: ninetyDaysAgo } } },
+        { $group: { _id: "$stage", count: { $sum: 1 }, value: { $sum: { $ifNull: ["$value", 0] } } } },
+      ]),
+      Project.find({ status: "On Going" }).select("name progress projectedFinishDate").lean(),
+    ]);
+
+  // Cash flow: 6 months collected (paid payment stages + paid invoices), then
+  // the current month onwards from the payment plans still to be paid.
+  const monthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
+  const months = [];
+  for (let i = -5; i <= 2; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    months.push({ key: monthKey(d), label: d.toLocaleDateString("en-GB", { month: "short" }), value: 0, expected: 0, past: i < 0, current: i === 0 });
+  }
+  const byMonth = Object.fromEntries(months.map((m) => [m.key, m]));
+  for (const p of paidPayments) { const m = byMonth[monthKey(new Date(p.updatedAt))]; if (m) m.value += p.amount || 0; }
+  for (const i of paidInvoices) { const m = byMonth[monthKey(new Date(i.paymentDate))]; if (m) m.value += i.total || 0; }
+  for (const p of upcoming) { const m = byMonth[monthKey(new Date(p.dueDate))]; if (m) m.expected += p.amount || 0; }
+  const cashData = months.flatMap((m) =>
+    m.past
+      ? [{ label: m.label, value: m.value }]
+      : m.current
+        ? [{ label: m.label, value: m.value, detail: "collected so far" }, { label: `${m.label} due`, value: m.expected, forecast: true, detail: "still to collect" }]
+        : [{ label: m.label, value: m.expected, forecast: true }],
+  );
+  const collected6 = months.filter((m) => m.past || m.current).reduce((sum, m) => sum + m.value, 0);
+  const expected3 = months.filter((m) => !m.past).reduce((sum, m) => sum + m.expected, 0);
+
+  const stageMap = Object.fromEntries(stageAgg.map((r) => [r._id, r]));
+  const stageRows = CRM_STAGES.filter((st) => !["Won", "Lost"].includes(st)).map((st) => ({
+    label: st,
+    count: stageMap[st]?.count || 0,
+    value: stageMap[st]?.value || 0,
+  }));
+  const pipelineValue = stageRows.reduce((sum, r) => sum + r.value, 0);
+  const won90 = closed90.find((r) => r._id === "Won") || { count: 0, value: 0 };
+  const lost90 = closed90.find((r) => r._id === "Lost") || { count: 0, value: 0 };
+  const winRate = won90.count + lost90.count ? won90.count / (won90.count + lost90.count) : null;
+  const progressById = Object.fromEntries(projectProgress.map((p) => [String(p._id), p]));
+
   const gross = (q) => (q.total || 0) * (1 + (q.pricing?.vatRate ?? 20) / 100);
   const awaitingValue = awaitingQuotes.reduce((s, q) => s + gross(q), 0);
   const overdueInvoiceTotal = overdueInvoices.reduce(
@@ -249,6 +308,16 @@ export default async function AdminDashboardPage() {
 
   // One prioritised list of things to do today
   const attention = [
+    ...(newEnquiries
+      ? [{
+          key: "inbox",
+          tone: "clay",
+          label: "New enquiries",
+          title: `${newEnquiries} website enquir${newEnquiries === 1 ? "y" : "ies"} waiting for a reply`,
+          meta: "Contact forms, renovation forms and calculator estimates",
+          href: "/admin/inbox",
+        }]
+      : []),
     ...overdueInvoices.slice(0, 4).map((i) => ({
       key: `inv-${i._id}`,
       tone: "bad",
@@ -310,7 +379,14 @@ export default async function AdminDashboardPage() {
         }
       />
 
-      <StatGrid columns={5}>
+      <StatGrid columns={6}>
+        <Stat
+          label="New enquiries"
+          value={newEnquiries}
+          hint="Waiting for a first reply"
+          tone={newEnquiries ? "clay" : "good"}
+          href="/admin/inbox"
+        />
         <Stat
           label="Open leads"
           value={openLeads}
@@ -358,6 +434,33 @@ export default async function AdminDashboardPage() {
         />
       </StatGrid>
 
+      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <Panel
+          title="Cash flow"
+          description={`${formatMoney(collected6)} collected in 6 months · ${formatMoney(expected3)} still due by ${threeMonthsAhead.toLocaleDateString("en-GB", { month: "long" })}`}
+          actions={<LinkButton href="/admin/payments" size="sm" variant="ghost">Payment plans</LinkButton>}
+        >
+          <CashFlowChart data={cashData} title="Cash collected and expected by month" />
+        </Panel>
+        <Panel
+          title="Sales pipeline"
+          description={`${compactCurrency(pipelineValue)} open · ${winRate === null ? "no deals closed" : `${Math.round(winRate * 100)}% win rate`} in the last 90 days`}
+          actions={<LinkButton href="/admin/crm" size="sm" variant="ghost">Open board</LinkButton>}
+        >
+          <StageBars rows={stageRows} />
+          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#EFEBE3] pt-3 text-[12.5px]">
+            <div>
+              <p className="text-[#7A807B]">Won · 90 days</p>
+              <p className="mt-0.5 font-semibold tabular-nums">{won90.count} · {compactCurrency(won90.value)}</p>
+            </div>
+            <div>
+              <p className="text-[#7A807B]">Lost · 90 days</p>
+              <p className="mt-0.5 font-semibold tabular-nums">{lost90.count} · {compactCurrency(lost90.value)}</p>
+            </div>
+          </div>
+        </Panel>
+      </div>
+
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-4">
           <Panel
@@ -370,7 +473,7 @@ export default async function AdminDashboardPage() {
                 All clear — nothing urgent right now.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDE9E0]">
+              <ul className="divide-y divide-[#F1EDE6]">
                 {attention.map((item) => (
                   <li key={item.key}>
                     <Link
@@ -413,7 +516,7 @@ export default async function AdminDashboardPage() {
                 No projects on site.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDE9E0]">
+              <ul className="divide-y divide-[#F1EDE6]">
                 {projectAttention.slice(0, 8).map((row) => {
                   const flags = [
                     row.finishLate && ["bad", "Finish date passed"],
@@ -439,9 +542,18 @@ export default async function AdminDashboardPage() {
                           <span className="block truncate text-sm font-medium">
                             {row.project.name}
                           </span>
-                          <span className="text-xs text-[#7A807B]">
+                          <span className="flex items-center gap-2 text-xs text-[#7A807B]">
                             {row.project.projectManager?.name ||
                               "No project manager"}
+                            <span className="inline-flex items-center gap-1.5">
+                              <span className="h-1 w-16 overflow-hidden rounded-full bg-[#EFEBE3]">
+                                <span
+                                  className="block h-full rounded-full bg-[#4D5B4B]"
+                                  style={{ width: `${Math.min(100, progressById[String(row.project._id)]?.progress || 0)}%` }}
+                                />
+                              </span>
+                              <span className="tabular-nums">{Math.round(progressById[String(row.project._id)]?.progress || 0)}%</span>
+                            </span>
                           </span>
                         </span>
                         <span className="flex flex-wrap gap-1.5 sm:justify-end">
@@ -480,7 +592,7 @@ export default async function AdminDashboardPage() {
                 No payment stages due in the next 7 days.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDE9E0]">
+              <ul className="divide-y divide-[#F1EDE6]">
                 {dueThisWeek.slice(0, 6).map((p) => (
                   <li key={String(p._id)}>
                     <Link
@@ -516,7 +628,7 @@ export default async function AdminDashboardPage() {
                 No open tasks assigned to you.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDE9E0]">
+              <ul className="divide-y divide-[#F1EDE6]">
                 {myTasks.map((task) => {
                   const overdue = task.dueDate && new Date(task.dueDate) < now;
                   return (
@@ -574,7 +686,7 @@ export default async function AdminDashboardPage() {
                 No activity logged this week.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDE9E0]">
+              <ul className="divide-y divide-[#F1EDE6]">
                 {recentActivities.map((a) => (
                   <li key={String(a._id)}>
                     <Link

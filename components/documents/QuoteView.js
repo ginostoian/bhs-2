@@ -228,6 +228,44 @@ export default function QuoteView({ quote, toolbarProps, hideToolbar }) {
         )}
       </TotalsBox>
 
+      {(quote.paymentTerms?.milestones || []).length > 0 && (
+        <>
+          <SectionTitle eyebrow="When you pay" title="Payment schedule" />
+          <div className="overflow-hidden rounded border border-[#D8D2C6] bg-white">
+            {(() => {
+              const stages = quote.paymentTerms.milestones;
+              let allocated = 0;
+              return stages.map((stage, index) => {
+                const last = index === stages.length - 1;
+                const amount = last
+                  ? Math.round((totals.total - allocated) * 100) / 100
+                  : Math.round(totals.total * (Number(stage.percentage) || 0)) / 100;
+                allocated += amount;
+                return (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between gap-4 border-b border-[#EDE9E0] px-4 py-3 text-sm last:border-b-0"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-medium text-[#202925]">
+                        {index + 1}. {stage.description}
+                      </p>
+                      {stage.trigger && (
+                        <p className="text-xs text-[#7A807B]">{stage.trigger}</p>
+                      )}
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="font-semibold tabular-nums">{formatCurrency(amount)}</p>
+                      <p className="text-xs text-[#7A807B]">{stage.percentage}%</p>
+                    </div>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </>
+      )}
+
       {quote.specialInstructions && (
         <>
           <SectionTitle eyebrow="From us" title="Notes" />

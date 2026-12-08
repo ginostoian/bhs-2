@@ -174,10 +174,33 @@ export const sanitizePublicQuote = (quote) => {
     linkedUser,
     linkedLead,
     project,
+    versions,
+    variations,
+    acceptance,
     ...rest
   } = quote;
+  const { targetMargin, ...pricing } = rest.pricing || {};
   return {
     ...rest,
+    pricing,
+    // Only what the client needs to see about acceptance and variations
+    acceptance: acceptance?.acceptedAt
+      ? {
+          acceptedAt: acceptance.acceptedAt,
+          name: acceptance.name,
+          versionNumber: acceptance.versionNumber,
+          totalIncVat: acceptance.totalIncVat,
+        }
+      : null,
+    variations: (variations || [])
+      .filter((v) => ["sent", "approved", "declined"].includes(v.status))
+      .map((v) => ({
+        number: v.number,
+        title: v.title,
+        status: v.status,
+        total: v.total,
+        publicToken: v.status === "sent" ? v.publicToken : undefined,
+      })),
     services: (quote.services || []).map((service) => ({
       ...service,
       items: (service.items || []).map(

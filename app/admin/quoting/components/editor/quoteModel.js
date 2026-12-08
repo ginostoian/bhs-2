@@ -88,7 +88,14 @@ export const blankQuote = () => ({
     depositRequired: true,
     depositAmount: 0,
     depositPercentage: 0,
+    targetMargin: 25,
   },
+  paymentTerms: { deposit: 0, milestones: [] },
+  versionNumber: 1,
+  versions: [],
+  acceptance: null,
+  lockedAt: null,
+  variations: [],
   termsAndConditions: DEFAULT_PAYMENT_TERMS,
   warrantyInformation: businessFacts.workmanship,
   leadTime: DEFAULT_LEAD_TIME,
@@ -110,6 +117,16 @@ export const fromServer = (quote) => {
     ...quote,
     client: { ...blank.client, ...quote.client },
     pricing: { ...blank.pricing, ...quote.pricing },
+    paymentTerms: {
+      deposit: 0,
+      ...quote.paymentTerms,
+      milestones: (quote.paymentTerms?.milestones || []).map((m) => ({
+        description: m.description || "",
+        percentage: Number(m.percentage) || 0,
+        trigger: m.trigger || "",
+        _key: m._id || uid(),
+      })),
+    },
     startDate: dateInput(quote.startDate),
     validUntil: dateInput(quote.validUntil) || blank.validUntil,
     termsAndConditions:
@@ -153,7 +170,12 @@ export const toPayload = (quote) => ({
   estimatedDuration: quote.estimatedDuration,
   validUntil: quote.validUntil || null,
   pricing: quote.pricing,
-  paymentTerms: { deposit: 0, milestones: [] },
+  paymentTerms: {
+    deposit: 0,
+    milestones: (quote.paymentTerms?.milestones || []).map(
+      ({ _key, _id, ...m }) => m,
+    ),
+  },
   termsAndConditions: quote.termsAndConditions,
   warrantyInformation: quote.warrantyInformation,
   leadTime: quote.leadTime,
@@ -197,6 +219,50 @@ const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
 export const lineTotal = (item) =>
   round2((Number(item.quantity) || 0) * (Number(item.unitPrice) || 0));
+
+/** Markup on cost, as a percentage (cost £100 sold at £125 = 25%). */
+export const lineMarkup = (item) => {
+  const cost = Number(item.costPrice);
+  if (item.costPrice === null || item.costPrice === undefined || !cost)
+    return null;
+  return (((Number(item.unitPrice) || 0) - cost) / cost) * 100;
+};
+
+/** Price for a target markup on cost. */
+export const priceForMarkup = (cost, markup) =>
+  round2((Number(cost) || 0) * (1 + (Number(markup) || 0) / 100));
+
+/** Standard Better Homes payment plan (percent of the total inc. VAT). */
+export const STANDARD_STAGES = [
+  { description: "Deposit to book", percentage: 10, trigger: "On acceptance" },
+  {
+    description: "Start on site",
+    percentage: 30,
+    trigger: "First day on site",
+  },
+  {
+    description: "First fix complete",
+    percentage: 30,
+    trigger: "After first fix",
+  },
+  {
+    description: "Practical completion",
+    percentage: 25,
+    trigger: "Works complete",
+  },
+  { description: "Retention", percentage: 5, trigger: "After snagging" },
+];
+
+/** Split a total across stages; the last stage absorbs rounding. */
+export const stageAmounts = (total, stages) => {
+  let allocated = 0;
+  return stages.map((stage, index) => {
+    if (index === stages.length - 1) return round2(total - allocated);
+    const amount = round2((total * (Number(stage.percentage) || 0)) / 100);
+    allocated = round2(allocated + amount);
+    return amount;
+  });
+};
 
 export const lineMargin = (item) => {
   if (item.costPrice === null || item.costPrice === undefined) return null;

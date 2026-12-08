@@ -14,7 +14,97 @@ const Row = ({ label, value, strong, muted }) => (
   </div>
 );
 
-export default function SummaryPanel({ quote, set, showCosts, onToggleCosts }) {
+/** Margin vs target with a meter and a one-click reprice. */
+function MarginTarget({ margin, target, onTarget, uncosted, onReprice }) {
+  const below = margin !== null && margin < target;
+  const pct =
+    margin === null ? 0 : Math.max(0, Math.min(100, (margin / 50) * 100));
+  return (
+    <div className="mt-2 rounded-lg bg-[#FAF8F4] p-3 shadow-[inset_0_0_0_1px_#EFEBE3]">
+      <div className="flex items-baseline justify-between text-sm">
+        <span className="text-[#4A524D]">Margin</span>
+        <span
+          className={cx(
+            "text-[18px] font-semibold tabular-nums tracking-[-0.02em]",
+            margin === null
+              ? "text-[#A3A8A4]"
+              : below
+                ? margin < target - 10
+                  ? "text-[#B42318]"
+                  : "text-[#8A5A00]"
+                : "text-[#2F6B3F]",
+          )}
+        >
+          {margin === null ? "—" : `${margin.toFixed(1)}%`}
+        </span>
+      </div>
+      <div className="relative mt-2 h-1.5 rounded-full bg-[#EFEBE3]">
+        <div
+          className={cx(
+            "h-full rounded-full",
+            below ? "bg-[#C68A1B]" : "bg-[#2F6B3F]",
+          )}
+          style={{ width: `${pct}%` }}
+        />
+        <span
+          className="absolute -top-1 h-3.5 w-[2px] rounded-full bg-[#202925]"
+          style={{ left: `calc(${Math.min(100, (target / 50) * 100)}% - 1px)` }}
+          title={`Target ${target}%`}
+        />
+      </div>
+      <div className="mt-2.5 flex items-center justify-between gap-2 text-[12.5px]">
+        <label className="flex items-center gap-1.5 text-[#7A807B]">
+          Target
+          <input
+            type="number"
+            min={0}
+            max={90}
+            value={target}
+            onChange={(e) =>
+              onTarget(Math.max(0, Math.min(90, Number(e.target.value) || 0)))
+            }
+            className={cx(
+              inputClass,
+              "h-7 w-14 py-0 text-right text-[12.5px] tabular-nums",
+            )}
+            aria-label="Target margin percent"
+          />
+          %
+        </label>
+        {below && (
+          <button
+            type="button"
+            onClick={onReprice}
+            className="font-medium text-[#4D5B4B] hover:underline"
+            title="Set each costed row's price to cost ÷ (1 − target)"
+          >
+            Price to target
+          </button>
+        )}
+      </div>
+      {below && (
+        <p className="mt-2 text-[12px] text-[#8A5A00]">
+          {(target - margin).toFixed(1)} pts under target. Check for missed
+          scope or underpriced lines before sending.
+        </p>
+      )}
+      {uncosted > 0 && (
+        <p className="mt-1.5 text-[12px] text-[#7A807B]">
+          {uncosted} row{uncosted === 1 ? " has" : "s have"} no cost, so the
+          margin only covers costed rows.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function SummaryPanel({
+  quote,
+  set,
+  edit,
+  showCosts,
+  onToggleCosts,
+}) {
   // Totals are computed from live line totals (quantity × rate)
   const totals = calculateQuoteTotals({
     ...quote,
@@ -61,7 +151,7 @@ export default function SummaryPanel({ quote, set, showCosts, onToggleCosts }) {
           <span className="tabular-nums">{formatCurrency(totals.vat)}</span>
         </div>
       </div>
-      <div className="mt-2 flex items-center justify-between rounded bg-[#4D5B4B] px-3 py-2.5 text-white">
+      <div className="mt-2 flex items-center justify-between rounded-lg bg-[#202925] px-3 py-2.5 text-white">
         <span className="text-sm font-semibold">Total inc. VAT</span>
         <span className="text-lg font-bold tabular-nums">
           {formatCurrency(totals.total)}
@@ -174,14 +264,17 @@ export default function SummaryPanel({ quote, set, showCosts, onToggleCosts }) {
                   value={formatCurrency(totals.profit)}
                   strong
                 />
-                <Row
-                  label="Margin"
-                  value={
-                    totals.margin === null
-                      ? "—"
-                      : `${totals.margin.toFixed(1)}%`
+                <MarginTarget
+                  margin={totals.margin}
+                  target={Number(pricing.targetMargin ?? 25)}
+                  onTarget={(v) => setPricing("targetMargin", v)}
+                  uncosted={totals.lines - totals.costedLines}
+                  onReprice={() =>
+                    edit({
+                      type: "repriceToMargin",
+                      margin: Number(pricing.targetMargin ?? 25),
+                    })
                   }
-                  strong
                 />
               </>
             )}

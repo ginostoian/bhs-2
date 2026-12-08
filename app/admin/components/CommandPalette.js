@@ -3,53 +3,38 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, Loader2, Search } from "lucide-react";
+import { ALL_PAGES, CREATE_ACTIONS } from "../navigation";
 
 // ⌘K / Ctrl+K search across clients, leads, projects, quotes, invoices,
 // tickets and team, plus quick actions.
 
+// Create actions first, then every admin page (the sidebar groups pages into
+// hubs, so the palette is the fastest way to any single screen).
 const QUICK_ACTIONS = [
-  {
-    type: "Action",
-    id: "new-quote",
-    title: "New quote",
-    subtitle: "Open the quote builder",
-    href: "/admin/quoting/create",
-  },
-  {
-    type: "Action",
-    id: "new-invoice",
-    title: "New invoice",
-    href: "/admin/invoicing/create",
-  },
-  { type: "Action", id: "crm", title: "CRM pipeline", href: "/admin/crm" },
-  {
-    type: "Action",
-    id: "reports",
-    title: "Business reports",
-    href: "/admin/reports",
-  },
-  {
-    type: "Action",
-    id: "projects",
-    title: "Projects on site",
-    href: "/admin/projects",
-  },
-  {
-    type: "Action",
-    id: "payments",
-    title: "Payment schedules",
-    href: "/admin/payments",
-  },
-  {
-    type: "Action",
-    id: "tickets",
-    title: "Support tickets",
-    href: "/admin/tickets",
-  },
+  ...CREATE_ACTIONS.map((a) => ({
+    type: "Create",
+    id: a.id,
+    title: `New ${a.name.toLowerCase()}`,
+    subtitle: a.hint,
+    href: a.href,
+  })),
+  ...ALL_PAGES,
 ];
 
+const DEFAULT_IDS = new Set([
+  "new-quote",
+  "new-lead",
+  "new-invoice",
+  "/admin/dashboard",
+  "/admin/inbox",
+  "/admin/crm",
+  "/admin/projects",
+  "/admin/payments",
+]);
+
 const TYPE_ORDER = [
-  "Action",
+  "Create",
+  "Page",
   "Client",
   "Lead",
   "Project",
@@ -124,10 +109,11 @@ export default function CommandPalette() {
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const actions =
-      q.length < 2
-        ? QUICK_ACTIONS
-        : QUICK_ACTIONS.filter((a) => a.title.toLowerCase().includes(q));
+    const actions = !q
+      ? QUICK_ACTIONS.filter((a) => DEFAULT_IDS.has(a.id))
+      : QUICK_ACTIONS.filter((a) =>
+          `${a.title} ${a.subtitle || ""}`.toLowerCase().includes(q),
+        ).slice(0, 12);
     return [...actions, ...results].sort(
       (a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type),
     );
@@ -169,12 +155,12 @@ export default function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-[#D8D2C6] bg-white px-2.5 text-sm text-[#7A807B] hover:border-[#4D5B4B] hover:text-[#202925] sm:w-56"
+        className="inline-flex h-8 items-center gap-2 rounded-md bg-[#F4F1EA] px-2.5 text-[13px] text-[#7A807B] shadow-[inset_0_0_0_1px_#E4DED3] hover:text-[#202925] sm:w-64"
         aria-label="Search (Ctrl+K)"
       >
         <Search className="h-4 w-4" />
-        <span className="hidden flex-1 text-left sm:inline">Search…</span>
-        <kbd className="hidden rounded border border-[#D8D2C6] bg-[#F4F1EA] px-1.5 text-[10px] font-medium sm:inline">
+        <span className="hidden flex-1 text-left sm:inline">Search or jump to…</span>
+        <kbd className="hidden rounded bg-white px-1.5 text-[10px] font-medium shadow-[0_0_0_1px_#E4DED3] sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -201,7 +187,7 @@ export default function CommandPalette() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Search clients, leads, projects, quotes, invoices…"
+                placeholder="Search records, pages and actions…"
                 aria-label="Search"
                 role="combobox"
                 aria-expanded="true"
@@ -233,7 +219,7 @@ export default function CommandPalette() {
                   <li key={`${item.type}-${item.id}`} role="presentation">
                     {showHeading && (
                       <p className="px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#A65B43]">
-                        {item.type === "Action" ? "Go to" : `${item.type}s`}
+                        {item.type === "Page" ? "Go to" : item.type === "Create" ? "Create" : `${item.type}s`}
                       </p>
                     )}
                     <button

@@ -24,6 +24,7 @@ import ItemPurchasesTab from "./ItemPurchasesTab";
 import ProjectInsights from "./ProjectInsights";
 import CommercialHandover from "./CommercialHandover";
 import WeeklyUpdates from "./WeeklyUpdates";
+import ProjectHealth from "./ProjectHealth";
 
 /**
  * Project Detail Client Component
@@ -44,6 +45,9 @@ export default function ProjectDetailClient({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [clientTimeline, setClientTimeline] = useState(
+    project.clientTimeline || { shared: false, sharedAt: null, note: "" },
+  );
   const [project, setProject] = useState(initialProject);
   const [documentsByType] = useState(initialDocumentsByType);
   const [payments] = useState(initialPayments);
@@ -361,26 +365,41 @@ export default function ProjectDetailClient({
     loadAdminTasks();
   }, [project.id]);
 
-  const primaryTabs = [
-    { id: "overview", name: "Overview" },
-    { id: "tasks", name: "Site Tasks" },
+  const pendingChangesCount = changes.filter((c) => c.status === "Review").length;
+  const overduePaymentsCount = payments.filter(
+    (p) => p.status !== "Paid" && p.dueDate && new Date(p.dueDate) < new Date(),
+  ).length;
+  // Tabs grouped by what you are doing: running the job, the money, the record
+  const tabGroups = [
     {
-      id: "admin-tasks",
-      name: `Admin Tasks${incompleteAdminTasksCount > 0 ? ` (${incompleteAdminTasksCount})` : ""}`,
+      name: "Delivery",
+      tabs: [
+        { id: "overview", name: "Overview" },
+        { id: "tasks", name: "Site tasks" },
+        { id: "admin-tasks", name: "Office tasks", count: incompleteAdminTasksCount },
+        { id: "gantt", name: "Timeline", dot: clientTimeline.shared },
+        { id: "milestones", name: "Milestones" },
+      ],
     },
-    { id: "gantt", name: "Schedule" },
-    { id: "reports", name: "Reports" },
-    { id: "weekly-updates", name: "Weekly Updates" },
-  ];
-  const recordTabs = [
-    { id: "milestones", name: "Milestones" },
-    { id: "documents", name: "Documents" },
-    { id: "payments", name: "Payment Plan" },
-    { id: "changes", name: "Changes" },
-    { id: "expenses", name: "Expenses" },
-    { id: "item-purchases", name: "Item Purchases" },
-    { id: "notes", name: "Notes" },
-    { id: "handover", name: "Handover" },
+    {
+      name: "Commercial",
+      tabs: [
+        { id: "payments", name: "Payment plan", count: overduePaymentsCount, alert: overduePaymentsCount > 0 },
+        { id: "changes", name: "Variations", count: pendingChangesCount, alert: pendingChangesCount > 0 },
+        { id: "expenses", name: "Expenses" },
+        { id: "item-purchases", name: "Purchases" },
+        { id: "handover", name: "Handover" },
+      ],
+    },
+    {
+      name: "Records",
+      tabs: [
+        { id: "weekly-updates", name: "Weekly updates" },
+        { id: "notes", name: "Notes" },
+        { id: "documents", name: "Documents" },
+        { id: "reports", name: "Reports" },
+      ],
+    },
   ];
 
   // Calculate current progress
@@ -469,44 +488,67 @@ export default function ProjectDetailClient({
 
       {/* Main Content */}
       <div>
-        {/* Tabs */}
-        <div className="mb-6 rounded-lg border border-slate-200 bg-white px-2 sm:px-4">
-          <nav
-            aria-label="Project views"
-            className="flex gap-1 overflow-x-auto border-b border-slate-200 py-2"
-          >
-            {primaryTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleTabChange(tab.id)}
-                aria-current={activeTab === tab.id ? "page" : undefined}
-                className={`shrink-0 rounded-md px-3 py-2 text-sm font-medium ${activeTab === tab.id ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}
-              >
-                {tab.name}
-              </button>
-            ))}
-          </nav>
-          <nav
-            aria-label="Project records"
-            className="flex gap-1 overflow-x-auto py-2"
-          >
-            {recordTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleTabChange(tab.id)}
-                aria-current={activeTab === tab.id ? "page" : undefined}
-                className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium ${activeTab === tab.id ? "bg-slate-800 text-white" : "text-slate-600 hover:bg-slate-100"}`}
-              >
-                {tab.name}
-              </button>
-            ))}
-          </nav>
-        </div>
+        <ProjectHealth
+          project={project}
+          tasks={tasks}
+          payments={payments}
+          expenses={expenses}
+          itemPurchases={itemPurchases}
+          changes={changes}
+          sourceQuote={sourceQuote}
+          onNavigate={handleTabChange}
+        />
+
+        {/* Tabs, grouped */}
+        <nav
+          aria-label="Project views"
+          className="scrollbar-hide sticky top-14 z-[5] -mx-4 mb-4 flex items-center gap-1 overflow-x-auto border-b border-[#E4DED3] bg-[#F7F5F0]/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+        >
+          {tabGroups.map((group, gi) => (
+            <div key={group.name} className="flex shrink-0 items-center gap-0.5">
+              {gi > 0 && <span className="mx-2 h-4 w-px bg-[#DDD7CC]" aria-hidden="true" />}
+              <span className="mr-1 hidden text-[11px] font-medium uppercase tracking-[0.08em] text-[#A9A79F] xl:inline">
+                {group.name}
+              </span>
+              {group.tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex h-11 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${
+                      active ? "font-medium text-[#202925]" : "text-[#7A807B] hover:text-[#202925]"
+                    }`}
+                  >
+                    {tab.name}
+                    {tab.dot && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[#2F6B3F]"
+                        title="Shared in the client portal"
+                        aria-label="Shared in the client portal"
+                      />
+                    )}
+                    {tab.count > 0 && (
+                      <span
+                        className={`rounded-full px-1.5 text-[11px] tabular-nums ${
+                          tab.alert ? "bg-[#FDF0EE] text-[#B42318]" : "bg-[#EDE9E0] text-[#4A524D]"
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
+                    )}
+                    {active && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[#202925]" />}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
 
         {/* Tab Content */}
-        <div className="rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+        <div className="animate-admin-in rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]">
           {activeTab === "overview" && (
             <div className="p-4 sm:p-6">
               <ProjectInsights
@@ -536,12 +578,12 @@ export default function ProjectDetailClient({
                 </button>
               )}
               <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">
-                  Project Overview
+                <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#202925]">
+                  Project details
                 </h2>
                 <button
                   onClick={() => setProjectInfoModal({ isOpen: true })}
-                  className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className={buttonClass("secondary", "sm")}
                 >
                   <svg
                     className="mr-2 h-4 w-4"
@@ -563,49 +605,49 @@ export default function ProjectDetailClient({
               <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
                 {/* Project Details */}
                 <div>
-                  <h3 className="mb-4 text-lg font-medium text-gray-900">
-                    Project Information
+                  <h3 className="mb-2 text-[13px] font-medium text-[#7A807B]">
+                    Information
                   </h3>
-                  <div className="space-y-3 text-sm sm:space-y-4">
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Type:</span>
+                  <div className="text-[13.5px]">
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Type:</span>
                       <span className="text-right font-medium sm:text-left">
                         {project.type}
                       </span>
                     </div>
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Location:</span>
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Location:</span>
                       <span className="text-right font-medium sm:text-left">
                         {project.location || "Not specified"}
                       </span>
                     </div>
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Budget:</span>
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Budget:</span>
                       <span className="text-right font-medium sm:text-left">
                         {formatBudget(project.budget)}
                       </span>
                     </div>
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Start Date:</span>
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Start Date:</span>
                       <span className="text-right font-medium sm:text-left">
                         {getProjectStartDate()}
                       </span>
                     </div>
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Projected Finish:</span>
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Projected Finish:</span>
                       <span className="text-right font-medium sm:text-left">
                         {getProjectedFinishDate()}
                       </span>
                     </div>
-                    <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                      <span className="text-gray-600">Completion Date:</span>
+                    <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-[#7A807B]">Completion Date:</span>
                       <span className="text-right font-medium sm:text-left">
                         {getProjectCompletionDate()}
                       </span>
                     </div>
                     {project.projectManager && (
-                      <div className="flex flex-col space-y-1 rounded-lg bg-gray-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-                        <span className="text-gray-600">Project Manager:</span>
+                      <div className="flex flex-col gap-0.5 border-b border-[#F1EDE6] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                        <span className="text-[#7A807B]">Project Manager:</span>
                         <span className="text-right font-medium sm:text-left">
                           {project.projectManager.name} (
                           {project.projectManager.position})
@@ -617,36 +659,36 @@ export default function ProjectDetailClient({
 
                 {/* Task Statistics */}
                 <div>
-                  <h3 className="mb-4 text-lg font-medium text-gray-900">
-                    Task Statistics
+                  <h3 className="mb-2 text-[13px] font-medium text-[#7A807B]">
+                    Site tasks
                   </h3>
                   <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div className="rounded-lg bg-blue-50 p-3 text-center sm:p-4">
-                      <div className="text-xl font-bold text-blue-600 sm:text-2xl">
+                    <div className="rounded-lg bg-[#FAF8F4] p-3 text-center shadow-[inset_0_0_0_1px_#EFEBE3] sm:p-4">
+                      <div className="text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-[#202925]">
                         {tasks.length}
                       </div>
                       <div className="text-xs text-gray-600 sm:text-sm">
                         Total Tasks
                       </div>
                     </div>
-                    <div className="rounded-lg bg-green-50 p-3 text-center sm:p-4">
-                      <div className="text-xl font-bold text-green-600 sm:text-2xl">
+                    <div className="rounded-lg bg-[#FAF8F4] p-3 text-center shadow-[inset_0_0_0_1px_#EFEBE3] sm:p-4">
+                      <div className="text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-[#202925]">
                         {tasks.filter((t) => t.status === "Done").length}
                       </div>
                       <div className="text-xs text-gray-600 sm:text-sm">
                         Completed
                       </div>
                     </div>
-                    <div className="rounded-lg bg-yellow-50 p-3 text-center sm:p-4">
-                      <div className="text-xl font-bold text-yellow-600 sm:text-2xl">
+                    <div className="rounded-lg bg-[#FAF8F4] p-3 text-center shadow-[inset_0_0_0_1px_#EFEBE3] sm:p-4">
+                      <div className="text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-[#202925]">
                         {tasks.filter((t) => t.status === "In Progress").length}
                       </div>
                       <div className="text-xs text-gray-600 sm:text-sm">
                         In Progress
                       </div>
                     </div>
-                    <div className="rounded-lg bg-gray-50 p-3 text-center sm:p-4">
-                      <div className="text-xl font-bold text-gray-600 sm:text-2xl">
+                    <div className="rounded-lg bg-[#FAF8F4] p-3 text-center shadow-[inset_0_0_0_1px_#EFEBE3] sm:p-4">
+                      <div className="text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-[#202925]">
                         {tasks.filter((t) => t.status === "Scheduled").length}
                       </div>
                       <div className="text-xs text-gray-600 sm:text-sm">
@@ -665,6 +707,16 @@ export default function ProjectDetailClient({
                 <h2 className="text-xl font-semibold text-gray-900">
                   Site Tasks
                 </h2>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("gantt")}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-3 text-[13px] font-medium text-[#202925] shadow-[0_0_0_1px_#E4DED3] hover:bg-[#FAF8F4]"
+                >
+                  View timeline
+                  <span className="text-[#7A807B]">
+                    {clientTimeline.shared ? "· shared with client" : "· not shared"}
+                  </span>
+                </button>
               </div>
               <TasksTable projectId={project.id} onTasksChange={setTasks} />
             </div>
@@ -714,7 +766,7 @@ export default function ProjectDetailClient({
                     console.log("Opening milestone modal");
                     setMilestoneModal({ isOpen: true, milestone: null });
                   }}
-                  className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className={buttonClass("secondary", "sm")}
                 >
                   <svg
                     className="mr-2 h-4 w-4"
@@ -1085,7 +1137,7 @@ export default function ProjectDetailClient({
                       onClick={() =>
                         setMilestoneModal({ isOpen: true, milestone: null })
                       }
-                      className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                      className={buttonClass("secondary", "sm")}
                     >
                       <svg
                         className="mr-2 h-4 w-4"
@@ -1509,7 +1561,7 @@ export default function ProjectDetailClient({
                   </p>
                   <Link
                     href={`/admin/users/${project.user.id}?tab=payments`}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    className={buttonClass("secondary", "sm")}
                   >
                     <svg
                       className="mr-2 h-4 w-4"
@@ -1577,9 +1629,12 @@ export default function ProjectDetailClient({
               <GanttChart
                 projectId={project.id}
                 projectName={project.name}
+                projectStart={project.startDate}
                 tasks={tasks}
                 sections={sections}
                 milestones={milestones}
+                clientTimeline={clientTimeline}
+                onClientTimelineChange={setClientTimeline}
               />
             </div>
           )}

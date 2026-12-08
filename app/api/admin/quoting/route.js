@@ -104,6 +104,8 @@ export async function GET(request) {
         .sort(sort)
         .skip(skip)
         .limit(limit)
+        // Sent-version snapshots are only needed in the editor
+        .select("-versions")
         .populate("createdBy", "name email")
         .lean(),
       Quote.countDocuments(query),

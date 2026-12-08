@@ -1,3 +1,18 @@
+const twColors = require("tailwindcss/colors");
+
+// Generic Tailwind palettes resolve through CSS variables. Outside the admin
+// the fallback is Tailwind's own value, so the public site is unchanged; inside
+// .admin-ui (styles/admin-tokens.css) they become the Better Homes palette.
+const TOKEN_PALETTES = ["gray","slate","zinc","neutral","stone","green","emerald","lime","red","rose","yellow","amber","orange","purple","violet","pink","fuchsia","teal","cyan","sky","blue","indigo"];
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(" ");
+const tokenPalette = (name) =>
+  Object.fromEntries(
+    Object.entries(twColors[name])
+      .filter(([shade, hex]) => /^\d+$/.test(shade) && /^#[0-9a-f]{6}$/i.test(hex))
+      .map(([shade, hex]) => [shade, `rgb(var(--c-${name}-${shade}, ${hexToRgb(hex)}) / <alpha-value>)`]),
+  );
+const tokenColors = Object.fromEntries(TOKEN_PALETTES.map((n) => [n, tokenPalette(n)]));
+
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,12 +23,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        ...tokenColors,
         brand: { ink: "#202925", chalk: "#F4F1EA", olive: "#4D5B4B", stone: "#D8D2C6", clay: "#A65B43" },
         blue: {50:"#F4F1EA",100:"#EDE9E0",200:"#D8D2C6",300:"#B6BEAE",400:"#89977F",500:"#66775F",600:"#4D5B4B",700:"#3E4A3C",800:"#303B30",900:"#202925",950:"#19211D"},
         indigo: {50:"#F4F1EA",100:"#EDE9E0",200:"#D8D2C6",300:"#B6BEAE",400:"#89977F",500:"#66775F",600:"#4D5B4B",700:"#3E4A3C",800:"#303B30",900:"#202925",950:"#19211D"},
       },
       borderRadius: { xl: "6px", "2xl": "6px", "3xl": "6px" },
-      fontFamily: { sans: ["Satoshi", "Arial", "sans-serif"] },
+      fontFamily: {
+        sans: ["Satoshi", "Arial", "sans-serif"],
+        geist: ["var(--font-geist-sans)", "Satoshi", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       screens: {
         xs: "475px",
       },

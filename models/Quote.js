@@ -169,6 +169,11 @@ const QuoteSchema = new mongoose.Schema(
         type: Number,
         default: 20,
       },
+      // Internal: the gross margin the quote should hit (percent of net price)
+      targetMargin: {
+        type: Number,
+        default: 25,
+      },
     },
     paymentTerms: {
       deposit: {
@@ -278,6 +283,73 @@ const QuoteSchema = new mongoose.Schema(
       unique: true,
       sparse: true, // Allow null values but ensure uniqueness when present
     },
+
+    // ── Lifecycle: versions → acceptance (locks) → variations ───────────
+    // Each send/resend snapshots what the client saw.
+    versionNumber: { type: Number, default: 1 },
+    versions: [
+      {
+        number: Number,
+        sentAt: Date,
+        sentBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+        note: String,
+        total: Number,
+        vatRate: Number,
+        title: String,
+        services: mongoose.Schema.Types.Mixed,
+        paymentTerms: mongoose.Schema.Types.Mixed,
+      },
+    ],
+    // Proof of acceptance. Once set, the quote is the contract baseline and
+    // can't be edited: later changes are variations.
+    acceptance: {
+      acceptedAt: Date,
+      name: String,
+      email: String,
+      method: { type: String, enum: ["online", "recorded-by-admin"] },
+      recordedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      note: String,
+      ip: String,
+      userAgent: String,
+      versionNumber: Number,
+      total: Number,
+      totalIncVat: Number,
+    },
+    lockedAt: { type: Date },
+    variations: [
+      {
+        number: Number,
+        title: { type: String, trim: true },
+        description: String,
+        reason: String,
+        items: [
+          {
+            name: String,
+            description: String,
+            quantity: { type: Number, default: 1 },
+            unit: String,
+            unitPrice: { type: Number, default: 0 },
+            costPrice: Number,
+            total: Number,
+          },
+        ],
+        total: { type: Number, default: 0 },
+        vatRate: { type: Number, default: 20 },
+        status: {
+          type: String,
+          enum: ["draft", "sent", "approved", "declined", "withdrawn"],
+          default: "draft",
+        },
+        publicToken: String,
+        sentAt: Date,
+        decidedAt: Date,
+        decidedName: String,
+        decisionNote: String,
+        projectChange: { type: mongoose.Schema.Types.ObjectId, ref: "ProjectChange" },
+        createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
 
     // Tracking fields
     viewCount: {

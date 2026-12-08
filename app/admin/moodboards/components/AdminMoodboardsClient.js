@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Modal from "@/components/Modal";
 import CreateMoodboardModal from "./CreateMoodboardModal";
@@ -25,6 +25,11 @@ export default function AdminMoodboardsClient({
   const [createModal, setCreateModal] = useState({
     isOpen: false,
   });
+  // "New → Moodboard" deep link
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("new") === "1")
+      setCreateModal({ isOpen: true });
+  }, []);
 
   // Filter states
   const [filterStatus, setFilterStatus] = useState("all");

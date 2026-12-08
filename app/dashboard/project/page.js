@@ -10,6 +10,10 @@ import {
 import { authOptions } from "@/libs/next-auth";
 import connectMongoose from "@/libs/mongoose";
 import Project from "@/models/Project";
+import Task from "@/models/Task";
+import TaskSection from "@/models/TaskSection";
+import Milestone from "@/models/Milestone";
+import ProjectTimeline from "@/components/timeline/ProjectTimeline";
 import {
   ClientEmptyState,
   ClientPageHeader,
@@ -32,6 +36,43 @@ function formatCurrency(value) {
     currency: "GBP",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+const iso = (value) => (value ? new Date(value).toISOString() : null);
+
+/**
+ * Only what the client should see: stage names, sections, dates and status.
+ * Never workers, descriptions, attachments or internal notes.
+ */
+async function loadClientTimeline(projectId) {
+  const [sections, tasks, milestones] = await Promise.all([
+    TaskSection.find({ project: projectId }).sort({ order: 1 }).select("name order").lean(),
+    Task.find({ project: projectId })
+      .select("name section status order estimatedDuration plannedStartDate actualStartDate completionDate")
+      .sort({ order: 1 })
+      .lean(),
+    Milestone.find({ project: projectId }).sort({ date: 1 }).select("name date status").lean(),
+  ]);
+  return {
+    sections: sections.map((s) => ({ id: s._id.toString(), name: s.name })),
+    tasks: tasks.map((t) => ({
+      id: t._id.toString(),
+      name: t.name,
+      section: t.section ? t.section.toString() : null,
+      status: t.status,
+      order: t.order || 0,
+      estimatedDuration: t.estimatedDuration,
+      plannedStartDate: iso(t.plannedStartDate),
+      actualStartDate: iso(t.actualStartDate),
+      completionDate: iso(t.completionDate),
+    })),
+    milestones: milestones.map((m) => ({
+      id: m._id.toString(),
+      name: m.name,
+      date: iso(m.date),
+      status: m.status,
+    })),
+  };
 }
 
 function DetailRow({ icon: Icon, label, value }) {
@@ -89,6 +130,9 @@ export default async function ProjectDetailsPage() {
   }
 
   const progress = Math.max(0, Math.min(100, project.progress || 0));
+  const timeline = project.clientTimeline?.shared
+    ? await loadClientTimeline(project._id)
+    : null;
 
   return (
     <div>
@@ -187,6 +231,19 @@ export default async function ProjectDetailsPage() {
           </div>
         </aside>
       </div>
+
+      {timeline && (
+        <section id="timeline" className="mt-7 scroll-mt-24 border border-[#D8D2C6] bg-[#FAF8F4] p-5 sm:p-7">
+          <ProjectTimeline
+            variant="client"
+            tasks={timeline.tasks}
+            sections={timeline.sections}
+            milestones={timeline.milestones}
+            projectStart={iso(project.startDate)}
+            intro={project.clientTimeline.note || undefined}
+          />
+        </section>
+      )}
     </div>
   );
 }

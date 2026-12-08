@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Modal from "@/components/Modal";
 
 /**
@@ -9,6 +9,11 @@ import Modal from "@/components/Modal";
  */
 export default function CreateUserForm({ onUserCreated }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  // "New → Client" deep link
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("new") === "1")
+      setIsExpanded(true);
+  }, []);
   const [formData, setFormData] = useState({
     name: "",
     email: "",

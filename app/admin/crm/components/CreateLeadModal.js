@@ -15,11 +15,11 @@ const PROJECT_TYPES = [
   "Commercial",
 ];
 
-export default function CreateLeadModal({ onClose, onSubmit }) {
+export default function CreateLeadModal({ onClose, onSubmit, initialValues = {} }) {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
+    name: initialValues.name || "",
+    email: initialValues.email || "",
+    phone: initialValues.phone || "",
     address: "",
     stage: "New Enquiry",
     value: "",

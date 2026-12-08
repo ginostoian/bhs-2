@@ -222,6 +222,11 @@ export default async function ProjectDetailPage({ params, searchParams }) {
     sourceQuote: project.sourceQuote?.toString() || null,
     handoverNotes: project.handoverNotes || "",
     remainingCostEstimate: project.remainingCostEstimate ?? null,
+    clientTimeline: {
+      shared: !!project.clientTimeline?.shared,
+      sharedAt: project.clientTimeline?.sharedAt || null,
+      note: project.clientTimeline?.note || "",
+    },
     notes: project.notes,
     tags: project.tags,
     projectManager: project.projectManager

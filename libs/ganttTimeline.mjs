@@ -26,21 +26,91 @@ export function formatGanttDate(date, options = {}) {
   }).format(date);
 }
 
+const sectionKey = (task) => String(task.section?.id || task.section?._id || task.section || "");
+
+/**
+ * Place every site task on the calendar.
+ * - Done / started tasks use their real dates.
+ * - Tasks with a planned start use it.
+ * - Anything else is sequenced automatically after the previous task
+ *   (section order, then task order), starting at the project start date,
+ *   and flagged `estimated` so the chart can show it differently.
+ * Pass autoSchedule: false to leave undated tasks off the chart.
+ */
+export function scheduleTasks({
+  tasks = [],
+  sections = [],
+  projectStart,
+  autoSchedule = true,
+}) {
+  const rank = new Map(sections.map((section, index) => [String(section.id || section._id), index]));
+  const ordered = tasks
+    .map((task, index) => ({ task, index }))
+    .sort(
+      (a, b) =>
+        (rank.get(sectionKey(a.task)) ?? 9999) - (rank.get(sectionKey(b.task)) ?? 9999) ||
+        (Number(a.task.order) || 0) - (Number(b.task.order) || 0) ||
+        a.index - b.index,
+    )
+    .map(({ task }) => task);
+
+  const knownDates = ordered
+    .flatMap((t) => [utcDay(t.plannedStartDate), utcDay(t.actualStartDate)])
+    .filter(Boolean)
+    .map((d) => d.getTime());
+  let cursor =
+    utcDay(projectStart) ||
+    (knownDates.length ? new Date(Math.min(...knownDates)) : utcDay(new Date()));
+
+  const today = utcDay(new Date());
+  const scheduled = [];
+  const undated = [];
+  for (const task of ordered) {
+    const estimate = Math.max(1, Math.ceil(Number(task.estimatedDuration) || 1));
+    const planned = utcDay(task.plannedStartDate);
+    const actual = utcDay(task.actualStartDate);
+    const completed = utcDay(task.completionDate);
+    let start;
+    let end;
+    let source;
+    if (task.status === "Done" && completed && (actual || planned)) {
+      start = actual || planned;
+      end = completed < start ? start : completed;
+      source = "actual";
+    } else if (actual && task.status !== "Scheduled") {
+      start = actual;
+      end = addDays(start, estimate - 1);
+      source = "actual";
+    } else if (planned) {
+      start = planned;
+      end = addDays(start, estimate - 1);
+      source = "planned";
+    } else if (autoSchedule) {
+      // Work that hasn't happened yet can't be estimated into the past
+      start = task.status !== "Done" && cursor < today ? today : cursor;
+      end = addDays(start, estimate - 1);
+      source = "estimated";
+    } else {
+      undated.push(task);
+      continue;
+    }
+    const duration = daysBetween(start, end) + 1;
+    scheduled.push({ ...task, start, end, duration, source, estimated: source === "estimated" });
+    const next = addDays(end, 1);
+    if (next > cursor) cursor = next;
+  }
+  return { scheduled, undated };
+}
+
 export function buildGanttLayout({
   tasks = [],
+  sections = [],
   milestones = [],
   zoom = "week",
+  projectStart,
+  autoSchedule = true,
 }) {
-  const scheduled = tasks.flatMap((task) => {
-    const start = utcDay(task.plannedStartDate);
-    if (!start) return [];
-    const duration = Math.max(
-      1,
-      Math.ceil(Number(task.estimatedDuration) || 1),
-    );
-    return [{ ...task, start, duration, end: addDays(start, duration - 1) }];
-  });
-  const undated = tasks.filter((task) => !utcDay(task.plannedStartDate));
+  const { scheduled, undated } = scheduleTasks({ tasks, sections, projectStart, autoSchedule });
   const datedMilestones = milestones.flatMap((milestone) => {
     const date = utcDay(milestone.date);
     return date ? [{ ...milestone, date }] : [];

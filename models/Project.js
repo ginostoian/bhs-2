@@ -103,6 +103,14 @@ const projectSchema = mongoose.Schema(
     projectedFinishDate: {
       type: Date,
     },
+    // Site-task timeline shown in the client portal, only once an admin shares it
+    clientTimeline: {
+      shared: { type: Boolean, default: false },
+      sharedAt: { type: Date },
+      sharedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      // Optional message shown above the timeline in the portal
+      note: { type: String, trim: true, maxlength: 600 },
+    },
   },
   {
     timestamps: true,

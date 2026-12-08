@@ -11,7 +11,7 @@ export default function PublicGanttChart({
   milestones = [],
 }) {
   const exportPDF = () => {
-    const layout = buildGanttLayout({ tasks, milestones });
+    const layout = buildGanttLayout({ tasks, sections, milestones, projectStart: project.startDate });
     const pdf = new jsPDF();
     pdf.setFontSize(17);
     pdf.text(project.name, 15, 18);
@@ -69,6 +69,9 @@ export default function PublicGanttChart({
             tasks={tasks}
             sections={sections}
             milestones={milestones}
+            projectStart={project.startDate}
+            variant="client"
+            showWorkers
           />
         </div>
       </div>

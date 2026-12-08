@@ -7,6 +7,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { downloadPdf } from "@/libs/downloadPdf";
 import QuoteView from "@/components/documents/QuoteView";
+import AcceptQuotePanel from "@/components/documents/AcceptQuotePanel";
 
 export default function PublicQuotePage({ params }) {
   const { id: quoteId } = params;
@@ -379,14 +380,24 @@ export default function PublicQuotePage({ params }) {
   }
 
   return (
-    <QuoteView
-      quote={quote}
-      toolbarProps={{
-        onCopy: copyToClipboard,
-        copied,
-        onDownload: handleDownloadPDF,
-        downloading: downloadingPDF,
-      }}
-    />
+    <>
+      <QuoteView
+        quote={quote}
+        toolbarProps={{
+          onCopy: copyToClipboard,
+          copied,
+          onDownload: handleDownloadPDF,
+          downloading: downloadingPDF,
+        }}
+      />
+      <AcceptQuotePanel
+        quote={quote}
+        token={quoteId}
+        onAccepted={(acceptance) => {
+          setQuote((q) => ({ ...q, status: "won", acceptance }));
+          toast.success("Quote accepted — thank you!");
+        }}
+      />
+    </>
   );
 }

@@ -9,11 +9,16 @@ export const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 export const Card = ({ title, action, children, className, bodyClassName }) => (
   <section
-    className={cx("rounded-lg border border-[#D8D2C6] bg-white", className)}
+    className={cx(
+      "rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]",
+      className,
+    )}
   >
     {title && (
-      <header className="flex items-center justify-between gap-3 border-b border-[#EDE9E0] px-4 py-3">
-        <p className="text-sm font-semibold text-[#202925]">{title}</p>
+      <header className="flex items-center justify-between gap-3 border-b border-[#EFEBE3] px-4 py-3">
+        <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-[#202925]">
+          {title}
+        </p>
         {action}
       </header>
     )}
@@ -31,11 +36,12 @@ export const Button = ({
   <button
     type="button"
     className={cx(
-      "inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-      size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3 text-sm",
-      variant === "primary" && "bg-[#4D5B4B] text-white hover:bg-[#3E4A3C]",
+      "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+      size === "sm" ? "h-7 px-2.5 text-[12.5px]" : "h-8 px-3 text-[13px]",
+      variant === "primary" && "bg-[#202925] text-white hover:bg-[#303B33]",
+      variant === "olive" && "bg-[#4D5B4B] text-white hover:bg-[#3E4A3C]",
       variant === "secondary" &&
-        "border border-[#D8D2C6] bg-white text-[#202925] hover:bg-[#F4F1EA]",
+        "border border-[#E0DAD0] bg-white text-[#202925] shadow-[0_1px_1px_rgba(32,41,37,0.04)] hover:bg-[#FAF8F4]",
       variant === "ghost" && "text-[#4A524D] hover:bg-[#F4F1EA]",
       variant === "danger" && "bg-[#B42318] text-white hover:bg-[#912018]",
       className,
@@ -57,7 +63,7 @@ export const Field = ({ label, hint, children, className }) => (
 );
 
 export const inputClass =
-  "block w-full border border-[#D8D2C6] bg-white px-2.5 py-2 text-sm text-[#202925] placeholder:text-[#A3A8A4] focus:border-[#4D5B4B] focus:outline-none focus:ring-1 focus:ring-[#4D5B4B]";
+  "block w-full rounded-md border border-[#E0DAD0] bg-white px-2.5 py-1.5 text-[13.5px] text-[#202925] placeholder:text-[#A3A8A4] focus:border-[#4D5B4B] focus:outline-none focus:ring-2 focus:ring-[#4D5B4B]/15";
 
 export const TextInput = ({ className, ...props }) => (
   <input className={cx(inputClass, className)} {...props} />
@@ -160,8 +166,12 @@ export const Modal = ({ title, onClose, children, footer, wide }) => {
         role="dialog"
         aria-modal="true"
         className={cx(
-          "max-h-[92vh] w-full overflow-y-auto rounded-t-lg bg-white sm:rounded-lg",
-          wide ? "sm:max-w-2xl" : "sm:max-w-md",
+          "max-h-[92vh] w-full overflow-y-auto rounded-t-xl bg-white shadow-[0_0_0_1px_#E4DED3,0_24px_64px_rgba(32,41,37,0.22)] sm:rounded-[12px]",
+          wide === "xl"
+            ? "sm:max-w-4xl"
+            : wide
+              ? "sm:max-w-2xl"
+              : "sm:max-w-md",
         )}
       >
         <div className="border-b border-[#EDE9E0] px-5 py-4">

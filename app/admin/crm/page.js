@@ -94,6 +94,18 @@ export default function CRMPage() {
     return () => { active = false; };
   }, []);
   const [showCreate, setShowCreate] = useState(false);
+  const [createPrefill, setCreatePrefill] = useState({});
+  // Deep link from the Leads inbox / "New" menu: /admin/crm?new=1&name=…
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("new") !== "1") return;
+    setCreatePrefill({
+      name: params.get("name") || "",
+      email: params.get("email") || "",
+      phone: params.get("phone") || "",
+    });
+    setShowCreate(true);
+  }, []);
   const [showArchived, setShowArchived] = useState(false);
   const [sendingBrief, setSendingBrief] = useState(false);
   const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
@@ -559,6 +571,7 @@ export default function CRMPage() {
       </footer>
       {showCreate ? (
         <CreateLeadModal
+          initialValues={createPrefill}
           onClose={() => setShowCreate(false)}
           onSubmit={createLead}
         />

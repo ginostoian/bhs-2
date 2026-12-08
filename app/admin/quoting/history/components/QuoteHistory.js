@@ -423,6 +423,26 @@ export default function QuoteHistory() {
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">
+                      {quote.lockedAt ? (
+                        <div title="Accepted by the client. The quote is locked; changes go through variations.">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
+                            Contract · v{quote.acceptance?.versionNumber || quote.versionNumber || 1}
+                          </span>
+                          {(() => {
+                            const vars = quote.variations || [];
+                            const open = vars.filter((v) => v.status === "sent").length;
+                            const approved = vars.filter((v) => v.status === "approved").length;
+                            if (!open && !approved) return null;
+                            return (
+                              <div className="mt-1 text-xs text-gray-500">
+                                {approved ? `${approved} variation${approved === 1 ? "" : "s"} approved` : ""}
+                                {approved && open ? " · " : ""}
+                                {open ? `${open} awaiting client` : ""}
+                              </div>
+                            );
+                          })()}
+                        </div>
+                      ) : (
                       <select
                         value={quote.status || "draft"}
                         onChange={(e) =>
@@ -464,6 +484,10 @@ export default function QuoteHistory() {
                           Expired
                         </option>
                       </select>
+                      )}
+                      {!quote.lockedAt && quote.versionNumber > 1 && (
+                        <div className="mt-1 text-xs text-gray-500">v{quote.versionNumber} sent</div>
+                      )}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">
                       <div className="text-sm font-medium text-gray-900">

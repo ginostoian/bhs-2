@@ -41,7 +41,7 @@ export const serviceToItem = (service) => {
   };
 };
 
-const rateToItem = (rate) => ({
+export const rateToItem = (rate) => ({
   name: rate.name,
   description: rate.description || "",
   unit: rate.unit || "",
@@ -62,7 +62,7 @@ export const templateToSections = (template) =>
     })),
   }));
 
-const ENDPOINTS = {
+export const ENDPOINTS = {
   services: "/api/admin/quoting/template-services?isActive=true",
   rates: "/api/admin/quoting/rates?isActive=true",
   templates: "/api/admin/quoting/templates",

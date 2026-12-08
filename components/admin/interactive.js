@@ -94,9 +94,9 @@ export function DataTable({
     <>
       {/* Desktop / tablet */}
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full border-collapse text-[13.5px]">
           <thead>
-            <tr className="border-b border-[#D8D2C6] bg-[#FAF8F4]">
+            <tr className="sticky top-0 border-b border-[#EFEBE3] bg-[#FAF8F4]">
               {columns.map((column) => {
                 const key = column.key || column.header;
                 const sortable =
@@ -115,7 +115,7 @@ export function DataTable({
                         : undefined
                     }
                     className={cx(
-                      "whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#7A807B]",
+                      "whitespace-nowrap px-4 py-2 text-[12px] font-medium text-[#7A807B]",
                       column.align === "right" ? "text-right" : "text-left",
                     )}
                   >
@@ -124,7 +124,7 @@ export function DataTable({
                         type="button"
                         onClick={() => toggleSort(column)}
                         className={cx(
-                          "inline-flex items-center gap-1 uppercase hover:text-[#202925]",
+                          "inline-flex items-center gap-1 hover:text-[#202925]",
                           active && "text-[#202925]",
                         )}
                       >
@@ -168,7 +168,7 @@ export function DataTable({
                 }
                 tabIndex={clickable ? 0 : undefined}
                 className={cx(
-                  "border-b border-[#EDE9E0] last:border-b-0",
+                  "border-b border-[#F1EDE6] last:border-b-0",
                   clickable &&
                     "cursor-pointer outline-none hover:bg-[#FAF8F4] focus-visible:bg-[#F4F1EA]",
                 )}
@@ -178,7 +178,7 @@ export function DataTable({
                     key={column.key || column.header}
                     className={cx(
                       "px-4 align-middle text-[#202925]",
-                      dense ? "py-2" : "py-3",
+                      dense ? "py-2" : "py-2.5",
                       column.align === "right" && "text-right tabular-nums",
                     )}
                   >
@@ -205,7 +205,7 @@ export function DataTable({
                   .filter((c) => c !== primary && !c.hideOnMobile)
                   .map((column) => (
                     <div key={column.key || column.header} className="min-w-0">
-                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#A3A8A4]">
+                      <dt className="text-[11.5px] text-[#8B918C]">
                         {column.header}
                       </dt>
                       <dd className="truncate text-[13px] text-[#4A524D]">
@@ -266,21 +266,21 @@ export function FilterBar({
     <div className="flex flex-col gap-2 border-b border-[#EDE9E0] px-4 py-3 lg:flex-row lg:items-center">
       {onSearch && (
         <div className="relative w-full lg:max-w-xs">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[#A3A8A4]" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-[#A3A8A4]" />
           <input
             type="search"
             value={search}
             onChange={(e) => onSearch(e.target.value)}
             placeholder={placeholder}
             aria-label={placeholder}
-            className="h-9 w-full rounded-md border border-[#D8D2C6] bg-white pl-8 pr-8 text-sm placeholder:text-[#A3A8A4] focus:border-[#4D5B4B] focus:outline-none focus:ring-1 focus:ring-[#4D5B4B]"
+            className="h-8 w-full rounded-md border border-[#E0DAD0] bg-white pl-8 pr-8 text-[13px] placeholder:text-[#A3A8A4] focus:border-[#4D5B4B] focus:outline-none focus:ring-2 focus:ring-[#4D5B4B]/15"
           />
           {search && (
             <button
               type="button"
               onClick={() => onSearch("")}
               aria-label="Clear search"
-              className="absolute right-2 top-2.5 text-[#A3A8A4] hover:text-[#202925]"
+              className="absolute right-2 top-2 text-[#A3A8A4] hover:text-[#202925]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -298,7 +298,7 @@ export function FilterBar({
 }
 
 export const selectClass =
-  "h-9 rounded-md border border-[#D8D2C6] bg-white px-2.5 pr-8 text-sm text-[#202925] focus:border-[#4D5B4B] focus:outline-none focus:ring-1 focus:ring-[#4D5B4B]";
+  "h-8 rounded-md border border-[#E0DAD0] bg-white px-2.5 pr-8 text-[13px] text-[#202925] focus:border-[#4D5B4B] focus:outline-none focus:ring-2 focus:ring-[#4D5B4B]/15";
 
 /** Compact select bound to a value. options: [[value, label]] */
 export function FilterSelect({ value, onChange, options, label }) {
@@ -324,7 +324,7 @@ export function Tabs({ items, value, onChange, className }) {
     <div
       role="tablist"
       className={cx(
-        "flex gap-1 overflow-x-auto border-b border-[#D8D2C6]",
+        "flex gap-1 overflow-x-auto border-b border-[#E4DED3]",
         className,
       )}
     >
@@ -336,9 +336,9 @@ export function Tabs({ items, value, onChange, className }) {
           aria-selected={value === item.value}
           onClick={() => onChange(item.value)}
           className={cx(
-            "-mb-px inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium",
+            "-mb-px inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-[13px]",
             value === item.value
-              ? "border-[#4D5B4B] text-[#202925]"
+              ? "border-[#202925] font-medium text-[#202925]"
               : "border-transparent text-[#7A807B] hover:text-[#202925]",
           )}
         >
@@ -348,7 +348,7 @@ export function Tabs({ items, value, onChange, className }) {
               className={cx(
                 "rounded-full px-1.5 text-[11px] tabular-nums",
                 value === item.value
-                  ? "bg-[#4D5B4B] text-white"
+                  ? "bg-[#202925] text-white"
                   : "bg-[#EDE9E0] text-[#4A524D]",
               )}
             >

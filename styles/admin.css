@@ -1,0 +1,125 @@
+/*
+ * Admin base layer. Everything is scoped to .admin-ui (set by AdminShell on
+ * its root and on <html> while the admin is open) so the public site and the
+ * client portal are untouched.
+ */
+.admin-ui {
+  font-family: var(--font-geist-sans), Satoshi, ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  --admin-ring: 0 0 0 1px #e4ded3;
+  --admin-card: 0 0 0 1px #e4ded3, 0 1px 2px rgba(32, 41, 37, 0.04);
+  --admin-pop: 0 0 0 1px #e4ded3, 0 16px 40px rgba(32, 41, 37, 0.16);
+}
+html.admin-ui,
+html.admin-ui body {
+  background: #f7f5f0 !important;
+}
+.admin-ui ::selection {
+  background: #dce5df;
+}
+.admin-ui .tabular-nums,
+.admin-ui td,
+.admin-ui [data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+.admin-ui code,
+.admin-ui kbd,
+.admin-ui .font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Focus: one calm, consistent ring */
+.admin-ui :is(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #4d5b4b;
+  outline-offset: 2px;
+}
+.admin-ui :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: #4d5b4b !important;
+  box-shadow: 0 0 0 3px rgba(77, 91, 75, 0.15) !important;
+}
+
+/* Form controls: consistent height, border and placeholder */
+.admin-ui
+  :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="password"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="time"],
+    input:not([type]),
+    select,
+    textarea
+  ) {
+  border-color: #ddd7cc;
+  background-color: #fff;
+  font-size: 13.5px;
+  color: #202925;
+}
+.admin-ui :is(input, textarea)::placeholder {
+  color: #a9a79f;
+}
+.admin-ui label {
+  color: #4a524d;
+}
+
+/* Cards and panels: hairline ring instead of heavy borders and shadows */
+.admin-ui .bg-white:is(.shadow, .shadow-sm, .shadow-md) {
+  box-shadow: var(--admin-card) !important;
+}
+.admin-ui .bg-white:is(.shadow-lg, .shadow-xl, .shadow-2xl) {
+  box-shadow: var(--admin-pop) !important;
+}
+
+/* Modal backdrops: one tone across legacy dialogs */
+.admin-ui :is(.bg-black.bg-opacity-50, .bg-black\/50, .bg-gray-600.bg-opacity-50, .bg-gray-500.bg-opacity-75) {
+  background-color: rgba(32, 41, 37, 0.45) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* Tables: quiet header, comfortable rows, hover */
+.admin-ui table thead th {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #7a807b;
+}
+.admin-ui table tbody tr:hover > td {
+  background-color: #fbfaf7;
+}
+
+/* Scrollbars */
+.admin-ui ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.admin-ui ::-webkit-scrollbar-thumb {
+  background: #d8d2c6;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.admin-ui ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes admin-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.admin-ui .animate-admin-in {
+  animation: admin-fade-in 160ms ease-out both;
+}

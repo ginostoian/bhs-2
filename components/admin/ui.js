@@ -66,26 +66,26 @@ export function PageHeader({
   back,
 }) {
   return (
-    <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="animate-admin-in mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {back && (
           <Link
             href={back.href}
-            className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-[#7A807B] hover:text-[#202925]"
+            className="mb-2 inline-flex items-center gap-1 text-[12.5px] text-[#7A807B] hover:text-[#202925]"
           >
             ← {back.label}
           </Link>
         )}
         {eyebrow && (
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#A65B43]">
+          <p className="mb-1 text-[12px] font-medium text-[#A65B43]">
             {eyebrow}
           </p>
         )}
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-[#202925]">
+        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.025em] text-[#202925]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1 max-w-2xl text-sm text-[#4A524D]">{description}</p>
+          <p className="mt-1 max-w-2xl text-[13.5px] text-[#5E6661]">{description}</p>
         )}
         {meta && (
           <div className="mt-2 flex flex-wrap items-center gap-2">{meta}</div>
@@ -115,18 +115,21 @@ export function Panel({
   return (
     <section
       id={id}
-      className={cx("rounded-lg border border-[#D8D2C6] bg-white", className)}
+      className={cx(
+        "rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]",
+        className,
+      )}
     >
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EDE9E0] px-5 py-3.5">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEBE3] px-5 py-3">
           <div className="min-w-0">
             {title && (
-              <h2 className="text-[15px] font-semibold text-[#202925]">
+              <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#202925]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-0.5 text-xs text-[#7A807B]">{description}</p>
+              <p className="mt-0.5 text-[12.5px] text-[#7A807B]">{description}</p>
             )}
           </div>
           {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -134,7 +137,7 @@ export function Panel({
       )}
       <div className={cx(padded && "p-5", bodyClassName)}>{children}</div>
       {footer && (
-        <footer className="border-t border-[#EDE9E0] px-5 py-3 text-sm">
+        <footer className="border-t border-[#EFEBE3] px-5 py-3 text-[13px]">
           {footer}
         </footer>
       )}
@@ -158,27 +161,28 @@ const TONE_ACCENT = {
 export function Stat({ label, value, hint, tone = "neutral", href }) {
   const body = (
     <>
-      <span
-        className={cx(
-          "absolute inset-y-3 left-0 w-[3px] rounded-r",
-          TONE_ACCENT[tone],
-        )}
-      />
-      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A807B]">
+      <p className="flex items-center gap-1.5 text-[12.5px] text-[#5E6661]">
+        <span
+          className={cx("h-1.5 w-1.5 rounded-full", TONE_ACCENT[tone])}
+          aria-hidden="true"
+        />
         {label}
       </p>
-      <p className="mt-1.5 text-[22px] font-semibold tabular-nums leading-none tracking-[-0.01em] text-[#202925]">
+      <p className="mt-2 text-[24px] font-semibold tabular-nums leading-none tracking-[-0.02em] text-[#202925]">
         {value}
       </p>
-      {hint && <p className="mt-1.5 text-xs text-[#7A807B]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[12px] text-[#7A807B]">{hint}</p>}
     </>
   );
   const className =
-    "relative block rounded-lg border border-[#D8D2C6] bg-white px-4 py-3.5";
+    "relative block rounded-[10px] bg-white px-4 py-3.5 shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]";
   return href ? (
     <Link
       href={href}
-      className={cx(className, "transition-colors hover:border-[#4D5B4B]")}
+      className={cx(
+        className,
+        "transition-shadow hover:shadow-[0_0_0_1px_#C9C2B5,0_4px_12px_rgba(32,41,37,0.06)]",
+      )}
     >
       {body}
     </Link>
@@ -277,7 +281,7 @@ export function Badge({ children, tone, status, className }) {
   return (
     <span
       className={cx(
-        "inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold",
+        "inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11.5px] font-medium",
         BADGE_TONES[resolved] || BADGE_TONES.neutral,
         className,
       )}
@@ -290,9 +294,10 @@ export function Badge({ children, tone, status, className }) {
 // ── Buttons (links and buttons share styles) ────────────────────────────────
 
 const BUTTON_VARIANTS = {
-  primary: "bg-[#4D5B4B] text-white hover:bg-[#3E4A3C] border border-[#4D5B4B]",
+  primary: "bg-[#202925] text-white hover:bg-[#303B33] border border-[#202925]",
+  olive: "bg-[#4D5B4B] text-white hover:bg-[#3E4A3C] border border-[#4D5B4B]",
   secondary:
-    "border border-[#D8D2C6] bg-white text-[#202925] hover:bg-[#F4F1EA]",
+    "border border-[#E0DAD0] bg-white text-[#202925] shadow-[0_1px_1px_rgba(32,41,37,0.04)] hover:bg-[#FAF8F4]",
   ghost: "text-[#4A524D] hover:bg-[#EDE9E0]",
   danger: "border border-[#F1C9C2] bg-white text-[#B42318] hover:bg-[#FDF0EE]",
 };
@@ -300,7 +305,7 @@ const BUTTON_VARIANTS = {
 export const buttonClass = (variant = "secondary", size = "md") =>
   cx(
     "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-    size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3.5 text-sm",
+    size === "sm" ? "h-7 px-2.5 text-[12.5px]" : "h-8 px-3 text-[13px]",
     BUTTON_VARIANTS[variant],
   );
 
@@ -360,7 +365,7 @@ export function DescriptionList({ items, columns = 1 }) {
         .filter((item) => item && item.value !== undefined)
         .map((item) => (
           <div key={item.label} className="min-w-0">
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A807B]">
+            <dt className="text-[12px] text-[#7A807B]">
               {item.label}
             </dt>
             <dd className="mt-0.5 break-words text-sm text-[#202925]">
@@ -469,14 +474,14 @@ export function Table({
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-[#D8D2C6] bg-[#FAF8F4]">
+          <tr className="border-b border-[#EFEBE3] bg-[#FAF8F4]">
             {columns.map((column) => (
               <th
                 key={column.key || column.header}
                 scope="col"
                 style={{ width: column.width }}
                 className={cx(
-                  "whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#7A807B]",
+                  "whitespace-nowrap px-4 py-2 text-[12px] font-medium text-[#7A807B]",
                   column.align === "right" ? "text-right" : "text-left",
                 )}
               >
@@ -489,7 +494,7 @@ export function Table({
           {rows.map((row, index) => (
             <tr
               key={getRowKey(row) ?? index}
-              className="border-b border-[#EDE9E0] last:border-b-0"
+              className="border-b border-[#F1EDE6] last:border-b-0"
             >
               {columns.map((column) => (
                 <td

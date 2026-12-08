@@ -11,6 +11,12 @@ import {
   pickEditableFields,
   validateForSending,
 } from "@/libs/quoteService";
+import {
+  CONTENT_FIELDS,
+  isLocked,
+  recordVersion,
+  syncVariationsFromProject,
+} from "@/libs/quoteLifecycle";
 
 const requireAdmin = async () => {
   const session = await getServerSession(authOptions);
@@ -33,6 +39,10 @@ export async function GET(request, { params }) {
     }
 
     await connectMongo();
+    // Decisions taken in the client portal flow back onto the quote
+    const doc = await Quote.findById(params.id);
+    if (doc && (await syncVariationsFromProject(doc))) await doc.save();
+
     const quote = await Quote.findById(params.id)
       .populate("createdBy", "name email")
       .populate("lastModifiedBy", "name email")
@@ -79,6 +89,22 @@ export async function PUT(request, { params }) {
 
     const body = pickEditableFields(await request.json());
 
+    // Accepted quotes are the contract: content is frozen, changes are variations
+    if (isLocked(quote)) {
+      const blocked = CONTENT_FIELDS.filter((k) => k in body);
+      const statusChange = body.status && body.status !== quote.status;
+      if (blocked.length || statusChange) {
+        return NextResponse.json(
+          {
+            error:
+              "This quote was accepted and is locked. Add a variation for any change.",
+            locked: true,
+          },
+          { status: 423 },
+        );
+      }
+    }
+
     if (body.status && !QUOTE_STATUSES.includes(body.status)) {
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
@@ -113,6 +139,8 @@ export async function PUT(request, { params }) {
       }
       applyDefaultTerms(quote);
       if (!quote.sentAt) quote.sentAt = new Date();
+      if (quote.status === "sent" || quote.status === "pending")
+        recordVersion(quote, { userId: session.user.id, note: "First send" });
       quote.revisionHistory.push({
         version: quote.version,
         changes: `Marked as ${quote.status}`,
@@ -153,6 +181,13 @@ export async function DELETE(request, { params }) {
     }
 
     await connectMongo();
+    const existing = await Quote.findById(params.id).select("lockedAt").lean();
+    if (existing?.lockedAt) {
+      return NextResponse.json(
+        { error: "Accepted quotes are kept as the contract record and can't be deleted." },
+        { status: 423 },
+      );
+    }
     const deletedQuote = await Quote.findByIdAndDelete(params.id);
 
     if (!deletedQuote) {

@@ -27,6 +27,14 @@ const META_FIELDS = [
   "updatedAt",
   "createdBy",
   "lastModifiedBy",
+  "clientResponse",
+  "version",
+  "versionNumber",
+  "versions",
+  "acceptance",
+  "lockedAt",
+  "variations",
+  "revisionHistory",
 ];
 
 const setPath = (obj, path, value) => {
@@ -106,6 +114,20 @@ const applyEdit = (q, action) => {
           : src.categoryName,
         items: (src.items || []).map(cloneItem),
       });
+      break;
+    }
+    // Price every costed row to hit a target gross margin: cost / (1 − m)
+    case "repriceToMargin": {
+      const m = Math.min(95, Math.max(0, Number(action.margin) || 0)) / 100;
+      for (const section of sections)
+        for (const item of section.items || [])
+          if (
+            item.costPrice !== null &&
+            item.costPrice !== undefined &&
+            Number(item.costPrice) > 0
+          )
+            item.unitPrice =
+              Math.round((Number(item.costPrice) / (1 - m)) * 100) / 100;
       break;
     }
     case "moveSection": {
@@ -304,6 +326,12 @@ export default function useQuoteEditor(initialQuote, { onCreated } = {}) {
     dispatch({ type: "load", quote });
   }, []);
 
+  // Merge a server response (from lifecycle endpoints) without touching history
+  const applyServer = useCallback(
+    (saved) => saved && dispatch({ type: "meta", patch: pickMeta(saved) }),
+    [],
+  );
+
   const hasUnsaved = () =>
     stateRef.current.version !== savedVersion.current || !!inFlight.current;
 
@@ -318,6 +346,7 @@ export default function useQuoteEditor(initialQuote, { onCreated } = {}) {
     redo,
     load,
     saveNow: persist,
+    applyServer,
     hasUnsaved,
   };
 }

@@ -12,6 +12,10 @@ import {
   ChevronDown,
   Copy,
   Download,
+  History,
+  Lock,
+  CheckCircle2,
+  RefreshCw,
   ExternalLink,
   Eye,
   Keyboard,
@@ -29,6 +33,8 @@ import { formatCurrency } from "@/libs/documentFormat";
 import { calculateQuoteTotals } from "@/libs/quoteTerms";
 import { validateForSending } from "@/libs/quoteService";
 import CatalogueDrawer, { templateToSections } from "./CatalogueDrawer";
+import ContractView from "./ContractView";
+import PaymentStages from "./PaymentStages";
 import DetailsPanel from "./DetailsPanel";
 import NotesPanel from "./NotesPanel";
 import QuoteSheet from "./QuoteSheet";
@@ -42,7 +48,7 @@ import {
   toPreview,
 } from "./quoteModel";
 import useQuoteEditor from "./useQuoteEditor";
-import { Button, Card, Menu, Modal, cx } from "./ui";
+import { Button, Card, Field, Menu, Modal, TextInput, cx } from "./ui";
 
 const isMac = () =>
   typeof navigator !== "undefined" &&
@@ -105,7 +111,11 @@ export default function QuoteEditor({ initialQuote }) {
     onCreated: (saved) =>
       window.history.replaceState(null, "", `/admin/quoting/${saved._id}/edit`),
   });
-  const { quote, edit, set, undo, redo, saveNow, saveState } = editor;
+  const { quote, edit, set, undo, redo, saveNow, saveState, applyServer } =
+    editor;
+  const locked = !!quote.lockedAt;
+  const [resendNote, setResendNote] = useState("");
+  const [acceptForm, setAcceptForm] = useState({ name: "", note: "" });
 
   const [mode, setMode] = useState("edit");
   const [showCosts, setShowCosts] = useState(() =>
@@ -275,6 +285,63 @@ export default function QuoteEditor({ initialQuote }) {
     if (await changeStatus("sent")) setDialog("sent");
   };
 
+  // Resend: snapshot a new version (only if the content changed)
+  const resend = async () => {
+    setBusy(true);
+    try {
+      await ensureSaved();
+      const response = await fetch(`/api/admin/quoting/${quote._id}/send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ note: resendNote }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (result.errors?.length) {
+          setSendErrors(result.errors);
+          setDialog("send");
+          return;
+        }
+        throw new Error(result.error || "Couldn't resend");
+      }
+      applyServer(result.quote);
+      setResendNote("");
+      setDialog("sent");
+      toast.success(
+        result.isNewVersion
+          ? `Version ${result.versionNumber} is now live for the client`
+          : `No changes since version ${result.versionNumber}: same link, same version`,
+      );
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Acceptance given outside the portal (signed PDF, email)
+  const recordAcceptance = async () => {
+    setBusy(true);
+    try {
+      await ensureSaved();
+      const response = await fetch(`/api/admin/quoting/${quote._id}/accept`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(acceptForm),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok)
+        throw new Error(result.error || "Couldn't record acceptance");
+      applyServer(result.quote);
+      setDialog(null);
+      toast.success("Accepted and locked. Changes from now on are variations.");
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const copyLink = async () => {
     if (!publicUrl) return;
     try {
@@ -349,24 +416,45 @@ export default function QuoteEditor({ initialQuote }) {
       )}`
     : null;
 
-  const statusItems = Object.entries(STATUS_META)
-    .filter(([key]) => key !== quote.status && key !== "pending")
-    .map(([key, meta]) => ({
-      label: `Mark as ${meta.label.toLowerCase()}`,
-      onClick: () => (key === "sent" ? openSend() : changeStatus(key)),
-    }));
+  const clientFacing = ["sent", "pending"].includes(quote.status);
+  const statusItems = [
+    {
+      label: "Record client acceptance…",
+      icon: CheckCircle2,
+      hidden: !clientFacing,
+      onClick: () => {
+        setAcceptForm({ name: quote.client?.name || "", note: "" });
+        setDialog("accept");
+      },
+    },
+    {
+      label: "Resend as new version…",
+      icon: RefreshCw,
+      hidden: !clientFacing,
+      onClick: () => setDialog("resend"),
+    },
+    "divider",
+    ...Object.entries(STATUS_META)
+      .filter(
+        ([key]) => key !== quote.status && key !== "pending" && key !== "won",
+      )
+      .map(([key, meta]) => ({
+        label: `Mark as ${meta.label.toLowerCase()}`,
+        onClick: () => (key === "sent" ? openSend() : changeStatus(key)),
+      })),
+  ];
 
   const rowSection = openRow && quote.services[openRow.s];
   const rowItem = rowSection?.items?.[openRow.i];
 
   return (
-    <div className="-mx-4 -mt-6 sm:-mx-6 sm:-mt-8 lg:-mx-8">
+    <div className="-mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
       {/* ── Top bar ── */}
-      <div className="z-[15] border-b border-[#D8D2C6] bg-white/95 px-4 py-3 backdrop-blur sm:px-6 lg:sticky lg:top-[72px] lg:px-8">
+      <div className="z-[15] border-b border-[#E4DED3] bg-white/95 px-4 py-3 backdrop-blur sm:px-6 lg:sticky lg:top-14 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <Link
             href="/admin/quoting/history"
-            className="inline-flex h-9 w-9 items-center justify-center text-[#4A524D] hover:bg-[#F4F1EA]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#4A524D] hover:bg-[#F4F1EA]"
             aria-label="Back to quotes"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -386,6 +474,16 @@ export default function QuoteEditor({ initialQuote }) {
               >
                 {status.label}
               </span>
+              {quote.versionNumber > 1 || quote.versions?.length ? (
+                <span className="rounded-full bg-[#F4F1EA] px-2 py-0.5 text-[10.5px] font-medium text-[#4A524D]">
+                  v{quote.versionNumber || 1}
+                </span>
+              ) : null}
+              {locked && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF5EF] px-2 py-0.5 text-[10.5px] font-medium text-[#2F6B3F]">
+                  <Lock className="h-3 w-3" /> Accepted · locked
+                </span>
+              )}
               <SaveIndicator
                 saveState={saveState}
                 onRetry={() => saveNow().catch(() => {})}
@@ -393,7 +491,8 @@ export default function QuoteEditor({ initialQuote }) {
             </div>
             <input
               value={quote.title}
-              onChange={(e) => set(["title"], e.target.value)}
+              readOnly={locked}
+              onChange={(e) => !locked && set(["title"], e.target.value)}
               placeholder="Quote title, e.g. Rear extension & kitchen"
               aria-label="Quote title"
               className="mt-0.5 w-full !rounded-none border-0 bg-transparent p-0 text-xl font-semibold tracking-tight text-[#202925] outline-none placeholder:text-[#A3A8A4] focus:ring-0"
@@ -409,49 +508,53 @@ export default function QuoteEditor({ initialQuote }) {
                 {formatCurrency(totals.total)}
               </span>
             </span>
-            <div className="flex">
-              <Button
-                variant="ghost"
-                onClick={undo}
-                disabled={!editor.canUndo}
-                title={`Undo (${isMac() ? "⌘" : "Ctrl+"}Z)`}
-                aria-label="Undo"
-              >
-                <Undo2 className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={redo}
-                disabled={!editor.canRedo}
-                title="Redo"
-                aria-label="Redo"
-              >
-                <Redo2 className="h-4 w-4" />
-              </Button>
-            </div>
-            <div className="flex border border-[#D8D2C6]" role="tablist">
-              {[
-                ["edit", "Edit", PencilLine],
-                ["preview", "Client view", Eye],
-              ].map(([key, label, Icon]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === key}
-                  onClick={() => setMode(key)}
-                  className={cx(
-                    "inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium",
-                    mode === key
-                      ? "bg-[#202925] text-white"
-                      : "bg-white hover:bg-[#F4F1EA]",
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {label}
-                </button>
-              ))}
-            </div>
+            {!locked && (
+              <>
+                <div className="flex">
+                  <Button
+                    variant="ghost"
+                    onClick={undo}
+                    disabled={!editor.canUndo}
+                    title={`Undo (${isMac() ? "⌘" : "Ctrl+"}Z)`}
+                    aria-label="Undo"
+                  >
+                    <Undo2 className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={redo}
+                    disabled={!editor.canRedo}
+                    title="Redo"
+                    aria-label="Redo"
+                  >
+                    <Redo2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="flex border border-[#D8D2C6]" role="tablist">
+                  {[
+                    ["edit", "Edit", PencilLine],
+                    ["preview", "Client view", Eye],
+                  ].map(([key, label, Icon]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === key}
+                      onClick={() => setMode(key)}
+                      className={cx(
+                        "inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium",
+                        mode === key
+                          ? "bg-[#202925] text-white"
+                          : "bg-white hover:bg-[#F4F1EA]",
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             <Button
               onClick={downloadDraftPdf}
               disabled={busy}
@@ -459,7 +562,7 @@ export default function QuoteEditor({ initialQuote }) {
             >
               <Download className="h-4 w-4" /> PDF
             </Button>
-            {quote.status === "draft" ? (
+            {locked ? null : quote.status === "draft" ? (
               <Button variant="primary" onClick={openSend} disabled={busy}>
                 <Send className="h-4 w-4" /> Send to client
               </Button>
@@ -517,6 +620,7 @@ export default function QuoteEditor({ initialQuote }) {
                   label: "Delete quote",
                   icon: Trash2,
                   danger: true,
+                  hidden: locked,
                   onClick: () => setDialog("delete"),
                 },
               ]}
@@ -531,7 +635,9 @@ export default function QuoteEditor({ initialQuote }) {
       </div>
 
       {/* ── Body ── */}
-      {mode === "preview" ? (
+      {locked ? (
+        <ContractView quote={quote} applyServer={applyServer} totals={totals} />
+      ) : mode === "preview" ? (
         <div className="bg-[#EDE9E0]">
           <p className="px-4 pt-4 text-center text-xs text-[#7A807B]">
             This is exactly what the client sees (internal notes, costs and
@@ -568,13 +674,54 @@ export default function QuoteEditor({ initialQuote }) {
             <NotesPanel quote={quote} set={set} />
           </div>
 
-          <aside className="space-y-4 xl:sticky xl:top-[170px] xl:self-start">
+          <aside className="space-y-4 xl:sticky xl:top-[140px] xl:self-start">
             <SummaryPanel
               quote={quote}
               set={set}
+              edit={edit}
               showCosts={showCosts}
               onToggleCosts={() => setShowCosts((v) => !v)}
             />
+            <PaymentStages quote={quote} set={set} total={totals.total} />
+            {quote.versions?.length > 0 && (
+              <Card
+                title="Versions"
+                action={<History className="h-4 w-4 text-[#A9A79F]" />}
+                bodyClassName="p-0"
+              >
+                <ol className="divide-y divide-[#F1EDE6]">
+                  {[...quote.versions].reverse().map((v) => (
+                    <li
+                      key={v.number}
+                      className="flex items-start justify-between gap-3 px-4 py-2.5 text-[12.5px]"
+                    >
+                      <span className="min-w-0">
+                        <span className="font-medium">Version {v.number}</span>
+                        {v.number === quote.versionNumber && (
+                          <span className="ml-1.5 rounded-full bg-[#E7EEF7] px-1.5 py-0.5 text-[10.5px] text-[#2B4C7E]">
+                            Live
+                          </span>
+                        )}
+                        <span className="block text-[#8B918C]">
+                          {v.sentAt
+                            ? new Date(v.sentAt).toLocaleDateString("en-GB", {
+                                day: "numeric",
+                                month: "short",
+                              })
+                            : ""}
+                          {v.note ? ` · ${v.note}` : ""}
+                        </span>
+                      </span>
+                      <span className="shrink-0 tabular-nums">
+                        {formatCurrency(
+                          (v.total || 0) * (1 + (v.vatRate ?? 20) / 100),
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            )}
             {quote._id && quote.status !== "draft" && (
               <Card title="Client activity">
                 <dl className="space-y-1.5 text-sm">
@@ -741,6 +888,83 @@ export default function QuoteEditor({ initialQuote }) {
               </a>
             )}
           </div>
+        </Modal>
+      )}
+
+      {dialog === "resend" && (
+        <Modal
+          title={`Resend · currently version ${quote.versionNumber || 1}`}
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialog(null)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={resend} disabled={busy}>
+                <Send className="h-4 w-4" /> Resend
+              </Button>
+            </>
+          }
+        >
+          <p className="text-[13px] text-[#4A524D]">
+            If you changed anything since the last send, the client sees a new
+            version on the same link and the previous one is kept here for the
+            record. Unchanged quotes keep their version number.
+          </p>
+          <Field label="What changed (internal, optional)" className="mt-3">
+            <TextInput
+              value={resendNote}
+              onChange={(e) => setResendNote(e.target.value)}
+              placeholder="e.g. Removed garden wall, added skylight"
+              autoFocus
+            />
+          </Field>
+        </Modal>
+      )}
+
+      {dialog === "accept" && (
+        <Modal
+          title="Record client acceptance"
+          onClose={() => setDialog(null)}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialog(null)}>
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                onClick={recordAcceptance}
+                disabled={busy || acceptForm.name.trim().length < 2}
+              >
+                <Lock className="h-4 w-4" /> Accept and lock
+              </Button>
+            </>
+          }
+        >
+          <p className="text-[13px] text-[#4A524D]">
+            Use this when the client accepted by email, phone or a signed copy.
+            Clients can also accept online from their quote link. Once accepted
+            the quote locks and becomes the contract baseline; changes after
+            that are variations.
+          </p>
+          <Field label="Accepted by" className="mt-3">
+            <TextInput
+              value={acceptForm.name}
+              onChange={(e) =>
+                setAcceptForm({ ...acceptForm, name: e.target.value })
+              }
+              autoFocus
+            />
+          </Field>
+          <Field label="How it was confirmed" className="mt-3">
+            <TextInput
+              value={acceptForm.note}
+              onChange={(e) =>
+                setAcceptForm({ ...acceptForm, note: e.target.value })
+              }
+              placeholder="e.g. Signed PDF returned 14 Mar"
+            />
+          </Field>
         </Modal>
       )}
 

@@ -29,7 +29,15 @@ import {
 } from "lucide-react";
 import { formatCurrency } from "@/libs/documentFormat";
 import { quoteCategoryTotal } from "@/libs/quoteTerms";
-import { blankItem, evaluateNumber, lineMargin, lineTotal } from "./quoteModel";
+import {
+  blankItem,
+  evaluateNumber,
+  lineMargin,
+  lineMarkup,
+  lineTotal,
+  priceForMarkup,
+} from "./quoteModel";
+import { searchLibrary, useLibrary } from "./librarySuggest";
 import { Menu, cx } from "./ui";
 
 // ─── Column model ───────────────────────────────────────────────────────────
@@ -60,6 +68,13 @@ const COLUMNS = {
     money: true,
     internal: true,
   },
+  markup: {
+    label: "Markup",
+    width: "72px",
+    editable: true,
+    numeric: true,
+    internal: true,
+  },
   margin: { label: "Margin", width: "68px", numeric: true, internal: true },
 };
 
@@ -71,7 +86,7 @@ const BASE_COLS = [
   "unitPrice",
   "total",
 ];
-const COST_COLS = ["costPrice", "margin"];
+const COST_COLS = ["costPrice", "markup", "margin"];
 
 const isMod = (e) => e.metaKey || e.ctrlKey;
 const MOD_LABEL =
@@ -86,6 +101,10 @@ const formatQty = (value) => {
 };
 
 const rawValue = (item, col) => {
+  if (col === "markup") {
+    const m = lineMarkup(item);
+    return m === null ? "" : String(Math.round(m * 10) / 10);
+  }
   const value = item[col];
   if (value === null || value === undefined) return "";
   return String(value);
@@ -99,7 +118,17 @@ const marginClass = (margin) => {
 };
 
 /** Commit a typed value into a patch for `col`, or return an error string. */
-const parseCell = (col, value) => {
+const parseCell = (col, value, item) => {
+  if (col === "markup") {
+    // Markup sets the price from the cost: cost × (1 + markup%)
+    const trimmed = String(value).trim().replace(/%$/, "");
+    if (trimmed === "") return {};
+    if (item?.costPrice === null || item?.costPrice === undefined)
+      return { error: "Add a cost first, then a markup" };
+    const m = evaluateNumber(trimmed);
+    if (m === null) return { error: `“${trimmed}” isn't a valid markup` };
+    return { unitPrice: priceForMarkup(item.costPrice, m) };
+  }
   const meta = COLUMNS[col];
   if (!meta.numeric) return { [col]: value };
   const trimmed = String(value).trim();
@@ -113,9 +142,25 @@ const parseCell = (col, value) => {
 
 // ─── Cell editor ────────────────────────────────────────────────────────────
 
-function CellEditor({ col, initial, valueRef, appendRef, onCommit, onCancel }) {
+function CellEditor({
+  col,
+  initial,
+  valueRef,
+  appendRef,
+  onCommit,
+  onCancel,
+  onPick,
+}) {
   const ref = useRef(null);
   const [value, setValue] = useState(initial.value);
+  const suggestOn = col === "name" && !!onPick;
+  const library = useLibrary(suggestOn);
+  const suggestions = useMemo(
+    () => (suggestOn ? searchLibrary(library, value) : []),
+    [suggestOn, library, value],
+  );
+  const [highlight, setHighlight] = useState(-1);
+  useEffect(() => setHighlight(-1), [value]);
   valueRef.current = value;
   appendRef.current = (text) => setValue((v) => v + text);
   useEffect(() => () => (appendRef.current = null), [appendRef]);
@@ -138,6 +183,26 @@ function CellEditor({ col, initial, valueRef, appendRef, onCommit, onCancel }) {
   }, [value, multiline]);
 
   const onKeyDown = (e) => {
+    if (suggestions.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      e.stopPropagation();
+      setHighlight((h) =>
+        e.key === "ArrowDown"
+          ? Math.min(h + 1, suggestions.length - 1)
+          : Math.max(h - 1, -1),
+      );
+      return;
+    }
+    if (
+      highlight >= 0 &&
+      suggestions[highlight] &&
+      (e.key === "Enter" || e.key === "Tab")
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      onPick(suggestions[highlight].item);
+      return;
+    }
     if (e.key === "Escape") {
       e.preventDefault();
       onCancel();
@@ -165,14 +230,59 @@ function CellEditor({ col, initial, valueRef, appendRef, onCommit, onCancel }) {
     inputMode: COLUMNS[col].numeric ? "decimal" : undefined,
   };
 
-  return multiline ? (
-    <textarea
-      rows={1}
-      {...common}
-      className={cx(common.className, "resize-none")}
-    />
-  ) : (
-    <input {...common} />
+  if (multiline)
+    return (
+      <textarea
+        rows={1}
+        {...common}
+        className={cx(common.className, "resize-none")}
+      />
+    );
+  return (
+    <div className="relative">
+      <input {...common} />
+      {suggestions.length > 0 && (
+        <ul
+          role="listbox"
+          aria-label="Library matches"
+          className="absolute left-0 top-full z-30 mt-1 w-[min(420px,80vw)] overflow-hidden rounded-lg bg-white py-1 text-left shadow-[0_0_0_1px_#E4DED3,0_12px_32px_rgba(32,41,37,0.16)]"
+        >
+          <li className="px-3 pb-1 pt-1.5 text-[11px] text-[#8B918C]">
+            From your library · ↑↓ then Enter
+          </li>
+          {suggestions.map((sug, idx) => (
+            <li key={sug.id} role="option" aria-selected={idx === highlight}>
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  onPick(sug.item);
+                }}
+                onMouseEnter={() => setHighlight(idx)}
+                className={cx(
+                  "flex w-full items-center gap-3 px-3 py-1.5 text-left",
+                  idx === highlight && "bg-[#F4F1EA]",
+                )}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-medium text-[#202925]">
+                    {sug.item.name}
+                  </span>
+                  <span className="block truncate text-[11.5px] text-[#8B918C]">
+                    {sug.kind}
+                    {sug.category ? ` · ${sug.category}` : ""}
+                    {sug.item.unit ? ` · per ${sug.item.unit}` : ""}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[12.5px] tabular-nums text-[#4A524D]">
+                  {formatCurrency(sug.item.unitPrice)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -202,7 +312,7 @@ export default function QuoteSheet({
     () => ["36px", ...cols.map((c) => COLUMNS[c].width), "64px"].join(" "),
     [cols],
   );
-  const minWidth = showCosts ? 940 : 780;
+  const minWidth = showCosts ? 1020 : 780;
 
   const gridRef = useRef(null);
   const [active, setActive] = useState(null); // { s, i, c }
@@ -330,7 +440,7 @@ export default function QuoteSheet({
     if (!item) return;
     let name = item.name;
     if (value !== rawValue(item, c)) {
-      const patch = parseCell(c, value);
+      const patch = parseCell(c, value, item);
       if (patch.error) {
         toast.error(patch.error);
         focusGrid();
@@ -353,6 +463,31 @@ export default function QuoteSheet({
     if (direction) focusGrid();
   };
 
+  // Library pick from the Item cell: fill the row, then go to Qty
+  const pickFromLibrary = (picked) => {
+    const current = editingRef.current;
+    if (!current) return;
+    stopEditing();
+    const { s, i } = current.pos;
+    const { quantity, ...rest } = picked;
+    const existing = sections[s]?.items?.[i];
+    edit({
+      type: "updateItem",
+      s,
+      i,
+      patch: {
+        ...rest,
+        // Keep a quantity already typed; otherwise use the library default
+        quantity:
+          existing && Number(existing.quantity) !== 1
+            ? existing.quantity
+            : quantity || 1,
+      },
+    });
+    setActive({ s, i, c: "quantity" });
+    focusGrid();
+  };
+
   const startEditing = (initialValue) => {
     if (!active || !COLUMNS[active.c].editable) return;
     const item = sections[active.s].items[active.i];
@@ -366,7 +501,11 @@ export default function QuoteSheet({
 
   const clearCell = () => {
     if (!active || !COLUMNS[active.c].editable) return;
-    const patch = parseCell(active.c, "");
+    const patch = parseCell(
+      active.c,
+      "",
+      sections[active.s]?.items?.[active.i],
+    );
     edit({ type: "updateItem", s: active.s, i: active.i, patch });
   };
 
@@ -469,7 +608,7 @@ export default function QuoteSheet({
       cells.forEach((cell, k) => {
         const col = editableCols[startCol + k];
         if (!col) return;
-        const patch = parseCell(col, cell.trim());
+        const patch = parseCell(col, cell.trim(), items[target]);
         if (patch.error) errors++;
         else Object.assign(items[target], patch);
       });
@@ -519,7 +658,15 @@ export default function QuoteSheet({
 
     let display;
     if (c === "total") display = formatCurrency(lineTotal(item));
-    else if (c === "margin") {
+    else if (c === "markup") {
+      const mk = lineMarkup(item);
+      display =
+        mk === null ? (
+          <span className="text-[#A3A8A4]">—</span>
+        ) : (
+          <span className="text-[#4A524D]">{`${Math.round(mk)}%`}</span>
+        );
+    } else if (c === "margin") {
       const m = lineMargin(item);
       display = (
         <span className={marginClass(m)}>
@@ -586,6 +733,7 @@ export default function QuoteSheet({
               valueRef={editorValue}
               appendRef={appendRef}
               onCommit={commit}
+              onPick={(picked) => pickFromLibrary(picked)}
               onCancel={() => {
                 stopEditing();
                 focusGrid();
