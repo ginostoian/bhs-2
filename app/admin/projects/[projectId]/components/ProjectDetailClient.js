@@ -46,7 +46,7 @@ export default function ProjectDetailClient({
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [clientTimeline, setClientTimeline] = useState(
-    project.clientTimeline || { shared: false, sharedAt: null, note: "" },
+    initialProject.clientTimeline || { shared: false, sharedAt: null, note: "" },
   );
   const [project, setProject] = useState(initialProject);
   const [documentsByType] = useState(initialDocumentsByType);
