@@ -110,7 +110,7 @@ export default function RequestQuoteForm() {
   };
 
   return (
-    <div className="max-w-4xl border border-[#D8D2C6] bg-[#F4F1EA] p-5 sm:p-7">
+    <div className="max-w-4xl rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] p-5 sm:p-7">
       <h3 className="mb-5 text-base font-semibold text-[#202925]">
         Project details
       </h3>
@@ -255,7 +255,7 @@ export default function RequestQuoteForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center rounded-md bg-[#4D5B4B] px-5 text-xs font-semibold text-white hover:bg-[#3E4A3C] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center rounded-md bg-[#202925] px-5 text-xs font-semibold text-white hover:bg-[#303B33] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Submitting..." : "Submit Quote Request"}
           </button>

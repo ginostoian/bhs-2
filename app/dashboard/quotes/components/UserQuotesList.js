@@ -83,7 +83,7 @@ export default function UserQuotesList({ quotes }) {
   };
 
   return (
-    <div className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+    <div className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
       {quotes.map((quote) => {
         const expired = isExpired(quote.validUntil);
         const daysUntilExpiry = getDaysUntilExpiry(quote.validUntil);
@@ -186,7 +186,7 @@ export default function UserQuotesList({ quotes }) {
                     <button
                       onClick={() => handleDownloadPDF(quote)}
                       disabled={downloadingPDF === quote.id}
-                      className="inline-flex min-h-10 items-center rounded-md bg-[#4D5B4B] px-3 text-xs font-semibold text-white hover:bg-[#3E4A3C] disabled:opacity-50"
+                      className="inline-flex min-h-10 items-center rounded-md bg-[#202925] px-3 text-xs font-semibold text-white hover:bg-[#303B33] disabled:opacity-50"
                     >
                       {downloadingPDF === quote.id ? (
                         <>
@@ -207,7 +207,7 @@ export default function UserQuotesList({ quotes }) {
 
             {/* Project Summary */}
             {quote.services && quote.services.length > 0 && (
-              <div className="mt-6 border-t border-[#e5e2da] pt-4">
+              <div className="mt-6 border-t border-[#EFEBE3] pt-4">
                 <h4 className="mb-3 text-sm font-medium text-gray-900">
                   Project Summary
                 </h4>

@@ -96,7 +96,7 @@ export default function UserInvoicesList({ invoices }) {
   };
 
   return (
-    <div className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+    <div className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
       {invoices.map((invoice) => {
         const daysUntilDue = getDaysUntilDue(invoice.dueDate);
         const isOverdue = invoice.isOverdue;
@@ -183,7 +183,7 @@ export default function UserInvoicesList({ invoices }) {
                     href={`/invoices/${invoice.publicToken}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#4D5B4B] px-4 text-xs font-semibold text-white hover:bg-[#3E4A3C] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4D5B4B] focus:ring-offset-2"
+                    className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#202925] px-4 text-xs font-semibold text-white hover:bg-[#303B33] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4D5B4B] focus:ring-offset-2"
                   >
                     <ExternalLink className="mr-2 h-4 w-4" />
                     View Invoice
@@ -204,7 +204,7 @@ export default function UserInvoicesList({ invoices }) {
             </div>
 
             {/* Line Items Summary */}
-            <div className="mt-5 border-t border-[#e5e2da] pt-4">
+            <div className="mt-5 border-t border-[#EFEBE3] pt-4">
               <h4 className="mb-2 text-sm font-medium text-gray-900">
                 Invoice Breakdown
               </h4>

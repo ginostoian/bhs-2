@@ -8,7 +8,7 @@ export default function DocumentList({ documents, type }) {
   // Safety check for documents prop
   if (!documents || !Array.isArray(documents)) {
     return (
-      <div className="border border-[#D8D2C6] bg-[#F4F1EA] p-8 text-center">
+      <div className="rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] p-8 text-center">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
           <svg
             className="h-8 w-8 text-gray-400"
@@ -104,7 +104,7 @@ export default function DocumentList({ documents, type }) {
   };
 
   return (
-    <div className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+    <div className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
       {documents.map((doc) => {
         // Debug logging for photos
         if (doc.type === "photo") {

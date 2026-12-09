@@ -1,25 +1,23 @@
 "use client";
 
-import Breadcrumbs from "@/components/brand/Breadcrumbs";
 import PageHelp from "@/components/brand/PageHelp";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { signOut } from "next-auth/react";
 import {
   Archive,
-  BellRing,
   Building2,
-  ChevronDown,
+  ChevronRight,
   CircleHelp,
   ClipboardPenLine,
   CreditCard,
   FileClock,
   FilePlus2,
   FileText,
-  Home,
   Image,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   Mail,
   Menu,
@@ -32,7 +30,9 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { signOut } from "next-auth/react";
+
+// Same structure and finish as the admin workspace (AdminShell): light
+// sidebar, white pill for the active page, slim top bar with breadcrumbs.
 
 const ICONS = {
   account: UserRound,
@@ -52,26 +52,46 @@ const ICONS = {
   tickets: TicketCheck,
 };
 
+const COLLAPSE_KEY = "bhs-portal-sidebar";
+
 function isItemActive(pathname, href, exact = false) {
   if (exact || href === "/dashboard") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function Brand({ compact = false, onNavigate }) {
+function useNavCounts(pathname) {
+  const [counts, setCounts] = useState({});
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/portal/nav-counts")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data) => !cancelled && setCounts(data || {}))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+    // Refresh on navigation so a decision made on one page clears the badge
+  }, [pathname]);
+  return counts;
+}
+
+function Brand({ compact, onNavigate }) {
   return (
     <Link
       href="/dashboard"
       onClick={onNavigate}
-      className="group flex min-w-0 items-center gap-3 text-white hover:text-white"
+      className="flex min-w-0 items-center gap-2.5 rounded-md p-1.5 hover:bg-[#EFEBE3]"
       aria-label="Better Homes client portal overview"
     >
-      <span aria-hidden="true" className="block h-3 w-3 shrink-0 bg-[#D8D2C6]" />
-      {compact ? null : (
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#202925]">
+        <span className="block h-2.5 w-2.5 bg-[#D8D2C6]" aria-hidden="true" />
+      </span>
+      {!compact && (
         <span className="min-w-0">
-          <span className="block truncate text-[18px] font-medium tracking-[-0.01em] text-white">
+          <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-[#202925]">
             Better Homes
           </span>
-          <span className="text-white/48 mt-0.5 block text-[10px] font-medium uppercase tracking-[0.18em]">
+          <span className="block truncate text-[11.5px] text-[#7A807B]">
             Client portal
           </span>
         </span>
@@ -80,214 +100,231 @@ function Brand({ compact = false, onNavigate }) {
   );
 }
 
-function NavItem({ item, collapsed, onNavigate }) {
+function NavItem({ item, collapsed, count, onNavigate }) {
   const pathname = usePathname();
   const active = isItemActive(pathname, item.href, item.exact);
   const Icon = ICONS[item.icon] || FileText;
-
   return (
     <Link
       href={item.href}
       onClick={onNavigate}
       title={collapsed ? item.name : undefined}
       aria-current={active ? "page" : undefined}
-      className={`group relative flex min-h-11 items-center rounded-md text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89977F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#202925] ${
-        collapsed ? "justify-center px-2" : "gap-3 px-3"
+      className={`group relative flex h-8 items-center rounded-md text-[13px] transition-colors duration-100 ${
+        collapsed ? "justify-center px-0" : "gap-2.5 px-2.5"
       } ${
-        item.emphasis
-          ? "mt-2 bg-[#4D5B4B] text-white hover:bg-[#3E4A3C]"
-          : active
-            ? "bg-white/[0.11] text-white"
-            : "text-white/70 hover:bg-white/[0.065] hover:text-white"
+        active
+          ? "bg-white font-medium text-[#202925] shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.06)]"
+          : "text-[#4A524D] hover:bg-[#EFEBE3] hover:text-[#202925]"
       }`}
     >
-      {active && !item.emphasis ? (
-        <span className="absolute inset-y-2.5 left-0 w-0.5 rounded-r-full bg-[#B6BEAE]" />
-      ) : null}
       <Icon
         aria-hidden="true"
-        className={`h-[18px] w-[18px] shrink-0 ${
-          item.emphasis || active
-            ? "text-white"
-            : "text-white/55 group-hover:text-white/85"
-        }`}
-        strokeWidth={1.65}
+        strokeWidth={1.75}
+        className={`h-[15px] w-4 shrink-0 ${active ? "text-[#4D5B4B]" : "text-[#7A807B] group-hover:text-[#4A524D]"}`}
       />
-      {collapsed ? null : <span className="truncate">{item.name}</span>}
-    </Link>
-  );
-}
-
-function NavGroup({ group, collapsed, onNavigate }) {
-  const pathname = usePathname();
-  const containsActiveItem = group.items.some((item) =>
-    isItemActive(pathname, item.href, item.exact),
-  );
-  const [open, setOpen] = useState(group.defaultOpen || containsActiveItem);
-
-  useEffect(() => {
-    if (containsActiveItem) setOpen(true);
-  }, [containsActiveItem]);
-
-  if (!group.name) {
-    return (
-      <div className="space-y-1">
-        {group.items.map((item) => (
-          <NavItem
-            key={item.href}
-            item={item}
-            collapsed={collapsed}
-            onNavigate={onNavigate}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  if (collapsed) {
-    return (
-      <div className="space-y-1 border-t border-white/[0.08] pt-3">
-        {group.items.map((item) => (
-          <NavItem
-            key={item.href}
-            item={item}
-            collapsed
-            onNavigate={onNavigate}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="mb-1 flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35 transition-colors hover:text-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89977F]"
-        aria-expanded={open}
-      >
-        {group.name}
-        <ChevronDown
+      {!collapsed && <span className="flex-1 truncate">{item.name}</span>}
+      {!collapsed && count > 0 && (
+        <span
+          className="min-w-[20px] rounded-full bg-[#FBEFE9] px-1.5 text-center text-[11px] font-medium tabular-nums text-[#8C4A35]"
+          aria-label={`${count} need${count === 1 ? "s" : ""} your attention`}
+        >
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
+      {collapsed && count > 0 && (
+        <span
+          className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#A65B43]"
           aria-hidden="true"
-          className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
         />
-      </button>
-      {open ? (
-        <div className="space-y-1">
-          {group.items.map((item) => (
-            <NavItem
-              key={item.href}
-              item={item}
-              collapsed={false}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </div>
-      ) : null}
-    </div>
+      )}
+    </Link>
   );
 }
 
 function Sidebar({
   navGroups,
   collapsed,
-  mobile = false,
+  mobile,
   onNavigate,
-  onToggleCollapsed,
+  onToggle,
   user,
+  counts,
+  projectSelector,
+  profileImage,
 }) {
-  const initials = (user?.name || user?.email || "U")
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const compact = collapsed && !mobile;
+  // Request a quote is shown as a call to action, not a nav row
+  const groups = navGroups.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => !i.emphasis),
+  }));
+  const cta = navGroups.flatMap((g) => g.items).find((i) => i.emphasis);
 
   return (
     <aside
-      className={`flex h-full flex-col border-r border-black/10 bg-[#202925] text-white ${
-        mobile ? "w-[296px]" : collapsed ? "w-[76px]" : "w-[264px]"
+      className={`flex h-full flex-col border-r border-[#E4DED3] bg-[#FAF8F4] ${
+        mobile ? "w-[280px]" : compact ? "w-[64px]" : "w-[236px]"
       } transition-[width] duration-200`}
     >
       <div
-        className={`flex h-[76px] shrink-0 items-center border-b border-white/[0.08] ${
-          collapsed && !mobile ? "justify-center px-3" : "px-5"
-        }`}
+        className={`flex h-14 shrink-0 items-center ${compact ? "justify-center px-2" : "px-2.5"}`}
       >
-        <Brand compact={collapsed && !mobile} onNavigate={onNavigate} />
+        <Brand compact={compact} onNavigate={onNavigate} />
       </div>
 
+      {!compact && projectSelector && (
+        <div className="px-2.5 pb-3">{projectSelector}</div>
+      )}
+
       <nav
-        className={`flex-1 space-y-4 overflow-y-auto py-5 ${
-          collapsed && !mobile ? "px-2.5" : "px-3"
-        }`}
+        className={`flex-1 space-y-4 overflow-y-auto pb-4 pt-1 ${compact ? "px-2" : "px-2.5"}`}
         aria-label="Client portal navigation"
       >
-        {navGroups.map((group, index) => (
-          <NavGroup
-            key={group.name || `primary-${index}`}
-            group={group}
-            collapsed={collapsed && !mobile}
-            onNavigate={onNavigate}
-          />
+        {groups.map((group, i) => (
+          <div key={group.name || i} className="space-y-px">
+            {group.name && !compact && (
+              <p className="px-2.5 pb-1 pt-1 text-[11px] font-medium text-[#8B918C]">
+                {group.name}
+              </p>
+            )}
+            {group.name && compact && (
+              <div className="mx-2 mb-2 border-t border-[#E4DED3]" />
+            )}
+            {group.items.map((item) => (
+              <NavItem
+                key={item.href}
+                item={item}
+                collapsed={compact}
+                count={item.badgeKey ? counts[item.badgeKey] : 0}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
         ))}
       </nav>
 
-      <div className="shrink-0 border-t border-white/[0.08] p-3">
+      {cta && (
+        <div className={`shrink-0 ${compact ? "px-2 pb-2" : "px-2.5 pb-2.5"}`}>
+          <Link
+            href={cta.href}
+            onClick={onNavigate}
+            title={compact ? cta.name : undefined}
+            className={`flex h-8 items-center rounded-md bg-[#4D5B4B] text-[13px] font-medium text-white hover:bg-[#3F4B3E] hover:text-white ${
+              compact ? "justify-center" : "gap-2.5 px-2.5"
+            }`}
+          >
+            <FilePlus2
+              className="h-[15px] w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            {!compact && <span className="truncate">{cta.name}</span>}
+          </Link>
+        </div>
+      )}
+
+      <div className="shrink-0 border-t border-[#E4DED3] p-2.5">
         <div
-          className={`flex items-center py-2 ${
-            collapsed && !mobile ? "justify-center" : "gap-3 px-2"
-          }`}
-          title={collapsed && !mobile ? user?.name || user?.email : undefined}
+          className={`flex items-center ${compact ? "flex-col gap-2" : "gap-2.5 px-1.5"}`}
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D8D2C6] text-[11px] font-semibold text-[#202925]">
-            {initials}
-          </div>
-          {collapsed && !mobile ? null : (
+          <span className="shrink-0" title={user?.email}>
+            {profileImage}
+          </span>
+          {!compact && (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-white">
+              <p className="truncate text-[12.5px] font-medium text-[#202925]">
                 {user?.name || "My account"}
               </p>
-              <p className="text-white/42 mt-0.5 truncate text-[10px]">
+              <p className="truncate text-[11.5px] text-[#7A807B]">
                 {user?.email}
               </p>
             </div>
           )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => signOut({ callbackUrl: "/auth/signin" })}
-          className={`mt-1 flex min-h-10 w-full items-center rounded-md text-xs text-white/55 transition-colors hover:bg-white/[0.065] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89977F] ${
-            collapsed && !mobile ? "justify-center" : "gap-3 px-3"
-          }`}
-          aria-label="Sign out"
-          title={collapsed && !mobile ? "Sign out" : undefined}
-        >
-          <LogOut aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
-          {collapsed && !mobile ? null : <span>Sign out</span>}
-        </button>
-
-        {mobile ? null : (
           <button
             type="button"
-            onClick={onToggleCollapsed}
-            className={`mt-1 flex min-h-10 w-full items-center rounded-md text-xs text-white/45 transition-colors hover:bg-white/[0.065] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89977F] ${
-              collapsed ? "justify-center" : "gap-3 px-3"
-            }`}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => signOut({ callbackUrl: "/auth/signin" })}
+            className="flex h-7 w-7 items-center justify-center rounded-md text-[#7A807B] hover:bg-[#EFEBE3] hover:text-[#202925]"
+            title="Sign out"
+            aria-label="Sign out"
           >
-            {collapsed ? (
-              <PanelLeftOpen aria-hidden="true" className="h-4 w-4" />
+            <LogOut className="h-[15px] w-[15px]" />
+          </button>
+        </div>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onToggle}
+            className={`mt-1.5 flex h-8 w-full items-center rounded-md text-[12.5px] text-[#7A807B] hover:bg-[#EFEBE3] hover:text-[#202925] ${
+              compact ? "justify-center" : "gap-2.5 px-2.5"
+            }`}
+            aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {compact ? (
+              <PanelLeftOpen className="h-4 w-4" />
             ) : (
-              <PanelLeftClose aria-hidden="true" className="h-4 w-4" />
+              <PanelLeftClose className="h-4 w-4" />
             )}
-            {collapsed ? null : <span>Collapse sidebar</span>}
+            {!compact && <span>Collapse</span>}
           </button>
         )}
       </div>
     </aside>
+  );
+}
+
+function Crumbs({ navGroups, pathname }) {
+  const { group, item } = useMemo(() => {
+    let best = null;
+    for (const g of navGroups)
+      for (const i of g.items)
+        if (
+          isItemActive(pathname, i.href, i.exact) &&
+          (!best || i.href.length > best.item.href.length)
+        )
+          best = { group: g, item: i };
+    return best || { group: null, item: null };
+  }, [navGroups, pathname]);
+  const isDetail = item && pathname !== item.href;
+  const detailName = pathname.endsWith("/new") ? "New" : "Details";
+  return (
+    <nav
+      aria-label="Breadcrumb"
+      className="flex min-w-0 items-center gap-1.5 text-[13px]"
+    >
+      {group?.name && (
+        <>
+          <span className="hidden truncate text-[#7A807B] sm:inline">
+            {group.name}
+          </span>
+          <ChevronRight
+            className="hidden h-3.5 w-3.5 shrink-0 text-[#C2BCB0] sm:inline"
+            aria-hidden="true"
+          />
+        </>
+      )}
+      {isDetail ? (
+        <>
+          <Link
+            href={item.href}
+            className="truncate text-[#7A807B] hover:text-[#202925]"
+          >
+            {item.name}
+          </Link>
+          <ChevronRight
+            className="h-3.5 w-3.5 shrink-0 text-[#C2BCB0]"
+            aria-hidden="true"
+          />
+          <span className="truncate font-medium text-[#202925]">
+            {detailName}
+          </span>
+        </>
+      ) : (
+        <span className="truncate font-medium text-[#202925]">
+          {item?.name || "Client portal"}
+        </span>
+      )}
+    </nav>
   );
 }
 
@@ -298,115 +335,99 @@ export default function ClientPortalShell({
   projectSelector,
   notificationBell,
   profileImage,
+  fontClass = "",
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const counts = useNavCounts(pathname);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+    setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
+  }, []);
+  useEffect(() => setMobileOpen(false), [pathname]);
 
-  const activeItem = useMemo(() => {
-    for (const group of navGroups) {
-      const match = group.items
-        .filter((item) => isItemActive(pathname, item.href, item.exact))
-        .sort((a, b) => b.href.length - a.href.length)[0];
-      if (match) return match;
-    }
-    return null;
-  }, [navGroups, pathname]);
+  // Portalled dialogs render outside this tree: put the portal scope on
+  // <html> too so they pick up the same tokens and font.
+  useEffect(() => {
+    const root = document.documentElement;
+    const classes = ["portal-ui", ...fontClass.split(" ").filter(Boolean)];
+    root.classList.add(...classes);
+    return () => root.classList.remove(...classes);
+  }, [fontClass]);
+
+  const toggle = () =>
+    setCollapsed((c) => {
+      localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1");
+      return !c;
+    });
+
+  const sidebarProps = {
+    navGroups,
+    user,
+    counts,
+    projectSelector,
+    profileImage,
+  };
 
   return (
-    <div className="client-portal min-h-screen bg-[#F4F1EA] font-[Satoshi] text-[#202925]">
+    <div className="client-portal portal-ui min-h-screen bg-[#F7F5F0] font-geist text-[14px] text-[#202925] antialiased">
       <div className="fixed inset-y-0 left-0 z-30 hidden lg:block">
-        <Sidebar
-          navGroups={navGroups}
-          collapsed={collapsed}
-          onToggleCollapsed={() => setCollapsed((value) => !value)}
-          user={user}
-        />
+        <Sidebar {...sidebarProps} collapsed={collapsed} onToggle={toggle} />
       </div>
 
-      {mobileOpen ? (
+      {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
-            className="absolute inset-0 bg-[#07120e]/65 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#202925]/40 backdrop-blur-[2px]"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative h-full w-[296px] shadow-2xl">
+          <div className="relative h-full w-[280px] shadow-2xl">
             <Sidebar
-              navGroups={navGroups}
-              collapsed={false}
+              {...sidebarProps}
               mobile
               onNavigate={() => setMobileOpen(false)}
-              user={user}
             />
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="absolute right-3 top-5 flex h-10 w-10 items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6BEAE]"
+              className="absolute right-2 top-3 flex h-8 w-8 items-center justify-center rounded-md text-[#4A524D] hover:bg-[#EFEBE3]"
               aria-label="Close navigation"
             >
-              <X aria-hidden="true" className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
-      ) : null}
+      )}
 
       <div
-        className={`min-h-screen transition-[padding] duration-200 ${
-          collapsed ? "lg:pl-[76px]" : "lg:pl-[264px]"
-        }`}
+        className={`min-h-screen transition-[padding] duration-200 ${collapsed ? "lg:pl-[64px]" : "lg:pl-[236px]"}`}
       >
-        <header className="sticky top-0 z-20 flex min-h-[76px] items-center border-b border-black/10 bg-[#202925] px-4 text-white lg:bg-[#F4F1EA] lg:px-8 lg:text-[#202925]">
-          <div className="mr-3 lg:hidden">
-            <Brand compact />
-          </div>
-
-          <div className="min-w-0 flex-1 lg:max-w-[360px]">
-            {projectSelector}
-          </div>
-
-          <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-3">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-[#E4DED3] bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="-ml-1 flex h-8 w-8 items-center justify-center rounded-md text-[#4A524D] hover:bg-[#F4F1EA] lg:hidden"
+            aria-label="Open navigation"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+          <Crumbs navGroups={navGroups} pathname={pathname} />
+          <div className="ml-auto flex items-center gap-1.5">
             {notificationBell}
-            <div className="hidden h-8 w-px bg-black/10 lg:block" />
-            <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
-              {profileImage}
-              <div className="min-w-0 max-w-[160px]">
-                <p className="truncate text-xs font-semibold text-[#202925]">
-                  {user?.name || "My account"}
-                </p>
-                <p className="mt-0.5 truncate text-[10px] text-[#4D5B4B]">
-                  Client account
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6BEAE] lg:hidden"
-              aria-label="Open navigation"
+            <Link
+              href="/dashboard/tickets/new"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#202925] px-3 text-[13px] font-medium text-white hover:bg-[#303B33] hover:text-white"
             >
-              <Menu aria-hidden="true" className="h-6 w-6" />
-            </button>
+              <LifeBuoy className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Get help</span>
+            </Link>
           </div>
         </header>
 
-        <div className="hidden h-10 items-center border-b border-black/[0.06] bg-[#F4F1EA] px-8 lg:flex">
-          <BellRing
-            aria-hidden="true"
-            className="mr-2 h-3.5 w-3.5 text-[#4D5B4B]"
-          />
-          <span className="text-[11px] text-[#4D5B4B]">
-            {activeItem?.name || "Client portal"}
-          </span>
-        </div>
-
-        <main className="client-portal-content mx-auto w-full max-w-[1600px] px-4 py-7 sm:px-6 sm:py-9 lg:px-10 lg:py-10">
-          <Breadcrumbs schema={false} contained={false} />
+        <main className="client-portal-content animate-admin-in mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {children}
           <PageHelp />
         </main>

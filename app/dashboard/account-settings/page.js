@@ -102,7 +102,7 @@ export default function AccountSettingsPage() {
         title="Account settings"
         description="Manage your account details and keep your sign-in secure."
       />
-      <div className="max-w-2xl border border-[#D8D2C6] bg-[#F4F1EA]">
+      <div className="max-w-2xl rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]">
         <div className="px-4 py-5 sm:p-6">
           <h3 className="text-lg font-medium leading-6 text-[#202925]">
             Your account
@@ -112,7 +112,7 @@ export default function AccountSettingsPage() {
           </div>
 
           {/* User Info */}
-          <div className="mt-6 border-t border-[#D8D2C6] pt-6">
+          <div className="mt-6 border-t border-[#EFEBE3] pt-6">
             <dl className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Name</dt>
@@ -130,7 +130,7 @@ export default function AccountSettingsPage() {
           </div>
 
           {/* Password Change Form */}
-          <div className="mt-8 border-t border-[#D8D2C6] pt-8">
+          <div className="mt-8 border-t border-[#EFEBE3] pt-8">
             <h4 className="text-md mb-4 font-medium text-gray-900">
               Change Password
             </h4>

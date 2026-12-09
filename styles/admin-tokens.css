@@ -4,7 +4,8 @@
  * resolves to the Better Homes palette: warm neutrals, olive, clay and calm
  * status tones. See tailwind.config.js (tokenPalette).
  */
-.admin-ui {
+.admin-ui,
+.portal-ui {
   --c-gray-50: 250 248 244;
   --c-gray-100: 244 241 234;
   --c-gray-200: 232 227 217;

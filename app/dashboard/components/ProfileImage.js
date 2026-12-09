@@ -16,16 +16,16 @@ export default function ProfileImage({ user }) {
   const initials = (user.name || user.email || "U").charAt(0).toUpperCase();
 
   return (
-    <div className="hidden items-center sm:flex">
+    <div className="flex items-center">
       {user.image && !imageError ? (
         <img
           src={user.image}
           alt={`${user.name || user.email}'s profile`}
-          className="h-9 w-9 rounded-full border border-slate-200 object-cover ring-2 ring-white"
+          className="h-7 w-7 rounded-full object-cover"
           onError={handleImageError}
         />
       ) : (
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-white ring-2 ring-slate-100">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DCE5DF] text-[11px] font-semibold text-[#303B33]">
           {initials}
         </div>
       )}

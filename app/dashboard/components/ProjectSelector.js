@@ -10,27 +10,32 @@ const ProjectSelector = () => {
 
   if (loading) {
     return (
-      <div className="h-11 w-full max-w-[290px] animate-pulse rounded-md border border-white/15 bg-white/[0.06] lg:border-black/10 lg:bg-black/[0.04]" />
+      <div className="h-[42px] w-full animate-pulse rounded-lg bg-[#EFEBE3]" />
     );
   }
 
   return (
-    <div className="relative w-full max-w-[290px] text-left">
+    <div className="relative w-full text-left">
       <div>
         <button
           type="button"
-          className="inline-flex h-11 w-full items-center gap-2 rounded-md border border-white/20 bg-white/[0.06] px-3 text-left text-xs font-medium text-white transition-colors hover:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#B6BEAE] focus:ring-offset-2 focus:ring-offset-[#202925] lg:border-[#D8D2C6] lg:bg-white lg:text-[#202925] lg:hover:border-[#c8c4ba] lg:hover:bg-[#F4F1EA] lg:focus:ring-[#4D5B4B] lg:focus:ring-offset-[#F4F1EA]"
+          className="flex w-full items-center gap-2.5 rounded-lg bg-white px-2.5 py-2 text-left shadow-[0_0_0_1px_#E4DED3] transition-colors hover:bg-[#FDFCFA] disabled:cursor-default"
           id="project-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
           onClick={() => setIsOpen(!isOpen)}
+          disabled={projects.length < 2}
         >
-          <Building2
-            className="h-4 w-4 shrink-0 opacity-65"
-            strokeWidth={1.7}
-          />
-          <span className="min-w-0 flex-1 truncate">
-            {selectedProject?.name || "No project selected"}
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F4F1EA] text-[#4D5B4B]">
+            <Building2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[11px] leading-4 text-[#7A807B]">
+              {projects.length > 1 ? `Project · ${projects.length} total` : "Your project"}
+            </span>
+            <span className="block truncate text-[13px] font-medium leading-5 text-[#202925]">
+              {selectedProject?.name || "No project yet"}
+            </span>
           </span>
           {projects.length > 1 ? (
             <ChevronDown
@@ -48,7 +53,7 @@ const ProjectSelector = () => {
             onClick={() => setIsOpen(false)}
           ></div>
           <div
-            className="absolute left-0 z-20 mt-2 w-full min-w-[260px] origin-top-left overflow-hidden rounded-md border border-[#D8D2C6] bg-white p-1.5 shadow-xl shadow-black/10 focus:outline-none"
+            className="absolute left-0 z-20 mt-1.5 w-full min-w-[220px] origin-top-left overflow-hidden rounded-lg bg-white p-1 shadow-[0_0_0_1px_#E4DED3,0_12px_32px_rgba(32,41,37,0.14)] focus:outline-none"
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="project-menu-button"
@@ -58,10 +63,10 @@ const ProjectSelector = () => {
               {projects.map((project) => (
                 <button
                   key={project.id}
-                  className={`flex min-h-10 w-full items-center gap-2 rounded px-3 text-left text-xs transition-colors ${
+                  className={`flex min-h-9 w-full items-center gap-2 rounded-md px-2.5 text-left text-[13px] transition-colors ${
                     selectedProject?.id === project.id
-                      ? "bg-[#eef2ff] font-semibold text-[#4D5B4B]"
-                      : "text-[#43504b] hover:bg-[#f5f3ed] hover:text-[#202925]"
+                      ? "bg-[#F4F1EA] font-medium text-[#202925]"
+                      : "text-[#4A524D] hover:bg-[#F4F1EA] hover:text-[#202925]"
                   }`}
                   role="menuitem"
                   tabIndex="-1"

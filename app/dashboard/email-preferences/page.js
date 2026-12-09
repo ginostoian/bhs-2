@@ -112,8 +112,8 @@ export default function EmailPreferencesPage() {
         }}
         className="max-w-4xl"
       >
-        <section className="border border-[#D8D2C6] bg-[#F4F1EA]">
-          <div className="flex items-center justify-between gap-5 border-b border-[#D8D2C6] px-5 py-5 sm:px-6">
+        <section className="rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]">
+          <div className="flex items-center justify-between gap-5 border-b border-[#EFEBE3] px-5 py-5 sm:px-6">
             <div>
               <h2 className="text-sm font-semibold text-[#202925]">
                 All email notifications
@@ -134,7 +134,7 @@ export default function EmailPreferencesPage() {
               <LoaderCircle className="h-6 w-6 animate-spin text-[#4D5B4B]" />
             </div>
           ) : (
-            <div className="divide-y divide-[#e5e2da]">
+            <div className="divide-y divide-[#EFEBE3]">
               {EMAIL_TYPES.map((type) => (
                 <div
                   key={type.key}
@@ -169,7 +169,7 @@ export default function EmailPreferencesPage() {
           <button
             type="submit"
             disabled={loading || saving}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#4D5B4B] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#3E4A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D5B4B] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#202925] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#303B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D5B4B] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
             {saving ? "Saving…" : "Save preferences"}

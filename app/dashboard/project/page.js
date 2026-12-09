@@ -46,12 +46,20 @@ const iso = (value) => (value ? new Date(value).toISOString() : null);
  */
 async function loadClientTimeline(projectId) {
   const [sections, tasks, milestones] = await Promise.all([
-    TaskSection.find({ project: projectId }).sort({ order: 1 }).select("name order").lean(),
+    TaskSection.find({ project: projectId })
+      .sort({ order: 1 })
+      .select("name order")
+      .lean(),
     Task.find({ project: projectId })
-      .select("name section status order estimatedDuration plannedStartDate actualStartDate completionDate")
+      .select(
+        "name section status order estimatedDuration plannedStartDate actualStartDate completionDate",
+      )
       .sort({ order: 1 })
       .lean(),
-    Milestone.find({ project: projectId }).sort({ date: 1 }).select("name date status").lean(),
+    Milestone.find({ project: projectId })
+      .sort({ date: 1 })
+      .select("name date status")
+      .lean(),
   ]);
   return {
     sections: sections.map((s) => ({ id: s._id.toString(), name: s.name })),
@@ -77,7 +85,7 @@ async function loadClientTimeline(projectId) {
 
 function DetailRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex gap-3 border-b border-[#e5e2da] py-4 last:border-b-0">
+    <div className="flex gap-3 border-b border-[#EFEBE3] py-4 last:border-b-0">
       <Icon
         aria-hidden="true"
         className="mt-0.5 h-4 w-4 shrink-0 text-[#4D5B4B]"
@@ -144,13 +152,13 @@ export default async function ProjectDetailsPage() {
         meta={{ label: "Project status", value: project.status }}
       />
 
-      <div className="grid gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)]">
-        <section className="border border-[#D8D2C6] bg-[#F4F1EA] p-5 sm:p-7">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
+        <section className="rounded-[10px] bg-white p-5 shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] sm:p-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-base font-semibold text-[#202925]">
+            <h2 className="text-[14px] font-semibold text-[#202925]">
               Overall progress
             </h2>
-            <span className="text-3xl font-medium tracking-[-0.035em] text-[#202925]">
+            <span className="text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-[#202925]">
               {progress}%
             </span>
           </div>
@@ -204,17 +212,18 @@ export default async function ProjectDetailsPage() {
           </div>
         </section>
 
-        <aside className="border border-[#D8D2C6] bg-[#f4f1e9] p-5 sm:p-7">
-          <h2 className="text-base font-semibold text-[#202925]">
+        <aside className="rounded-[10px] bg-white p-5 shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] sm:p-6">
+          <h2 className="text-[14px] font-semibold text-[#202925]">
             Project records
           </h2>
-          <p className="mt-2 text-xs leading-5 text-[#4D5B4B]">
+          <p className="mt-1 text-[13px] leading-5 text-[#5E6661]">
             Open the areas where your project documents and decisions are kept.
           </p>
-          <div className="mt-6 space-y-2">
+          <div className="mt-4">
             {[
               ["Quotes", "/dashboard/quotes"],
               ["Invoices", "/dashboard/invoices"],
+              ["Payments", "/dashboard/payments"],
               ["Project changes", "/dashboard/changes"],
               ["Photos", "/dashboard/photos"],
               ["Instructions", "/dashboard/instructions"],
@@ -222,7 +231,7 @@ export default async function ProjectDetailsPage() {
               <a
                 key={href}
                 href={href}
-                className="flex min-h-11 items-center justify-between border-b border-[#dcd8ce] text-xs font-semibold text-[#202925] transition-colors hover:text-[#4D5B4B]"
+                className="flex min-h-10 items-center justify-between border-b border-[#EFEBE3] text-[13.5px] text-[#202925] transition-colors last:border-b-0 hover:text-[#4D5B4B]"
               >
                 {label}
                 <span aria-hidden="true">→</span>
@@ -233,7 +242,7 @@ export default async function ProjectDetailsPage() {
       </div>
 
       {timeline && (
-        <section id="timeline" className="mt-7 scroll-mt-24 border border-[#D8D2C6] bg-[#FAF8F4] p-5 sm:p-7">
+        <section id="timeline" className="mt-8 scroll-mt-20">
           <ProjectTimeline
             variant="client"
             tasks={timeline.tasks}

@@ -1,9 +1,9 @@
 /*
  * Admin base layer. Everything is scoped to .admin-ui (set by AdminShell on
- * its root and on <html> while the admin is open) so the public site and the
- * client portal are untouched.
+ * its root and on <html> while the admin is open) and to .portal-ui (the client
+ * portal, set by ClientPortalShell), so the public site is untouched.
  */
-.admin-ui {
+:is(.admin-ui, .portal-ui) {
   font-family: var(--font-geist-sans), Satoshi, ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -11,37 +11,37 @@
   --admin-card: 0 0 0 1px #e4ded3, 0 1px 2px rgba(32, 41, 37, 0.04);
   --admin-pop: 0 0 0 1px #e4ded3, 0 16px 40px rgba(32, 41, 37, 0.16);
 }
-html.admin-ui,
-html.admin-ui body {
+html:is(.admin-ui, .portal-ui),
+html:is(.admin-ui, .portal-ui) body {
   background: #f7f5f0 !important;
 }
-.admin-ui ::selection {
+:is(.admin-ui, .portal-ui) ::selection {
   background: #dce5df;
 }
-.admin-ui .tabular-nums,
-.admin-ui td,
-.admin-ui [data-numeric] {
+:is(.admin-ui, .portal-ui) .tabular-nums,
+:is(.admin-ui, .portal-ui) td,
+:is(.admin-ui, .portal-ui) [data-numeric] {
   font-variant-numeric: tabular-nums;
 }
-.admin-ui code,
-.admin-ui kbd,
-.admin-ui .font-mono {
+:is(.admin-ui, .portal-ui) code,
+:is(.admin-ui, .portal-ui) kbd,
+:is(.admin-ui, .portal-ui) .font-mono {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Focus: one calm, consistent ring */
-.admin-ui :is(a, button, [role="button"], [tabindex]):focus-visible {
+:is(.admin-ui, .portal-ui) :is(a, button, [role="button"], [tabindex]):focus-visible {
   outline: 2px solid #4d5b4b;
   outline-offset: 2px;
 }
-.admin-ui :is(input, select, textarea):focus-visible {
+:is(.admin-ui, .portal-ui) :is(input, select, textarea):focus-visible {
   outline: none;
   border-color: #4d5b4b !important;
   box-shadow: 0 0 0 3px rgba(77, 91, 75, 0.15) !important;
 }
 
 /* Form controls: consistent height, border and placeholder */
-.admin-ui
+:is(.admin-ui, .portal-ui)
   :is(
     input[type="text"],
     input[type="email"],
@@ -62,51 +62,51 @@ html.admin-ui body {
   font-size: 13.5px;
   color: #202925;
 }
-.admin-ui :is(input, textarea)::placeholder {
+:is(.admin-ui, .portal-ui) :is(input, textarea)::placeholder {
   color: #a9a79f;
 }
-.admin-ui label {
+:is(.admin-ui, .portal-ui) label {
   color: #4a524d;
 }
 
 /* Cards and panels: hairline ring instead of heavy borders and shadows */
-.admin-ui .bg-white:is(.shadow, .shadow-sm, .shadow-md) {
+:is(.admin-ui, .portal-ui) .bg-white:is(.shadow, .shadow-sm, .shadow-md) {
   box-shadow: var(--admin-card) !important;
 }
-.admin-ui .bg-white:is(.shadow-lg, .shadow-xl, .shadow-2xl) {
+:is(.admin-ui, .portal-ui) .bg-white:is(.shadow-lg, .shadow-xl, .shadow-2xl) {
   box-shadow: var(--admin-pop) !important;
 }
 
 /* Modal backdrops: one tone across legacy dialogs */
-.admin-ui :is(.bg-black.bg-opacity-50, .bg-black\/50, .bg-gray-600.bg-opacity-50, .bg-gray-500.bg-opacity-75) {
+:is(.admin-ui, .portal-ui) :is(.bg-black.bg-opacity-50, .bg-black\/50, .bg-gray-600.bg-opacity-50, .bg-gray-500.bg-opacity-75) {
   background-color: rgba(32, 41, 37, 0.45) !important;
   backdrop-filter: blur(2px);
 }
 
 /* Tables: quiet header, comfortable rows, hover */
-.admin-ui table thead th {
+:is(.admin-ui, .portal-ui) table thead th {
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-transform: none;
   color: #7a807b;
 }
-.admin-ui table tbody tr:hover > td {
+:is(.admin-ui, .portal-ui) table tbody tr:hover > td {
   background-color: #fbfaf7;
 }
 
 /* Scrollbars */
-.admin-ui ::-webkit-scrollbar {
+:is(.admin-ui, .portal-ui) ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
-.admin-ui ::-webkit-scrollbar-thumb {
+:is(.admin-ui, .portal-ui) ::-webkit-scrollbar-thumb {
   background: #d8d2c6;
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
-.admin-ui ::-webkit-scrollbar-track {
+:is(.admin-ui, .portal-ui) ::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -120,6 +120,59 @@ html.admin-ui body {
     transform: none;
   }
 }
-.admin-ui .animate-admin-in {
+:is(.admin-ui, .portal-ui) .animate-admin-in {
   animation: admin-fade-in 160ms ease-out both;
+}
+
+/* Client portal: page help (components/brand/Faq compact) as a quiet card */
+.portal-ui .bh-help {
+  margin: 32px 0 0;
+  max-width: none;
+  padding: 16px 20px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--admin-card);
+}
+.portal-ui .bh-help .bh-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a65b43;
+}
+.portal-ui .bh-help h2 {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #202925;
+}
+.portal-ui .bh-help .bh-faq details {
+  border-color: #efebe3;
+}
+.portal-ui .bh-help .bh-faq details:last-child {
+  border-bottom: 0;
+}
+.portal-ui .bh-help .bh-faq summary {
+  padding-block: 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #202925;
+}
+.portal-ui .bh-help .bh-faq-answer {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5e6661;
+}
+.portal-ui .bh-help .bh-faq {
+  border-top-color: #efebe3;
+}
+.portal-ui .bh-help .bh-faq summary::after {
+  font-size: 16px;
+  color: #8b918c;
+}
+.portal-ui .bh-help .bh-faq-answer {
+  padding: 0 24px 12px 0;
 }

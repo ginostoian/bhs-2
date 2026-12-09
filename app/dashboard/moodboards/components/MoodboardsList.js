@@ -13,7 +13,7 @@ function formatDate(value) {
 
 function statusStyles(status) {
   if (status === "approved" || status === "completed") {
-    return "border-[#b8d9c5] bg-[#edf8f1] text-[#267448]";
+    return "border-[#b8d9c5] bg-[#edf8f1] text-[#2F6B3F]";
   }
   if (status === "shared") {
     return "border-[#c9d6f7] bg-[#f0f4ff] text-[#2455b8]";
@@ -23,7 +23,7 @@ function statusStyles(status) {
 
 export default function MoodboardsList({ moodboards }) {
   return (
-    <div className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+    <div className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
       {moodboards.map((moodboard) => (
         <Link
           key={moodboard.id}

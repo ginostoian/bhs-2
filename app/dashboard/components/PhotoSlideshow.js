@@ -9,7 +9,7 @@ export default function PhotoSlideshow({ photos }) {
   // Safety check for photos prop
   if (!photos || !Array.isArray(photos) || photos.length === 0) {
     return (
-      <div className="border border-[#D8D2C6] bg-[#F4F1EA] px-6 py-14 text-center">
+      <div className="rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] px-6 py-14 text-center">
         <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#EDE9E0] text-[#4D5B4B]">
           <ImageIcon aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
         </div>
@@ -52,7 +52,7 @@ export default function PhotoSlideshow({ photos }) {
   return (
     <div className="space-y-6">
       {/* Main Slideshow */}
-      <div className="relative overflow-hidden border border-[#D8D2C6] bg-[#EDE9E0]">
+      <div className="relative overflow-hidden rounded-[10px] bg-[#EDE9E0]">
         {/* Image Container */}
         <div className="relative aspect-video w-full">
           <img

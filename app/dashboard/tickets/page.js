@@ -33,7 +33,7 @@ const STATUS_OPTIONS = [
 
 function statusStyles(status) {
   if (status === "Resolved" || status === "Closed") {
-    return "border-[#b8d9c5] bg-[#edf8f1] text-[#267448]";
+    return "border-[#b8d9c5] bg-[#edf8f1] text-[#2F6B3F]";
   }
   if (status === "Waiting for Customer") {
     return "border-[#edd5aa] bg-[#fff8e9] text-[#8a6118]";
@@ -140,7 +140,7 @@ export default function TicketsPage() {
         }
       />
 
-      <div className="mb-6 flex flex-col gap-3 border border-[#D8D2C6] bg-[#F4F1EA] p-3 sm:flex-row">
+      <div className="mb-6 flex flex-col gap-3 rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)] p-3 sm:flex-row">
         <label className="relative flex-1">
           <span className="sr-only">Search tickets</span>
           <Search
@@ -173,11 +173,11 @@ export default function TicketsPage() {
       </div>
 
       {loading ? (
-        <div className="flex min-h-[260px] items-center justify-center border border-[#D8D2C6] bg-[#F4F1EA]">
+        <div className="flex min-h-[260px] items-center justify-center rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]">
           <LoaderCircle className="h-6 w-6 animate-spin text-[#4D5B4B]" />
         </div>
       ) : filteredTickets.length ? (
-        <ul className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+        <ul className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
           {filteredTickets.map((ticket) => (
             <li key={ticket._id} className="flex items-stretch">
               <Link

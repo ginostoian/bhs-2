@@ -111,8 +111,8 @@ export default function ProjectTimeline({
   const today = utcDay(new Date());
   const step = zoom === "day" ? 1 : 7;
   const labelWidth = isClient ? 220 : 248;
-  // Portal panels are square and bordered; admin cards are rounded rings
-  const surface = isClient ? "border border-[#D8D2C6]" : "rounded-[10px] shadow-[0_0_0_1px_#E4DED3]";
+  // Admin and client portal share the same card finish
+  const surface = "rounded-[10px] shadow-[0_0_0_1px_#E4DED3]";
   const todayOffset =
     layout.start && today >= layout.start && today <= layout.end
       ? daysBetween(layout.start, today) * layout.dayWidth + layout.dayWidth / 2

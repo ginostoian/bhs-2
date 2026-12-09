@@ -48,7 +48,7 @@ export default async function InstructionsPage() {
       </div>
 
       {instructions.length ? (
-        <div className="divide-y divide-[#D8D2C6] border-y border-[#D8D2C6] bg-[#F4F1EA]">
+        <div className="divide-y divide-[#EFEBE3] border-y border-[#EFEBE3] bg-[#F4F1EA]">
           {instructions.map((instruction) => (
             <div key={instruction.id} className="px-5 py-5 sm:px-6">
               <div className="flex items-start gap-4">

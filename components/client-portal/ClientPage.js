@@ -1,35 +1,52 @@
 import Link from "next/link";
 import { ArrowRight, Inbox } from "lucide-react";
 
-export function ClientPageHeader({ title, description, action, meta }) {
+// Client portal page kit, in the same finish as the admin kit
+// (components/admin/ui.js): calm headers, ring cards, ink primary buttons.
+export {
+  Panel as ClientPanel,
+  Stat as ClientStat,
+} from "@/components/admin/ui";
+
+const card =
+  "rounded-[10px] bg-white shadow-[0_0_0_1px_#E4DED3,0_1px_2px_rgba(32,41,37,0.04)]";
+
+export function ClientPageHeader({
+  title,
+  description,
+  action,
+  meta,
+  eyebrow,
+}) {
   return (
-    <div className="mb-8 flex flex-col gap-5 border-b border-[#D8D2C6] pb-7 sm:flex-row sm:items-end sm:justify-between">
+    <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#202925] sm:text-[36px]">
+        {eyebrow ? (
+          <p className="mb-1 text-[12px] font-medium text-[#A65B43]">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.025em] text-[#202925] sm:text-[24px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#4D5B4B] sm:text-[15px]">
+          <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-[#5E6661]">
             {description}
           </p>
         ) : null}
       </div>
       {action || meta ? (
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {meta ? (
-            <div className="border-l-2 border-[#4D5B4B] pl-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7c8682]">
-                {meta.label}
-              </p>
-              <p className="mt-1 text-lg font-semibold text-[#202925]">
-                {meta.value}
-              </p>
-            </div>
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-[12.5px] shadow-[0_0_0_1px_#E4DED3]">
+              <span className="text-[#7A807B]">{meta.label}</span>
+              <span className="font-medium text-[#202925]">{meta.value}</span>
+            </span>
           ) : null}
           {action}
         </div>
       ) : null}
-    </div>
+    </header>
   );
 }
 
@@ -37,10 +54,21 @@ export function ClientPrimaryLink({ href, children, className = "" }) {
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#4D5B4B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#3E4A3C] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D5B4B] focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-[#202925] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#303B33] hover:text-white ${className}`}
     >
       {children}
       <ArrowRight aria-hidden="true" className="h-4 w-4" />
+    </Link>
+  );
+}
+
+export function ClientSecondaryLink({ href, children, className = "" }) {
+  return (
+    <Link
+      href={href}
+      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-white px-3.5 text-[13px] font-medium text-[#202925] shadow-[0_0_0_1px_#E4DED3] transition-colors hover:bg-[#FAF8F4] hover:text-[#202925] ${className}`}
+    >
+      {children}
     </Link>
   );
 }
@@ -52,15 +80,19 @@ export function ClientEmptyState({
   icon: Icon = Inbox,
 }) {
   return (
-    <div className="border border-[#D8D2C6] bg-[#F4F1EA] px-6 py-14 text-center sm:px-10">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EDE9E0] text-[#4D5B4B]">
-        <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
+    <div className={`${card} px-6 py-12 text-center sm:px-10`}>
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F1EA] text-[#4D5B4B]">
+        <Icon
+          aria-hidden="true"
+          className="h-[18px] w-[18px]"
+          strokeWidth={1.75}
+        />
       </div>
-      <h2 className="mt-5 text-lg font-semibold text-[#202925]">{title}</h2>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#4D5B4B]">
+      <h2 className="mt-4 text-[15px] font-semibold text-[#202925]">{title}</h2>
+      <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-relaxed text-[#5E6661]">
         {description}
       </p>
-      {action ? <div className="mt-6">{action}</div> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
 }
@@ -71,14 +103,14 @@ export function ClientSectionHeading({
   actionLabel = "View all",
 }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-4">
-      <h2 className="text-base font-semibold tracking-[-0.01em] text-[#202925]">
+    <div className="mb-3 flex items-center justify-between gap-4">
+      <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#202925]">
         {title}
       </h2>
       {actionHref ? (
         <Link
           href={actionHref}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D5B4B] hover:text-[#3E4A3C]"
+          className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#4D5B4B] hover:text-[#202925]"
         >
           {actionLabel}
           <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

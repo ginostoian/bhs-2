@@ -7,6 +7,10 @@ import NotificationBell from "./components/NotificationBell";
 import { ProjectProvider } from "./components/ProjectContext";
 import ProjectSelector from "./components/ProjectSelector";
 import ClientPortalShell from "@/components/client-portal/ClientPortalShell";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import "@/styles/admin-tokens.css";
+import "@/styles/admin.css";
 
 const clientNavigation = [
   {
@@ -19,10 +23,24 @@ const clientNavigation = [
     name: "Your project",
     defaultOpen: true,
     items: [
-      { name: "Project details", href: "/dashboard/project", icon: "project" },
-      { name: "Quotes", href: "/dashboard/quotes", icon: "quotes" },
+      {
+        name: "Project & timeline",
+        href: "/dashboard/project",
+        icon: "project",
+      },
+      {
+        name: "Quotes",
+        href: "/dashboard/quotes",
+        icon: "quotes",
+        badgeKey: "quotes",
+      },
       { name: "Moodboards", href: "/dashboard/moodboards", icon: "moodboards" },
-      { name: "Project changes", href: "/dashboard/changes", icon: "changes" },
+      {
+        name: "Project changes",
+        href: "/dashboard/changes",
+        icon: "changes",
+        badgeKey: "changes",
+      },
       {
         name: "Instructions",
         href: "/dashboard/instructions",
@@ -36,7 +54,12 @@ const clientNavigation = [
     defaultOpen: true,
     items: [
       { name: "Invoices", href: "/dashboard/invoices", icon: "invoices" },
-      { name: "Payments", href: "/dashboard/payments", icon: "payments" },
+      {
+        name: "Payments",
+        href: "/dashboard/payments",
+        icon: "payments",
+        badgeKey: "payments",
+      },
       {
         name: "Quote archive",
         href: "/dashboard/quote-archive",
@@ -91,22 +114,27 @@ export default async function DashboardLayout({ children }) {
     redirect("/referrer");
   }
 
+  const fontClass = `${GeistSans.variable} ${GeistMono.variable}`;
+
   return (
     <ProjectProvider>
-      <ClientPortalShell
-        navGroups={clientNavigation}
-        user={session.user}
-        projectSelector={<ProjectSelector />}
-        notificationBell={
-          <NotificationBell
-            clientTone
-            userProjectStatus={session.user.projectStatus}
-          />
-        }
-        profileImage={<ProfileImage user={session.user} />}
-      >
-        {children}
-      </ClientPortalShell>
+      <div className={fontClass}>
+        <ClientPortalShell
+          fontClass={fontClass}
+          navGroups={clientNavigation}
+          user={session.user}
+          projectSelector={<ProjectSelector />}
+          notificationBell={
+            <NotificationBell
+              clientTone
+              userProjectStatus={session.user.projectStatus}
+            />
+          }
+          profileImage={<ProfileImage user={session.user} />}
+        >
+          {children}
+        </ClientPortalShell>
+      </div>
     </ProjectProvider>
   );
 }
