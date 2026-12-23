@@ -21,24 +21,23 @@ export const revalidate = 86400;
 
 const siteUrl = `https://${config.domainName}`;
 
-const socialProofTestimonials = [
-  {
-    name: "Louise Thorogood",
-    quote:
-      "The whole process was streamlined and efficient, with a detailed quote and a very high standard of work.",
-    sourceLabel: "Houzz Review",
-    sourceUrl:
-      "https://www.houzz.co.uk/viewReview/1802745/better-homes-studio-review",
-  },
-  {
-    name: "Shyra Muthusamy",
-    quote:
-      "The quality of workmanship is extremely high and they translated loose ideas into reality with excellent attention to detail.",
-    sourceLabel: "Houzz Review",
-    sourceUrl:
-      "https://www.houzz.co.uk/viewReview/1863607/better-homes-studio-review",
-  },
-];
+// What a reader of each kind of guide is likely to need next.
+const nextSteps = {
+  "house-extension": { title: "What would yours cost?", text: "Pick the type, size and postcode. You'll see the build, the fees and the VAT, without giving us your details.", label: "Price my extension", href: "/extension-calculator", end: "Thinking about extending? Send us your street." },
+  loft: { title: "What would yours cost?", text: "Pick your roof type and postcode. You'll see the build, the fees and the VAT, without giving us your details.", label: "Price my loft", href: "/loft-conversion-cost-calculator", end: "Not sure your loft is high enough? Ask us." },
+  kitchen: { title: "What would yours cost, fitted?", text: "Units, worktops, plumbing, electrics and fitting, priced for your room in about two minutes.", label: "Price my kitchen", href: "/kitchen-calculator", end: "Already have a kitchen plan? Let us check it before you order." },
+  bathroom: { title: "What would yours cost?", text: "Try it once with the layout you have and once with the layout you want. The difference is worth knowing.", label: "Price my bathroom", href: "/tools/bathroom-cost-calculator", end: "What's wrong with the bathroom you have?" },
+  default: { title: "Rather just ask someone?", text: "Twenty minutes on the phone with a builder. We'll tell you what applies to your house and what doesn't.", label: "Book a 20-minute call", href: BOOKING_URL, end: "What's bothering you about the house?" },
+};
+const getNextStep = ({ slug }) =>
+  nextSteps[
+    /finance|loans|checklist|refused/.test(slug) ? "default"
+      : slug.includes("loft") ? "loft"
+      : slug.includes("bathroom") ? "bathroom"
+      : slug.includes("extension") ? "house-extension"
+      : slug.includes("kitchen") ? "kitchen"
+      : "default"
+  ];
 
 const formatDate = (value) =>
   new Date(value).toLocaleDateString("en-GB", {
@@ -70,11 +69,9 @@ const buildArticleSchema = (article) => {
         jobTitle: article.author.job,
         url: `${siteUrl}/blog/author/${article.author.slug}`,
       },
-      publisher: {
-        "@type": "Organization",
-        name: "Better Homes",
-        url: siteUrl,
-      },
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-GB",
+      isPartOf: { "@id": `${siteUrl}/#website` },
     },
   ];
 
@@ -146,6 +143,7 @@ export function generateMetadata({ params }) {
 export default function ArticlePage({ params }) {
   const article = articles.find((x) => x.slug === params.articleId);
   if (!article) notFound();
+  const cta = getNextStep(article);
   const related = articles
     .filter(
       (x) =>
@@ -157,13 +155,14 @@ export default function ArticlePage({ params }) {
     .slice(0, 3);
   const faqs = [
     {
-      question: "How can I apply this guidance to my property?",
-      answer: `Use the guidance in “${article.title}” as a starting point for your brief. Your property, scope, design and site conditions need to be checked before you rely on an estimate or choose a construction route.`,
+      question: "Does this apply to my house?",
+      answer:
+        "Most of it, but every house has its own quirks. Send us your postcode and a few lines about what you're planning, and we'll tell you what's different about yours.",
     },
     {
-      question: "What should I bring to a conversation with Better Homes?",
+      question: "What do you need from me for a first conversation?",
       answer:
-        "Bring your property postcode, a short brief, your target budget and any drawings or survey information you already have. We can build from existing drawings or manage your relationship with a trusted independent architect if design support is needed.",
+        "Your postcode, what isn't working and a rough budget. Drawings help if you have them, but you don't need them. If the project needs an architect, we can recommend one.",
     },
   ];
   return (
@@ -177,7 +176,7 @@ export default function ArticlePage({ params }) {
           <h1 className="bh-title" style={{ maxWidth: 1000 }}>
             {article.title}
           </h1>
-          <p className="bh-lead">{article.description}</p>
+          <p className="bh-lead">{article.lead || article.description}</p>
           <div className="bh-small" style={{ marginTop: 24 }}>
             By{" "}
             <Link href={`/blog/author/${article.author.slug}`}>
@@ -219,18 +218,17 @@ export default function ArticlePage({ params }) {
           <aside>
             <p className="bh-eyebrow">Your project</p>
             <h2 className="bh-heading" style={{ fontSize: 28 }}>
-              Put the guidance into practice.
+              {cta.title}
             </h2>
             <p>
-              Discuss your property, drawings and priorities with our London
-              construction team.
+              {cta.text}
             </p>
             <a
               className="bh-button"
               style={{ marginTop: 24 }}
-              href={BOOKING_URL}
+              href={cta.href}
             >
-              Discuss your project
+              {cta.label}
             </a>
             <div style={{ marginTop: 40 }}>
               <p className="bh-eyebrow">Related reading</p>
@@ -245,9 +243,7 @@ export default function ArticlePage({ params }) {
               ))}
             </div>
             <p className="bh-small" style={{ marginTop: 32 }}>
-              Published figures are planning guidance. Your written quotation
-              confirms the scope, allowances, VAT and agreed price. See every
-              current figure on our{" "}
+              Prices here are a guide, not a quote for your home. See them all on our{" "}
               <Link className="bh-text-link" href="/prices">
                 London prices page
               </Link>
@@ -256,12 +252,12 @@ export default function ArticlePage({ params }) {
           </aside>
         </div>
       </article>
-      <Faq items={faqs} title="Using this guide for your home" />
+      <Faq items={faqs} title="And for your own home?" />
       <FaqSchema
         items={[...(article.faqs || []), ...faqs]}
         path={`/blog/${article.slug}`}
       />
-      <ProjectCTA />
+      <ProjectCTA title={cta.end} />
     </>
   );
 }

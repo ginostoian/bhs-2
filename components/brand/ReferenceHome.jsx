@@ -7,7 +7,7 @@ import { FaqSchema } from "./Schema";
 import EnquiryForm from "./EnquiryForm";
 import ProofStrip from "./ProofStrip";
 import MobileTrust from "./MobileTrust";
-import { HomeLiving, HomeHow, HomeAftercare } from "./HomeStory";
+import { HomeLoad, HomeHow, HomeAftercare } from "./HomeStory";
 export default class ReferenceHome extends React.Component {
   state = {
     narrow: false,
@@ -43,49 +43,49 @@ export default class ReferenceHome extends React.Component {
         img: "/assets/portfolio/extension-daniel-n19/daniel-home-extension-living-and-kitchen.webp",
         alt: "Kitchen-living space in a rear extension, N19",
         meta: "N19, North London · Extension and whole-home renovation",
-        title: "A family home opened to the garden",
+        title: "A house opened up to the garden",
         summary:
-          "A rear extension brings kitchen, dining and living together, with bathrooms and bedrooms renewed throughout the house.",
+          "A rear extension joined the kitchen, dining and living rooms. The bathrooms, bedrooms and storage were renewed in the same project.",
       },
       {
         href: "/portfolio/ava-e7",
         img: "/assets/portfolio/extension-ava-e7/side-return-extension-1.webp",
         alt: "Side-return kitchen extension, E7",
         meta: "E7, East London · Side-return extension",
-        title: "A side return turned into the kitchen-dining room",
+        title: "The side passage that became a dining room",
         summary:
-          "A narrow side return makes room for cooking, eating and spending time together, with rooflights bringing daylight into the kitchen.",
+          "The passage beside the kitchen became part of the room, with space to cook and eat and daylight from above.",
       },
       {
         href: "/portfolio/james-n8",
         img: "/assets/portfolio/extension-james-n8/extension-james-1.webp",
         alt: "Kitchen extension and renovation, N8",
         meta: "N8, North London · Extension and renovation",
-        title: "A brighter rear with a stronger garden connection",
+        title: "A kitchen that finally meets the garden",
         summary:
-          "A kitchen extension opens the back of the house to the garden, creating a brighter place to gather.",
+          "An extension opened the back of the house to the garden and brought more light into the kitchen.",
       },
     ].slice(0, count);
 
     const faqData = [
       {
         q: "How much does a project like mine cost?",
-        a: "It depends on size, structure, finishes and site conditions. Extensions and loft conversions are typically the largest investments, whole-home renovations vary most with scope. Use the calculators for an early construction-cost range, then we confirm a figure against your property and drawings.",
+        a: "Our recent jobs give a fair idea, all before VAT: bathrooms from about £7,700, flat renovations £25,000 to £71,000, whole houses £60,000 to £200,000, and a rear extension in Walthamstow at £88,900. Use the calculators for an early figure. We'll price your own home line by line.",
+      },
+      {
+        q: "How much will I have to organise myself?",
+        a: "Very little. One named person runs the job. They hold the keys, take deliveries, meet inspectors, deal with suppliers and keep the neighbours informed. You choose finishes from a list and approve any change in cost.",
+      },
+      {
+        q: "Can the price go up once you've started?",
+        a: "Only if you agree to it. If you want to change something, or we open a wall and find a problem, you get a written price first. We don't do the work until you approve it.",
       },
       {
         q: "Do I need an architect before I contact you?",
-        a: "No. Bring your own architect or choose one we recommend. With either route, you can ask us to coordinate discussions, follow up design questions and speak on your behalf with your agreement. The architect prepares the drawings; we build. You approve the design, budget and any changes.",
+        a: "No. Come to us with your own architect, or we can recommend one if the project needs drawings. The architect designs, we build, and we can handle the conversations between everyone if you'd like.",
       },
       {
-        q: "How much will I need to organise myself?",
-        a: "That is up to you. With managed coordination, we arrange discussions, follow up design questions and, with your agreement, speak to your architect on your behalf. We work through construction issues and involve the relevant professional where design input is needed. You receive clear options and approve the design, budget and changes. You can also manage the architect relationship yourself if you prefer.",
-      },
-      {
-        q: "How do you keep the build on track once work starts?",
-        a: "We agree the work and schedule before starting, then your project lead keeps you updated each week. If anything changes, we explain what it means for the cost and timing and ask for your agreement before doing the extra work.",
-      },
-      {
-        q: "What happens if something goes wrong after completion?",
+        q: "What happens if something goes wrong after you've finished?",
         a: businessFacts.workmanship,
       },
     ];
@@ -175,28 +175,27 @@ export default class ReferenceHome extends React.Component {
               <h1
                 style={{
                   margin: "0",
-                  fontSize: "clamp(40px, 5vw, 64px)",
+                  fontSize: "clamp(36px, 4.4vw, 56px)",
                   fontWeight: "500",
-                  lineHeight: "1.06",
+                  lineHeight: "1.08",
                   letterSpacing: "-0.02em",
                   textWrap: "pretty",
                 }}
               >
-                <span
-                  style={{
-                    display: "block",
-                    marginBottom: "28px",
-                    fontSize: "14px",
-                    lineHeight: "1.45",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#4D5B4B",
-                  }}
-                >
-                  {"London builders for extensions, loft conversions and renovations"}
-                </span>{" "}
-                {"A home that works beautifully for the life you live."}
+                {"London builders for extensions, loft conversions and renovations"}
               </h1>
+              <p
+                style={{
+                  margin: "0",
+                  fontSize: "clamp(21px, 2.2vw, 26px)",
+                  lineHeight: "1.35",
+                  fontWeight: "500",
+                  color: "#4D5B4B",
+                  textWrap: "pretty",
+                }}
+              >
+                {"You keep your evenings. We run the build."}
+              </p>
               <p
                 style={{
                   margin: "0",
@@ -208,7 +207,7 @@ export default class ReferenceHome extends React.Component {
                 }}
               >
                 {
-                  "More space, more daylight, a home that works for you. London extensions and renovations, with clear pricing and a team that keeps you informed."
+                  "One person looks after your project from the first visit to the last snag. They meet the deliveries, the inspectors and the neighbours. You get a weekly update, a price you can read line by line, and no extra you haven't approved in writing."
                 }
               </p>
               <MobileTrust />
@@ -250,7 +249,7 @@ export default class ReferenceHome extends React.Component {
                     lineHeight: "1.25",
                   }}
                 >
-                  {"Explore our work"}
+                  {"See finished homes"}
                 </a>
               </div>
             </div>
@@ -335,7 +334,7 @@ export default class ReferenceHome extends React.Component {
               }}
             >
               {
-                "\u201cThe whole process was streamlined and efficient. They submitted a very detailed quote which was competitively priced, and went on to do the work very quickly to a high standard.\u201d\n      "
+                "\u201cGino and his team managed the project seamlessly and kept everything on schedule throughout the renovation.\u201d"
               }
               <footer
                 style={{
@@ -344,16 +343,16 @@ export default class ReferenceHome extends React.Component {
                   color: "#4D5B4B",
                 }}
               >
-                {"Louise Thorogood \u00b7 "}
+                {"Mia F., whole-flat renovation \u00b7 "}
                 <a
-                  href="https://www.houzz.co.uk/viewReview/1802745/better-homes-studio-review"
+                  href="https://www.houzz.co.uk/pro/betterhomeslondon/better-homes"
                   style={{
                     color: "#4D5B4B",
                     textDecoration: "underline",
                     textUnderlineOffset: "3px",
                   }}
                 >
-                  {"Read the review on Houzz"}
+                  {"Reviews on Houzz"}
                 </a>
               </footer>
             </blockquote>
@@ -417,6 +416,8 @@ export default class ReferenceHome extends React.Component {
           </div>
         </section>
 
+        <HomeLoad />
+
         <section
           id="work"
           data-screen-label="Selected work"
@@ -466,7 +467,7 @@ export default class ReferenceHome extends React.Component {
                   textWrap: "pretty",
                 }}
               >
-                {"Completed homes across North and East London"}
+                {"Finished homes in North and East London"}
               </h2>
             </div>
             <a
@@ -618,7 +619,7 @@ export default class ReferenceHome extends React.Component {
                     textWrap: "pretty",
                   }}
                 >
-                  {"What would make your home work better?"}
+                  {"What isn't working at home?"}
                 </h2>
               </div>
               <p
@@ -632,7 +633,7 @@ export default class ReferenceHome extends React.Component {
                 }}
               >
                 {
-                  "Whether you need another bedroom, a kitchen everyone gravitates towards or a fresh start for the whole house, we can help you make more of the home you already love."
+                  "Start with the problem. It usually points to the right project, and sometimes to a cheaper one than you had in mind."
                 }
               </p>
             </div>
@@ -687,7 +688,7 @@ export default class ReferenceHome extends React.Component {
                   }}
                 >
                   {
-                    "Rear, side-return, wrap-around and double-storey extensions, including structural openings and the kitchen-living space that usually follows."
+                    "For the kitchen where two people are a crowd. Rear, side return, wraparound and double storey. Our latest, in Walthamstow, was £88,900 + VAT and took 12 weeks."
                   }
                 </p>
                 <span
@@ -742,7 +743,7 @@ export default class ReferenceHome extends React.Component {
                   }}
                 >
                   {
-                    "Rooflight, dormer and hip-to-gable conversions with the staircase, structure, insulation and bathroom resolved as one piece of work."
+                    "For when somebody needs a bedroom and nobody wants to move. Most take 8 to 12 weeks, and you can usually stay at home."
                   }
                 </p>
                 <span
@@ -797,7 +798,7 @@ export default class ReferenceHome extends React.Component {
                   }}
                 >
                   {
-                    "Full refurbishment of a house or flat, often after purchase: layout changes, services, kitchens, bathrooms and finishes under one programme."
+                    "For the house you've just bought, or the one you've put off for years. Wiring, plumbing, kitchen, bathrooms and paint, in the right order, with one team."
                   }
                 </p>
                 <span
@@ -827,7 +828,7 @@ export default class ReferenceHome extends React.Component {
             </a>
           </div>
         </section>
-        <HomeLiving />
+        
         <HomeHow />
 
         <section
@@ -877,7 +878,7 @@ export default class ReferenceHome extends React.Component {
                   textWrap: "pretty",
                 }}
               >
-                {"Find out what your plans could cost"}
+                {"Get a realistic figure before you speak to anyone"}
               </h2>
               <p
                 style={{
@@ -889,7 +890,7 @@ export default class ReferenceHome extends React.Component {
                 }}
               >
                 {
-                  "You do not need every detail decided to start thinking about cost. Our calculators give you an early building budget, so you can explore what might be possible before booking a conversation."
+                  "Most people don't ring a builder because they're worried about hearing the number. So look it up first, in private. Our calculators include the fees and VAT that others leave out, and you don't have to give us your details."
                 }
               </p>
               <p
@@ -902,7 +903,7 @@ export default class ReferenceHome extends React.Component {
                 }}
               >
                 {
-                  "Each calculator explains what its estimate includes. Your detailed quote will set out the work and costs for your home before you commit."
+                  "It's a guide, not a quote. When you're ready, we'll price your own home line by line."
                 }
               </p>
             </div>
@@ -1041,7 +1042,7 @@ export default class ReferenceHome extends React.Component {
                   textWrap: "pretty",
                 }}
               >
-                {"Before you get in touch"}
+                {"What people ask before they call"}
               </h2>
               <a
                 href="/faq"
@@ -1174,7 +1175,7 @@ export default class ReferenceHome extends React.Component {
                     textWrap: "pretty",
                   }}
                 >
-                  {"What would you love to come home to?"}
+                  {"Tell us what's bothering you about the house."}
                 </h2>
               </div>
               <p
@@ -1186,7 +1187,7 @@ export default class ReferenceHome extends React.Component {
                 }}
               >
                 {
-                  "Perhaps you have drawings ready. Perhaps you just know the kitchen feels cramped. Tell us where you are and what you would like to change. We will listen, talk through the possibilities and help you take the next step."
+                  "A few lines will do. You don't need drawings, a budget spreadsheet or the right words. We'll reply personally, usually within one working day, and tell you honestly whether we're the right builder for it."
                 }
               </p>
               <div

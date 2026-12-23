@@ -114,7 +114,7 @@ export default function CalculatorPage({ id, eyebrow, title, intro, points = [],
       <section className="bh-dark">
         <div className="bh-wrap bh-section bh-grid-two">
           <div>
-            <p className="bh-eyebrow">From estimate to fixed price</p>
+            <p className="bh-eyebrow">From estimate to written quote</p>
             <h2 className="bh-heading">Turn your budget into a plan</h2>
           </div>
           <div>

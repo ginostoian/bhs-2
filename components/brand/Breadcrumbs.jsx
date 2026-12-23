@@ -10,12 +10,14 @@ const labels = {
   "bathroom-renovation": "Bathroom renovations",
   "basement-conversion": "Basement conversions",
   portfolio: "Our work",
-  blog: "Blog",
+  blog: "Guides",
   dashboard: "Client portal",
   admin: "Administration",
   auth: "Account",
   signin: "Sign in",
   tos: "Terms",
+  locations: "Areas",
+  "our-guarantee": "Guarantee",
   faq: "FAQs",
   crm: "CRM",
   btu: "BTU",
@@ -103,6 +105,7 @@ export default function Breadcrumbs({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
+              "@id": `https://bhstudio.co.uk${path}#breadcrumb`,
               itemListElement: items
                 .filter((x) => x.href)
                 .map((x, i) => ({

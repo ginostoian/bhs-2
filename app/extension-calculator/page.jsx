@@ -68,7 +68,7 @@ export default async function Page() {
           body: (
             <p>
               Use your range to set a realistic budget, then get drawings and a structural design so builders can price the same thing. Compare quotes line by line against the breakdown in your PDF. For more detail read our{" "}
-              <Link href="/blog/house-extension-types">London extension cost guide</Link> and{" "}
+              <Link href="/blog/single-storey-extension-cost-london">London extension cost guide</Link> and{" "}
               <Link href="/blog/house-extension-types">types of house extension</Link>. Planning a side return? Read our{" "}
               <Link href="/blog/side-return-extension-cost-london">side return extension cost guide</Link>.
             </p>
@@ -80,7 +80,7 @@ export default async function Page() {
         { q: "Is a double-storey extension cheaper per square metre?", a: "Usually, yes. The foundations and roof are shared across two floors, so the cost per m² is often 10–20% lower than single storey, even though the total is higher." },
         { q: "Does the calculator include VAT and fees?", a: "Yes. It includes survey, design, engineer, building control, planning or certificate fees, party wall surveyors, a contingency and VAT at 20%. You can switch VAT off to compare with builders who quote ex VAT." },
         { q: "Do I need planning permission for an extension?", a: "Many single-storey rear extensions fit within permitted development: up to 3 m deep on terraced and semi-detached houses and 4 m on detached, or up to 6 m and 8 m under the prior approval scheme. Side, wraparound and double-storey extensions usually need planning permission." },
-        { q: "How accurate is the estimate?", a: "It is a budget range based on 2026 prices for typical projects, not a quote. The range narrows as your plans get more defined. A survey, drawings and a structural design are needed for a fixed price." },
+        { q: "How accurate is the estimate?", a: "It is a budget range based on 2026 prices for typical projects, not a quote. The range narrows as your plans get more defined. A survey, drawings and a structural design are needed for a firm quote." },
         { q: "Can I put this calculator on my website?", a: "Yes. Use the 'Add this calculator to your website' link next to the estimate to copy the embed code. It's free and always uses our latest prices." },
       ]}
       related={[{ href: "/house-extension", label: "Our extension service" }]}

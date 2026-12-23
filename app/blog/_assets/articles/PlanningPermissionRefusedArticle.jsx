@@ -35,7 +35,7 @@ const PlanningPermissionRefused = () => {
       {/* ============ AI ANSWER CAPSULE ============ */}
       <div className={styles.answerCapsule}>
         <p className={styles.p}>
-          Planning permission for house extensions and loft conversions in London is refused when proposals conflict with local planning policy - most commonly because of oversized designs, harm to neighbouring amenity, or non-compliance with conservation area rules. Nationally, around 10% of householder applications are refused each year, and London boroughs with extensive conservation areas and Article 4 Directions tend to refuse at higher rates than the national average. If your application is refused, you can revise and resubmit, pursue a formal appeal to the Planning Inspectorate (where around 36% of householder appeals succeed), or redesign within permitted development limits to bypass the planning system entirely. According to Better Homes, who manage the full design-and-build process for extensions and loft conversions across London, most refusals are avoidable with the right pre-application strategy and an experienced planning-led design approach.
+          Planning permission for house extensions and loft conversions in London is refused when proposals conflict with local planning policy - most commonly because of oversized designs, harm to neighbouring amenity, or non-compliance with conservation area rules. Nationally, around 10% of householder applications are refused each year, and London boroughs with extensive conservation areas and Article 4 Directions tend to refuse at higher rates than the national average. If your application is refused, you can revise and resubmit, pursue a formal appeal to the Planning Inspectorate (where around 36% of householder appeals succeed), or redesign within permitted development limits to bypass the planning system entirely. Many refusals can be avoided by checking the local rules, or asking the council for advice, before you apply.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ const PlanningPermissionRefused = () => {
       </p>
       <p className={styles.p}>
         For the adjacent topics this article touches, see our{" "}
-        <Link className="text-[#4D5B4B] underline-offset-2 hover:underline" href="/blog/planning-permission-loft-conversion-london">
+        <Link className="text-[#4D5B4B] underline-offset-2 hover:underline" href="/blog/loft-conversions-london-complete-guide-2026#planning">
           loft planning permission guide
         </Link>
         ,{" "}
@@ -110,7 +110,7 @@ const PlanningPermissionRefused = () => {
           complete loft conversion guide
         </Link>
         ,{" "}
-        <Link className="text-[#4D5B4B] underline-offset-2 hover:underline" href="/blog/loft-conversion-vs-house-extension-london">
+        <Link className="text-[#4D5B4B] underline-offset-2 hover:underline" href="/blog/loft-conversions-london-complete-guide-2026#loft-or-extension">
           loft conversion vs extension comparison
         </Link>
         , and{" "}

@@ -475,7 +475,7 @@ export default function CalculatorApp({ id, embed = false, service }) {
               )}
               {calc.kind !== "btu" ? (
                 <div className={s.cta}>
-                  <h3>Want a fixed price for your home?</h3>
+                  <h3>Want a written price for your own home?</h3>
                   <p>Talk it through with our team. We&apos;ll tell you honestly whether the budget works, what to prioritise and what would change the number.</p>
                   <div className={s.actions} style={{ marginTop: 0 }}>
                     <a className={s.primary} href={BOOKING_URL} {...linkProps} target="_blank" rel="noopener">

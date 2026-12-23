@@ -38,3 +38,17 @@ The owner confirmed a 5.0/5 rating across all review platforms and requested ins
 ## Owner-confirmed update — 29 October 2026
 
 The owner confirmed more than 12 years in business, hundreds of completed projects and a 5-star rating on every review platform. Public wording: "12+ years" and "Hundreds of London homes" (`libs/businessFacts.js`). No exact project total is published. Organization schema now cites the Best of Houzz 2023 award, which is documented in the existing announcement article.
+
+## Owner-confirmed update — 23 December 2026
+
+The owner confirmed these are true of every job, so the website may promise them:
+
+- One named contact runs the job from first visit to handover, with a weekly update.
+- No unagreed extras. A cost change is priced in writing and approved by the client before the work is done.
+- We run the job without the client there: hold keys, meet deliveries, and deal with inspectors, suppliers and neighbours.
+- Regular photo updates, and the site left clean each day.
+- Help with building control and with the client's shopping list.
+
+Still not to be claimed: "fixed price", insurance-backed guarantee, on-time delivery, or membership of FMB, TrustMark or Checkatrade.
+
+Area pages for Chelsea, Kensington, Notting Hill and Dalston show no local jobs (`showJobs: false` in `libs/areaDetails.js`) and must not imply that a reviewer lives there. Remove the flag once there is a local job to show.

@@ -17,7 +17,7 @@ const groups = [
     [
       ["Our work", "/portfolio"],
       ["About", "/about"],
-      ["Blog", "/blog"],
+      ["Guides", "/blog"],
       ["Cost planning", "/tools"],
       ["London prices", "/prices"],
       ["Where we work", "/locations"],
@@ -49,10 +49,7 @@ export default function Footer() {
             Better Homes
           </Link>
           <p>
-            A London construction company specialising in extensions, loft
-            conversions and whole-home renovations. We also deliver standalone
-            kitchens and bathrooms. Bring your architect or choose one we
-            recommend, with optional coordination support either way.
+            London builders for extensions, loft conversions and whole-home renovations, and for kitchens and bathrooms on their own. One named person runs your job, so you don&apos;t have to.
           </p>
           <p id="where-we-work" className="bh-small">
             Central, North and East London, with selected projects in South

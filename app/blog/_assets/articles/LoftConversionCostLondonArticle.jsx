@@ -573,7 +573,7 @@ export default function LoftConversionCostLondonArticle() {
       </figure>
       <p className={styles.p}>
         If you're still deciding between going up or out, our{" "}
-        <Link href="/blog/loft-conversion-vs-house-extension-london">
+        <Link href="/blog/loft-conversions-london-complete-guide-2026#loft-or-extension">
           loft conversion vs house extension guide
         </Link>{" "}
         compares the cost per m² and the disruption of each.
@@ -710,7 +710,7 @@ export default function LoftConversionCostLondonArticle() {
         building work for up to 10 years after it was finished, instead of four.
         In practice, a loft built without the right consent can come back to
         haunt you at sale for a decade. Our{" "}
-        <Link href="/blog/planning-permission-loft-conversion-london">
+        <Link href="/blog/loft-conversions-london-complete-guide-2026#planning">
           planning permission guide for London lofts
         </Link>{" "}
         covers borough rules in detail.
@@ -854,7 +854,7 @@ export default function LoftConversionCostLondonArticle() {
         so planning doesn't take you by surprise.
       </p>
       <p className={styles.p}>
-        When you're ready to turn a budget into a fixed price, we can survey
+        When you're ready to turn a budget into a written quote, we can survey
         the roof, check the head height and give you an itemised quote. One
         construction contract covers the build, and we coordinate your
         architect, engineer and party wall surveyors. Start with the{" "}

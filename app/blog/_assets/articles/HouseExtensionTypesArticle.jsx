@@ -36,15 +36,14 @@ export default function TypesOfHouseExtensionsLondon() {
 
       {/* ── AI ANSWER CAPSULE ───────────────────────────────────────────── */}
       <p className={styles.p}>
-        There are nine types of house extensions used on London homes: rear, side return,
+        House extensions in London come in nine types: rear, side return,
         wraparound, double storey, over-structure, loft, basement, garage conversion and glazed
         extensions. In 2026, London build costs run from £1,400 per m² for a garage conversion to
         £6,500 per m² for a new basement. Your plot geometry, not your budget, usually decides
         which is possible.
       </p>
       <p className={styles.p}>
-        Already know which type suits your home? See how we plan and build them on our{" "}
-        <Link href="/house-extension">house extensions in London</Link> page, or price your own
+        Already know which type suits your home? See real job prices from our{" "}<Link href="/house-extension">extension builders in London</Link>, or price your own
         layout with the <Link href="/extension-calculator">extension cost calculator</Link>.
       </p>
 
@@ -208,7 +207,7 @@ export default function TypesOfHouseExtensionsLondon() {
         A <Link href="/loft-conversion">loft conversion</Link> extends into the roof rather than the plot, which
         is why it survives on sites where nothing else fits. London costs run from around £60,000 for a rooflight
         conversion to £120,000 for a full mansard. If you are weighing this against building out, our{" "}
-        <Link href="/blog/loft-conversion-vs-house-extension-london">loft conversion vs house extension comparison</Link>{" "}
+        <Link href="/blog/loft-conversions-london-complete-guide-2026#loft-or-extension">loft conversion vs house extension comparison</Link>{" "}
         sets the two side by side.
       </p>
 
@@ -395,7 +394,7 @@ export default function TypesOfHouseExtensionsLondon() {
         Fees moved on 1 April 2026: £548 for a householder application, £274 for a lawful development certificate for
         proposed works, and eight weeks statutory determination from validation. Buy the certificate even where no
         application is needed – it is the document your buyer&apos;s solicitor will ask for. Our{" "}
-        <Link href="/blog/planning-permission-loft-conversion-london">permitted development guide</Link> works through the conditions in
+        <Link href="/blog/loft-conversions-london-complete-guide-2026#planning">permitted development guide</Link> works through the conditions in
         full, and <Link href="/blog/planning-permission-refused-london">why London extensions get refused</Link> covers
         the recovery route if a decision goes against you.
       </p>

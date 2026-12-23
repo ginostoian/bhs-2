@@ -52,7 +52,7 @@ export default function PublicHelp() {
     items = [
       q(
         "Is this estimate a quotation?",
-        "No. The calculator gives an early planning figure from the inputs and assumptions shown. A quotation follows a review of your property, drawings, access and specification. Check the results for VAT, fees and fit-out allowances before comparing figures.",
+        "No. It's an early figure based on what you've entered. A quote comes after we've seen the house. Check whether VAT and fees are included before you compare it with anything else.",
       ),
       q(
         "What information makes the estimate more useful?",
@@ -60,18 +60,18 @@ export default function PublicHelp() {
       ),
       q(
         "Can you build from drawings I already have?",
-        "Bring your own architect or choose one we recommend. Either way, Better Homes builds your home and can manage the coordination for you: arranging discussions, following up questions and speaking on your behalf with your agreement. You stay in control of the design, budget and approvals. Your architect prepares the drawings and agreed professional submissions; we manage construction. Our proposal sets out the coordination support you want, each appointment and the fees before you commit.",
+        "You can bring your own, or we'll recommend one. They're appointed by you and design the project; we build it. If you'd like, we'll handle the questions back and forth and only bring you the decisions.",
       ),
     ];
   else if (path.includes("submitted"))
     items = [
       q(
         "What happens next?",
-        "The team reviews your enquiry and contacts you using the details provided. Keep any drawings, property information and questions together so the first conversation can focus on your priorities.",
+        "One of us reads it and gets in touch, usually within one working day. If you have drawings or photos, keep them handy.",
       ),
       q(
         "Can I add information to my enquiry?",
-        "Yes. Contact Better Homes and mention the name and email address used in your enquiry so the team can connect the additional details with your project.",
+        "Yes. Reply to us or call, and mention the name you used so we can add it to your enquiry.",
       ),
     ];
   else if (path.includes("form"))
@@ -89,22 +89,22 @@ export default function PublicHelp() {
     items = [
       q(
         "How should I use these renovation guides?",
-        "Use the guides to prepare your brief, identify questions and compare scopes. Published costs are planning guidance tied to the stated date and assumptions, rather than a quotation for your property.",
+        "Use them to set a budget, check a quote and know what to ask. Prices are a guide for the date shown, not a quote for your home.",
       ),
       q(
         "Can you help apply a guide to my London home?",
-        "Yes. Bring your postcode, drawings if available and the questions the guide raises. We can discuss feasibility, construction scope and where specialist design advice is needed.",
+        "Yes. Send your postcode and what you're thinking of. We'll tell you what applies to your house and what doesn't.",
       ),
     ];
   else if (path.startsWith("/portfolio"))
     items = [
       q(
         "Can you deliver a similar project in my home?",
-        "The photographs show completed Better Homes projects. A similar result depends on your property, structure, permissions, specification and budget. We can review those constraints with you before recommending a route.",
+        "Very likely something close to it. It depends on your house, what's allowed there and your budget. Tell us which one you like and where you live, and we'll say.",
       ),
       q(
         "Can I use these projects to brief my architect?",
-        "Yes. Note the layouts, light, materials and details you like. Your architect can then assess what is appropriate for your home, and we can contribute buildability and construction cost advice.",
+        "Yes. Send them the pictures you like. Then we can tell you both what it would cost to build.",
       ),
     ];
   else if (path.includes("privacy") || path === "/tos")
@@ -144,15 +144,15 @@ export default function PublicHelp() {
     items = [
       q(
         "Where in London do you work?",
-        "Our focus is Central, North and East London, with selected projects in South London. Send your postcode and a short brief so we can confirm the fit for your project.",
+        "Mostly Central, North and East London, with some projects south of the river. Send your postcode and we'll tell you straight away.",
       ),
       q(
-        "What does design and build mean at Better Homes?",
-        "Bring your own architect or choose one we recommend. Either way, Better Homes builds your home and can manage the coordination for you: arranging discussions, following up questions and speaking on your behalf with your agreement. You stay in control of the design, budget and approvals. Your architect prepares the drawings and agreed professional submissions; we manage construction. Our proposal sets out the coordination support you want, each appointment and the fees before you commit.",
+        "Do you provide the architect?",
+        "You can bring your own, or we'll recommend one. They're appointed by you and design the project; we build it. If you'd like, we'll handle the questions back and forth and only bring you the decisions.",
       ),
       q(
         "Do you take on standalone kitchens and bathrooms?",
-        "Yes. We deliver kitchen and bathroom renovations as individual projects as well as within extensions and whole-home renovations.",
+        "Yes. You get the same named contact and the same line-by-line price as on a bigger job.",
       ),
     ];
   return <Faq items={items} />;

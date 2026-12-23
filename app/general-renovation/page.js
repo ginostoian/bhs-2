@@ -3,14 +3,14 @@ import { getSEOTags } from "@/libs/seo";
 import { getPageFaqs } from "@/libs/pageFaqs";
 import ServicePage from "@/components/brand/ServicePage";
 export const metadata = getSEOTags({
-  title: "Full House Renovation & Refurbishment London | Better Homes",
+  title: "Full House Renovation London | One Team, Real Prices | Better Homes",
   description:
-    "Full house renovations in London: layout changes, rewiring, plumbing, kitchens, bathrooms and finishes delivered by one accountable team. 12+ years, 5-star reviews.",
+    "Whole house and flat renovation in London. Recent flats £25,000 to £71,000 + VAT. One named person runs it, no unapproved extras, weekly updates with photos.",
   canonicalUrlRelative: "/general-renovation",
   openGraph: {
-    title: "Full House Renovation & Refurbishment London | Better Homes",
+    title: "Full House Renovation London | One Team, Real Prices | Better Homes",
     description:
-      "Whole-home renovation in London with one accountable team managing the full scope from structural work and M&E through kitchens, bathrooms and finishes.",
+    "Whole house and flat renovation in London. Recent flats £25,000 to £71,000 + VAT. One named person runs it, no unapproved extras, weekly updates with photos.",
     url: `https://${config.domainName}/general-renovation`,
   },
   keywords: [
@@ -21,44 +21,12 @@ export const metadata = getSEOTags({
   ],
 });
 const inclusionItems = [
-  {
-    title: "Structural changes and layout reworking",
-    body:
-      "Wall removals, openings, strengthening work and layout changes that make the house feel better organised and easier to live in. If the wider scope includes a house extension or loft conversion, we coordinate that as part of one joined-up plan.",
-    links: [
-      { label: "house extension", href: "/house-extension" },
-      { label: "loft conversion", href: "/loft-conversion" },
-    ],
-  },
-  {
-    title: "Rewiring, plumbing and heating upgrades",
-    body:
-      "The hidden backbone of the renovation: electrics, pipework, boilers, radiators, controls and the system upgrades older London homes often need.",
-  },
-  {
-    title: "Kitchen and bathroom delivery",
-    body:
-      "Not as stand-alone projects bolted on afterwards, but as part of one joined-up renovation. If you need a kitchen renovation or bathroom renovation, those decisions are coordinated with the rest of the home so the result feels coherent.",
-    links: [
-      { label: "kitchen renovation", href: "/kitchen-renovation" },
-      { label: "bathroom renovation", href: "/bathroom-renovation" },
-    ],
-  },
-  {
-    title: "Plastering, flooring and joinery",
-    body:
-      "The surfaces and details that make the difference between a house that merely looks newer and one that feels properly finished.",
-  },
-  {
-    title: "Decoration and final finishing",
-    body:
-      "Painting, trim, hardware, final fit-off and the detail work that determines whether the result feels premium or rushed.",
-  },
-  {
-    title: "Programme control and quality management",
-    body:
-      "Scope reviews, sequencing, milestone checks, weekly updates, snagging and one team owning the result through handover.",
-  },
+  { title: "Walls and layout", body: "Walls out, doorways moved, steel in where it's needed. If you're also extending or converting the loft, it's planned as one job." },
+  { title: "Wiring, pipes and heating", body: "The part nobody sees and everybody notices when it fails. It's done first, while the walls are open." },
+  { title: "Kitchen and bathrooms", body: "Ordered early, checked on arrival and fitted by the same team, so nobody is waiting for somebody else's plumber." },
+  { title: "Plaster, floors and joinery", body: "Straight walls, quiet floors, doors that close." },
+  { title: "Decoration", body: "Two proper coats and clean edges, once the dust has settled." },
+  { title: "Everything in between", body: "Skips, deliveries, inspections, the shopping list, the neighbours and the certificates at the end." },
 ];
 const costRows = [
   {
@@ -90,4 +58,4 @@ const costRows = [
     high: "£196,000 to £350,000+",
   },
 ];
-export default function Page(){return <ServicePage heading="Full house renovations in London" name="Whole-home renovations" path="/general-renovation" title="One team for every room, from the rewire to the last coat of paint." intro="We renovate flats and houses across London. Recent flats in Limehouse, Bankside and St John's Wood came to £37,000 to £71,000 + VAT, each with two bathrooms and a kitchen. Whole houses in Tottenham and Tufnell Park ran to about £100,000. You get one project lead, weekly updates and a written price for every room." image="/assets/portfolio/extension-daniel-n19/daniel-home-extension-living-and-kitchen.webp" range="Flats about £25,000 to £71,000 + VAT; houses £60,000 to £200,000+" timeline="4 to 6 weeks for most flats; 3 to 8 months for houses" guarantee="10 years structural; 2 years kitchen and bathroom installation; 1 year decoration" costs={[]} scope={inclusionItems} faqs={getPageFaqs("renovation")} projects={["daniel-n19", "james-n8", "ava-e7"]} costRows={costRows} />;}
+export default function Page(){return <ServicePage heading="Full house renovations in London" name="Whole-home renovations" path="/general-renovation" title="Come home to it finished, not to a list of people to ring." intro="A whole-house renovation has hundreds of moving parts. You need to know about perhaps twenty. One named person looks after the rest. Recent flats in Limehouse, Bankside and St John's Wood came to £37,000 to £71,000 + VAT, each with two bathrooms and a kitchen. Whole houses in Tottenham and Tufnell Park ran to about £100,000." image="/assets/portfolio/extension-daniel-n19/daniel-home-extension-living-and-kitchen.webp" range="Flats about £25,000 to £71,000 + VAT; houses £60,000 to £200,000+" timeline="4 to 6 weeks for most flats; 3 to 8 months for houses" guarantee="10 years structural; 2 years kitchen and bathroom installation; 1 year decoration" costs={[]} scope={inclusionItems} faqs={getPageFaqs("renovation")} projects={["daniel-n19", "james-n8", "ava-e7"]} costRows={costRows} />;}

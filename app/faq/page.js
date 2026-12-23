@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import RelatedGuides from "@/components/brand/RelatedGuides";
 import Link from "next/link";
 import Image from "next/image";
@@ -9,12 +10,12 @@ import { FaqSchema } from "@/components/brand/Schema";
 import { ProjectCards, ProjectCTA } from "@/components/brand/ServicePage";
 import { getPortfolioProjects } from "@/libs/portfolio-projects";
 export const metadata = getSEOTags({
-  title: "Renovation FAQs London | Better Homes",
+  title: "Renovation & Extension FAQs: Cost, Time, Permission | Better Homes",
   description:
-    "Answers to common questions about London home renovations, extensions, loft conversions, timelines, guarantees, planning, and costs.",
+    "What London extensions, lofts, kitchens and renovations cost, how long they take, what needs permission and what happens if something goes wrong.",
   canonicalUrlRelative: "/faq",
   openGraph: {
-    title: "Renovation FAQs London | Better Homes",
+    title: "Renovation & Extension FAQs: Cost, Time, Permission | Better Homes",
     description:
       "Frequently asked questions for London homeowners planning renovation, extension, kitchen, bathroom and loft projects.",
     url: `https://${config.domainName}/faq`,
@@ -26,4 +27,4 @@ export const metadata = getSEOTags({
     "bathroom renovation FAQ",
   ],
 });
-export default function Page(){const groups=[["Before we begin","faq"],["Loft conversions","loft"],["Whole-home renovations","renovation"],["Kitchens","kitchen"],["Bathrooms","bathroom"]];const seen=new Set();const all=groups.flatMap(([,key])=>getPageFaqs(key)).filter(x=>{if(seen.has(x.question))return false;seen.add(x.question);return true;});return <main><section className="bh-wrap bh-section"><p className="bh-eyebrow">Questions, answered</p><h1 className="bh-title">Plan with a clearer picture.</h1><p className="bh-lead">Practical answers about London building projects, budgets, drawings and life during the work. For a decision about your own property, we can review the details with you.</p></section><Faq items={all} title="Your project, from first conversation to aftercare"/><FaqSchema items={all} path="/faq"/><ProjectCTA/><RelatedGuides context="faq" /></main>;}
+export default function Page(){const groups=[["Before we begin","faq"],["Loft conversions","loft"],["Whole-home renovations","renovation"],["Kitchens","kitchen"],["Bathrooms","bathroom"]];const seen=new Set();const all=groups.flatMap(([,key])=>getPageFaqs(key)).filter(x=>{if(seen.has(x.question))return false;seen.add(x.question);return true;});return <main><section className="bh-wrap bh-section"><p className="bh-eyebrow">Questions, answered</p><h1 className="bh-title">What people ask before they hire a builder</h1><p className="bh-lead">Cost, time, mess, permission and what happens if it goes wrong. Short answers with real numbers. If yours isn&apos;t here, ask us.</p></section><Faq items={all} title="The questions, and straight answers"/><FaqSchema items={all} path="/faq"/><PageSchema type="WebPage" name="Questions people ask before hiring a builder" description="Answers on cost, time, permission and guarantees for London building projects." path="/faq" /><ProjectCTA/><RelatedGuides context="faq" /></main>;}

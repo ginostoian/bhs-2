@@ -14,6 +14,7 @@ import {
 const leadSchema = mongoose.Schema(
   {
     attribution: {
+      // First-party website measurement, sent with the enquiry form
       firstLandingPath: String,
       landingPath: String,
       source: String,
@@ -21,6 +22,15 @@ const leadSchema = mongoose.Schema(
       campaign: String,
       capturedAt: Date,
       consent: String,
+      // Campaign tags and spend recorded in the CRM
+      utmSource: String,
+      utmMedium: String,
+      utmCampaign: String,
+      utmTerm: String,
+      utmContent: String,
+      referrer: String,
+      landingPage: String,
+      acquisitionCost: { type: Number, min: 0, default: 0 },
     },
     qualification: { service: String, stage: String, budget: String },
     // Basic Information
@@ -253,16 +263,6 @@ const leadSchema = mongoose.Schema(
     emailSuppressed: { type: Boolean, default: false, index: true },
     emailSuppressionReason: String,
     lastAutomatedEmailAt: Date,
-    attribution: {
-      utmSource: String,
-      utmMedium: String,
-      utmCampaign: String,
-      utmTerm: String,
-      utmContent: String,
-      referrer: String,
-      landingPage: String,
-      acquisitionCost: { type: Number, min: 0, default: 0 },
-    },
 
     // Status flags
     isActive: {

@@ -516,7 +516,7 @@ export default function SingleStoreyExtensionCostLondon() {
       <p className={styles.p}>{businessFacts.architect} {businessFacts.workmanship} {businessFacts.insurance}</p>
       <p className={styles.p}>
         If you know roughly what you want to build,{" "}
-        <Link href="/house-extension">get a fixed extension quote</Link> and we
+        <Link href="/house-extension">get a written price from our extension builders</Link> and we
         will price your actual footprint rather than a national average. Or book
         a free consultation and we will tell you honestly what your budget will
         and will not buy.

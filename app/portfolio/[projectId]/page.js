@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import RelatedGuides from "@/components/brand/RelatedGuides";
 import ProjectGallery from "@/components/brand/ProjectGallery";
 import Faq from "@/components/brand/Faq";
@@ -40,8 +41,8 @@ export function generateMetadata({ params }) {
     });
   }
 
-  const title = `${project.title} | Better Homes Case Study`;
-  const description = `${project.category} in ${project.location} by Better Homes. ${project.teaser} See the scope, photos and finished result.`;
+  const title = `${project.title} | Better Homes`;
+  const description = project.teaser.length > 150 ? `${project.teaser.slice(0, 150).replace(/[\s,]+\S*$/, "")}…` : project.teaser;
 
   return getSEOTags({
     title,
@@ -70,18 +71,19 @@ export default function ProjectPage({ params }) {
   const images = [...new Set([project.coverImage, ...project.images])];
   const faqs = [
     {
-      question: `Could you deliver a similar project to this ${project.location} home?`,
-      answer: `We can review a similar brief with you. The work shown here is ${facts.projectType.toLowerCase()}. Your existing structure, access, approvals and specification will determine the right scope and construction approach for your property.`,
+      question: `Could you do something like this ${project.location.split(",")[0]} project in my home?`,
+      answer:
+        "Probably something close to it. It depends on your house, what's allowed on your street and your budget. Tell us what you like about this one and where you live, and we'll tell you what would carry over.",
+    },
+    {
+      question: "Would mine cost the same?",
+      answer:
+        "Not exactly, because no two houses are the same behind the plaster. We price yours line by line, and we don't add anything unless you've approved it in writing.",
     },
     {
       question: "Can I bring my own architect or drawings?",
       answer:
-        "Bring your own architect or choose one we recommend. Either way, Better Homes builds your home and can manage the coordination for you: arranging discussions, following up questions and speaking on your behalf with your agreement. You stay in control of the design, budget and approvals. Your architect prepares the drawings and agreed professional submissions; we manage construction. Our proposal sets out the coordination support you want, each appointment and the fees before you commit.",
-    },
-    {
-      question: "Will my project cost the same as this one?",
-      answer:
-        "Each quotation is based on the property and agreed scope. Photographs cannot establish structural work, access constraints, services or product allowances. Share your brief and drawings so we can discuss a realistic budget.",
+        "Yes. If you don't have an architect, we can recommend one. They design it and we build it, and we'll talk to them directly if you'd like.",
     },
   ];
   return (
@@ -103,6 +105,7 @@ export default function ProjectPage({ params }) {
         }}
       />
       <FaqSchema items={faqs} path={`/portfolio/${project.slug}`} />
+      <PageSchema name={project.title} description={project.teaser} path={`/portfolio/${project.slug}`} />
       <section className="bh-wrap bh-section">
         <p className="bh-eyebrow">
           {project.location} · {project.category}
@@ -114,7 +117,7 @@ export default function ProjectPage({ params }) {
         </h1>
         <p className="bh-lead">{project.teaser}</p>
         {project.servicePath && <div className="bh-actions">
-          <Link className="bh-button" href={`/contact?service=${encodeURIComponent(project.serviceName)}#brief`}>Discuss a similar project</Link>
+          <Link className="bh-button" href={`/contact?service=${encodeURIComponent(project.serviceName)}#brief`}>Ask about one like this</Link>
           <Link className="bh-text-link" href={project.servicePath}>Explore {project.serviceName.toLowerCase()} →</Link>
         </div>}
         <dl className="bh-facts" style={{ marginTop: 40 }}>
@@ -157,7 +160,7 @@ export default function ProjectPage({ params }) {
           </p>
         </div>
         <div>
-          <h3 style={{ fontSize: 22 }}>The work we delivered</h3>
+          <h3 style={{ fontSize: 22 }}>What we did</h3>
           <ul className="bh-list">
             {facts.scope.map((x) => (
               <li key={x}>{x}</li>
@@ -167,9 +170,9 @@ export default function ProjectPage({ params }) {
       </section>
       <section id="project-details" className="bh-band">
         <div className="bh-wrap bh-section">
-          <p className="bh-eyebrow">A closer look</p>
+          <p className="bh-eyebrow">In detail</p>
           <h2 className="bh-heading">
-            The details that make this home its own
+            A closer look at the work
           </h2>
           {facts.details.map((detail) => (
             <article
@@ -207,7 +210,7 @@ export default function ProjectPage({ params }) {
       <section className="bh-wrap bh-section bh-grid-two">
         <div>
           <p className="bh-eyebrow">The outcome</p>
-          <h2 className="bh-heading">What the finished home offers</h2>
+          <h2 className="bh-heading">What it&apos;s like now</h2>
         </div>
         <ul className="bh-list">
           {facts.outcomes.map((x) => (
@@ -229,11 +232,11 @@ export default function ProjectPage({ params }) {
         </section>
       ) : null}
       <Faq items={faqs} />
-      <ProjectCTA title="Discuss a similar project for your home" service={project.serviceName} />
+      <ProjectCTA title="Does your house have the same problem?" service={project.serviceName} />
       {related.length ? (
         <section className="bh-wrap bh-section">
           <p className="bh-eyebrow">More of our work</p>
-          <h2 className="bh-heading">Other homes, carefully transformed</h2>
+          <h2 className="bh-heading">More finished homes</h2>
           <ProjectCards projects={related} />
         </section>
       ) : null}

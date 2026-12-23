@@ -70,42 +70,42 @@ export default class ReferenceExtension extends React.Component {
       {
         name: "Rear extension",
         summary:
-          "Extends the back of the house into the garden, usually to create one open kitchen, dining and living room with a direct connection to outside.",
+          "Goes straight back into the garden. The usual way to turn a small kitchen and a dark back room into one space where everyone fits.",
         bestFor:
-          "Terraces and semis with a generous garden where the kitchen is currently cut off from the rest of the house.",
+          "Terraces and semis with garden to spare and a kitchen that's cut off from the rest of the house.",
         planning:
-          "Many single-storey rear extensions fall within permitted development. Depth, height and boundary distances decide it; we confirm with your architect before anything is priced.",
-        care: "Steel spans and foundations, glazing specification and solar gain, party wall notices, and keeping the garden usable after the build.",
+          "Often not needed up to 3 metres deep on a terrace or semi, or 4 on a detached house, outside a conservation area. Your architect confirms it for your address.",
+        care: "Too much glass facing south makes a greenhouse. And leave enough garden to want to go out into.",
       },
       {
         name: "Side-return extension",
         summary:
-          "Fills the narrow strip beside a Victorian or Edwardian kitchen. A small footprint, but the change in width and daylight is transformative.",
+          "Takes the thin strip beside the kitchen where the bins live. It adds little on a plan and a lot in the room, because width is what a narrow kitchen lacks.",
         bestFor:
-          "Period terraces with an unused side passage and a kitchen that feels like a corridor.",
+          "Victorian and Edwardian terraces with a kitchen like a corridor.",
         planning:
-          "Often permitted development if kept within the height and width limits. Party wall notices or agreements may be required, depending on the work and neighbouring structures.",
-        care: "Restricted access, so materials and spoil often move through the house. Rooflights along the boundary wall, drainage rerouting and neighbour relations.",
+          "Often not needed if it stays within the height and width limits, outside a conservation area. Your neighbour will usually need a party wall notice.",
+        care: "There's usually a drain under that passage. Find it before you price the job. Materials may need to come through the house, too.",
       },
       {
         name: "Wrap-around extension",
         summary:
-          "Combines the rear and side return in an L-shape for the largest single-storey gain, typically a kitchen-living room across the full width of the plot.",
+          "The back and the side together, in an L. The most ground floor you can gain in one go.",
         bestFor:
-          "Homeowners who want one substantial project rather than two smaller ones, and have the garden to spare.",
+          "People who'd rather live through one larger project than two smaller ones.",
         planning:
-          "Usually requires a planning application rather than permitted development. Allow for this in the programme.",
-        care: "Structural complexity at the corner, drainage and manhole positions, a longer programme, and phasing so you can keep living in the house.",
+          "Usually needed. Allow at least eight weeks for the council's decision.",
+        care: "The corner, where the two parts meet, is the hardest bit of structure. Ask any builder how they'll hold it up.",
       },
       {
         name: "Double-storey extension",
         summary:
-          "Adds space on two floors at once: often a larger kitchen below and a bedroom or bathroom above, with a new roof tied into the existing one.",
+          "A bigger kitchen below and a bedroom or bathroom above. You pay for one set of foundations and one roof, and get two floors.",
         bestFor:
-          "Growing families who need a bedroom as much as a kitchen, or homes where the value gain justifies the larger investment.",
+          "Families who need a bedroom as badly as a kitchen.",
         planning:
-          "The planning route needs to be checked for the particular property, with attention to overlooking, daylight to neighbours and matching materials.",
-        care: "Foundations designed for the added load, matching brickwork and roof details, weathering the house during structural work, and upstairs services.",
+          "Usually needed. The council will look at your neighbours' light and privacy.",
+        care: "Matching the old brick is harder than it sounds. Ask to see samples against your wall.",
       },
     ];
     const types = typeData.map((t, i) => ({
@@ -122,93 +122,83 @@ export default class ReferenceExtension extends React.Component {
         img: "/assets/portfolio/extension-james-n8/extension-james-1.webp",
         alt: "Kitchen extension and renovation, N8",
         meta: "N8, North London · Rear extension and renovation",
-        title: "A brighter rear with a stronger garden connection",
+        title: "A kitchen that finally meets the garden",
         summary:
-          "A brighter kitchen and living space, with a closer connection to the garden.",
+          "More light in the kitchen, and doors that open onto the garden.",
       },
       {
         href: "/portfolio/ava-e7",
         img: "/assets/portfolio/extension-ava-e7/side-return-extension-1.webp",
         alt: "Side-return kitchen extension, E7",
         meta: "E7, East London · Side-return extension",
-        title: "A side return turned into the kitchen-dining room",
+        title: "The side passage that became a dining room",
         summary:
-          "A narrow side return becomes a kitchen and dining room with space to gather.",
+          "The strip beside the kitchen, now part of a room with space for a table.",
       },
       {
         href: "/portfolio/daniel-n19",
         img: "/assets/portfolio/extension-daniel-n19/daniel-home-extension-living-and-kitchen.webp",
         alt: "Kitchen-living space in a rear extension, N19",
         meta: "N19, North London · Rear extension and whole-home renovation",
-        title: "A family home opened to the garden",
+        title: "A house opened up to the garden",
         summary:
-          "A kitchen, dining and living space brought together, with the rest of the house renewed around it.",
+          "Kitchen, dining and living in one space, with the rest of the house renewed in the same project.",
       },
     ];
 
     const included = [
-      "Demolition, excavation and foundations to the engineer’s design",
-      "Steelwork, structural openings and temporary works",
-      "Walls, roof, insulation, rooflights and installation of glazed doors",
-      "Drainage alterations, plumbing, heating and electrics",
-      "Plastering, flooring preparation and decoration",
-      "Kitchen fitting and second-fix joinery where within scope",
-      "Building control coordination and party wall access arrangements",
-      "Snagging, handover documents and the 10-year extension workmanship guarantee",
+      "Digging, foundations and drains",
+      "Steel beams and holding the house up while they go in",
+      "Walls, roof, insulation, rooflights and fitting the glazed doors",
+      "Plumbing, heating and electrics",
+      "Plaster, floors and paint",
+      "Fitting your kitchen, where you'd like us to",
+      "Booking and meeting the building inspector",
+      "A walk-round at the end, everything you point at fixed, and a 10-year workmanship guarantee",
     ];
     const excluded = [
-      "Architect, structural engineer and party wall surveyor fees",
-      "Planning and building control application fees",
-      "Kitchen units, appliances, sanitaryware and tiles, unless supplied against an agreed allowance",
-      "Glazing systems where you prefer to order direct from a supplier",
-      "Landscaping beyond making good the area around the build",
-      "VAT, shown separately on every quotation",
+      "Architect, structural engineer and party wall surveyor",
+      "Council fees for planning and building control",
+      "Kitchen units, appliances, bathroom fittings and tiles, unless you ask us to supply them",
+      "Glazing, if you'd rather order it direct",
+      "The garden, beyond putting right what we disturb",
+      "VAT, which is always shown on its own line",
     ];
 
     const stepData = [
       {
-        name: "Your home and your ideas",
+        name: "Talk, then a visit",
         happens:
-          "A call, then a visit. We look at the house, the garden, access and what you want the space to do, and give an honest early view on route and budget.",
-        decide:
-          "Whether the project is worth pursuing and, if you need one, whether to meet an architect we recommend.",
-        receive:
-          "A written summary of the conversation with early budget assumptions and suggested next steps.",
+          "Twenty minutes on the phone, then we come and see the house. We'll tell you what's likely to be allowed and roughly what it costs.",
+        decide: "Whether it's worth taking further. No pressure if it isn't.",
+        receive: "An honest early budget, and what to do next.",
       },
       {
-        name: "Shape the plans",
+        name: "Drawings",
         happens:
-          "Your architect develops the drawings and agreed planning submissions. With managed support, we coordinate discussions and follow up questions, adding construction cost and buildability advice. You approve the design and budget.",
-        decide:
-          "Layout, glazing, roof form and the level of finish. The bigger cost decisions are made here, not on site.",
-        receive:
-          "Approved drawings from your architect and cost feedback from us against each option.",
+          "Your architect draws it and handles the planning side. We tell them what each option costs to build, while changing it is still free.",
+        decide: "The layout, the glass and the roof. The big money is decided here, not on site.",
+        receive: "Drawings you like, at a price you've already seen.",
       },
       {
-        name: "Agree the work and price",
+        name: "The price",
         happens:
-          "We work through the drawings, your kitchen choices and finishes, then explain the quote and agree when the work will happen.",
-        decide:
-          "The final scope, allowances, start date and how you will live during the build.",
-        receive:
-          "A detailed quote showing what is covered, an agreed schedule and a contract naming your project lead.",
+          "We price every item on its own line, and list what isn't included. You ask questions until it makes sense.",
+        decide: "What stays in, what comes out and when we start.",
+        receive: "A written quote, a schedule and the name of the person running your job.",
       },
       {
-        name: "Watch your home take shape",
+        name: "The build",
         happens:
-          "Your project lead looks after the build and keeps you updated each week. If a change is needed, we explain the options, cost and timing so you can agree it in writing before work goes ahead.",
-        decide:
-          "Finish selections on the agreed decision schedule, and any changes you choose to make.",
-        receive:
-          "A weekly update: work completed, what is next, decisions needed, risks and any cost movement, each with an owner and date.",
+          "We hold the keys, take deliveries, meet inspectors and keep the neighbours informed. If something has to change, you get a price in writing first.",
+        decide: "Finishes, from a list with dates. And yes or no to any change.",
+        receive: "A weekly update with photos: what's done, what's next, and what we need from you.",
       },
       {
-        name: "Settle into your new space",
-        happens:
-          "We walk the finished space with you, record snags and close them out, then hand over documents, certificates and warranties.",
-        decide: "Sign-off, and how you want to be contacted for aftercare.",
-        receive:
-          "A snagging record, building control completion, product warranties and a named aftercare contact under the 10-year extension workmanship guarantee.",
+        name: "Handover",
+        happens: "We walk round together. You point, we fix. Then we clean up and go.",
+        decide: "When you're happy.",
+        receive: "Completion certificate, warranties, a 10-year workmanship guarantee and someone to call.",
       },
     ];
     const steps = stepData.map((s, i) => ({
@@ -221,52 +211,44 @@ export default class ReferenceExtension extends React.Component {
     }));
 
     const costDrivers = [
-      {
-        n: "01",
-        name: "Footprint and structure",
-        text: "Floor area, steel spans, and whether the existing rear wall comes out entirely.",
-      },
-      {
-        n: "02",
-        name: "Glazing",
-        text: "Sliding or bifold doors, rooflights and their size, frame material and performance.",
-      },
-      {
-        n: "03",
-        name: "Ground and access",
-        text: "Soil, drains, trees and how close neighbours are. Side returns often mean carrying everything through the house.",
-      },
-      {
-        n: "04",
-        name: "Kitchen and finishes",
-        text: "Joinery, worktops, flooring and underfloor heating vary more than any structural item.",
-      },
-      {
-        n: "05",
-        name: "Scope beyond the extension",
-        text: "Rewiring, a new boiler, a downstairs WC or reworking the rest of the ground floor at the same time.",
-      },
+      { n: "01", name: "Size and steel", text: "The more of the back wall you take out, the bigger the steel above it." },
+      { n: "02", name: "Glass", text: "Doors and rooflights can cost more than the walls they replace. It's the easiest place to overspend, and to save." },
+      { n: "03", name: "What's in the ground", text: "Drains, trees and soft soil. You find out by digging a small hole before you agree a price." },
+      { n: "04", name: "The kitchen", text: "Units, worktops and appliances can vary in price more than anything else in the build." },
+      { n: "05", name: "While you're at it", text: "Rewiring, a new boiler, a downstairs WC. Cheaper to do now than later, but only if you need them." },
     ];
 
     const faqData = [
       {
+        q: "How much does a house extension cost in London?",
+        a: "Our 2026 build prices, before VAT, run from £35,000 to £60,000 for a side return, £50,000 to £95,000 for a single-storey rear extension and £100,000 to £200,000 or more for a double storey. Fees, VAT and your kitchen are on top.",
+      },
+      {
         q: "Do I need planning permission for an extension?",
-        a: "Not always. Many single-storey rear and side-return extensions fall within permitted development, subject to depth, height and boundary rules. Wrap-around and double-storey extensions usually need a planning application. Your architect confirms the route; we build in time for it.",
+        a: "Often not for a single-storey rear extension up to 3 metres deep on a terrace or semi, or 4 metres on a detached house, outside a conservation area. Wraparounds and most double-storey extensions need an application. Flats always do.",
       },
       {
-        q: "How long does an extension take on site?",
-        a: "It depends on structure, glazing lead times and what else is happening in the house. We set a programme in the quotation and report against it every week rather than quoting a generic figure here.",
+        q: "How long does an extension take?",
+        a: "Usually 12 to 24 weeks on site. Our latest rear extension, in Walthamstow, took 12. Allow another three to six months beforehand for drawings, permissions and party wall notices.",
       },
       {
-        q: "Can we live in the house during the build?",
-        a: "It may be possible, depending on the work and safe separation of the site. We agree a temporary kitchen arrangement, dust separation and working hours before the start date, and phase the work so the rest of the house stays usable.",
+        q: "Can we live at home during the build?",
+        a: "Most families can, with a temporary kitchen and a sealed-off back of the house. The hardest stretch is when the old back wall comes out. We'll tell you the dates so you can plan around them.",
       },
       {
-        q: "Who deals with the neighbours and the party wall?",
-        a: "Party wall matters are handled by an independent surveyor appointed for your project. We help you understand the notices, keep neighbours informed of noisy phases, and manage access agreements on site.",
+        q: "Who deals with the neighbours?",
+        a: "We tell them what's happening and when, and give them our number instead of yours. Formal party wall notices are handled by an independent surveyor.",
       },
       {
-        q: "What does the 10-year extension guarantee cover?",
+        q: "Can the price go up?",
+        a: "Only if you approve it. If we find a problem in the ground, or you change your mind about something, you get a written price first. Keep about 10% aside for the things nobody can see yet.",
+      },
+      {
+        q: "Do you provide the architect?",
+        a: "You can bring your own or use one we recommend. They're appointed by you and responsible for the design. We build it, and deal with them directly if you'd like.",
+      },
+      {
+        q: "What does the 10-year guarantee cover?",
         a: businessFacts.workmanship,
       },
     ];
@@ -357,8 +339,8 @@ export default class ReferenceExtension extends React.Component {
               >
                 {"House extension builders in London"}
               </h1>
-              <p style={{ margin: 0, fontSize: "20px", lineHeight: 1.4, fontStyle: "italic" }}>
-                {"More room, more light, and a house that finally works as one."}
+              <p style={{ margin: 0, fontSize: "20px", lineHeight: 1.4, fontWeight: 500, color: "#4D5B4B" }}>
+                {"For the kitchen where two people are a crowd."}
               </p>
             </div>
             <div
@@ -378,7 +360,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "Rear, side return and wraparound extensions across North and East London. Our latest, a rear extension with a new WC in Walthamstow, was £88,900 + VAT and took 12 weeks on site. Bring your architect's drawings or use one we recommend, and you get a written, line-by-line price and a project lead who updates you every week."
+                  "You already know you need the space. What puts people off is the build: who's coming, what it will really cost and how much of it lands on you. So one named person runs it, you get an update every week, and nothing is added to the price unless you've approved it in writing. Our latest, a rear extension with a new WC in Walthamstow, was £88,900 + VAT and took 12 weeks."
                 }
               </p>
               <MobileTrust />
@@ -925,7 +907,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "We explain your quote in detail, including what is covered and what you still need to choose. Here is a typical starting point. Your own quote will reflect your home and drawings."
+                  "If you're comparing quotes, use this as a checklist. The cheapest one is often cheapest because something on this list is missing."
                 }
               </p>
             </div>
@@ -983,7 +965,7 @@ export default class ReferenceExtension extends React.Component {
                   paddingBottom: "10px",
                 }}
               >
-                {"Priced separately or by others"}
+                {"Not included, so you can budget for it"}
               </span>
               {excluded.map((i, index) => (
                 <React.Fragment key={index}>
@@ -1067,7 +1049,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "Choose your architect and how much you want us to coordinate. We build; your architect prepares the drawings. With managed support, you have less to organise and clear decisions to approve. Your proposal sets out the support, professional appointments and fees."
+                  "For most extensions, yes. They design it and we build it. You shouldn't end up as the messenger between the two, so we'll talk to them directly if you'd like."
                 }
               </p>
             </div>
@@ -1109,7 +1091,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "We introduce a recommended architect to develop the drawings and agreed submissions. If you want managed support, we arrange discussions, bring your priorities to the architect and follow up questions. We contribute construction cost and buildability advice as the design develops."
+                  "We'll recommend one who knows your kind of house. You appoint them directly and see their fee before you commit. As they draw, we tell you both what it would cost to build."
                 }
               </p>
             </div>
@@ -1151,7 +1133,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "We are happy to work with your chosen architect, whether drawings are underway or complete. The same managed support is available: we can coordinate discussions and speak on your behalf with your agreement, keeping you informed and bringing decisions back to you. Planning approval is not required before we talk."
+                  "Send us whatever they've drawn, finished or not. You don't need planning approval before we talk. It's often better if you don't have it yet, because changes are still easy."
                 }
               </p>
             </div>
@@ -1186,7 +1168,7 @@ export default class ReferenceExtension extends React.Component {
                 color: "#4D5B4B",
               }}
             >
-              {"From first ideas to moving in"}
+              {"What happens, and what you do"}
             </p>
             <h2
               style={{
@@ -1429,7 +1411,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "Your budget goes further when you know where to spend it. The size of the space is only part of the picture. Here are the choices we will help you think through."
+                  "Two houses on the same street can build the same size extension for very different money. These five things are usually why."
                 }
               </p>
               <a
@@ -1459,7 +1441,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "The calculator gives an early construction-cost range. It excludes professional fees, VAT, most finishes and contingency, and assumes straightforward access and ground conditions."
+                  "It includes fees, party wall, contingency and VAT, so the result will be higher than the build prices above. It's a guide, not a quote."
                 }
               </p>
             </div>
@@ -1539,154 +1521,6 @@ export default class ReferenceExtension extends React.Component {
             padding: "clamp(56px, 8vw, 104px) clamp(20px, 4vw, 40px)",
           }}
         >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-              gap: "40px 64px",
-              alignItems: "start",
-            }}
-          >
-            <div
-              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
-            >
-              <p
-                style={{
-                  margin: "0",
-                  fontSize: "14px",
-                  fontWeight: "500",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#4D5B4B",
-                }}
-              >
-                {"What clients say"}
-              </p>
-              <h2
-                style={{
-                  margin: "0",
-                  fontSize: "clamp(30px, 3.4vw, 40px)",
-                  fontWeight: "500",
-                  lineHeight: "1.15",
-                  letterSpacing: "-0.01em",
-                  textWrap: "pretty",
-                }}
-              >
-                {"In their words"}
-              </h2>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "8px 20px",
-                  marginTop: "8px",
-                  fontSize: "15px",
-                }}
-              >
-                <a
-                  href="https://g.page/r/CaGIVAg_unOVEBM/"
-                  style={{
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  {"Google reviews"}
-                </a>
-                <a
-                  href="https://www.houzz.co.uk/pro/betterhomeslondon/better-homes"
-                  style={{
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  {"Houzz"}
-                </a>
-                <a
-                  href="https://www.mybuilder.com/profile/view/celli/feedback"
-                  style={{
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  {"MyBuilder"}
-                </a>
-              </div>
-            </div>
-            <blockquote
-              style={{
-                margin: "0",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-                paddingTop: "20px",
-                borderTop: "1px solid #D8D2C6",
-              }}
-            >
-              <p
-                style={{
-                  margin: "0",
-                  fontSize: "20px",
-                  lineHeight: "1.5",
-                  textWrap: "pretty",
-                }}
-              >
-                {
-                  "\u201cThe quality of workmanship is extremely high and they have managed to translate loose ideas put together on PowerPoint by me into reality.\u201d"
-                }
-              </p>
-              <footer style={{ fontSize: "15px", color: "#4D5B4B" }}>
-                {"Shyra Muthusamy \u00b7 "}
-                <a
-                  href="https://www.houzz.co.uk/viewReview/1863607/better-homes-studio-review"
-                  style={{
-                    color: "#4D5B4B",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  {"Houzz"}
-                </a>
-              </footer>
-            </blockquote>
-            <blockquote
-              style={{
-                margin: "0",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-                paddingTop: "20px",
-                borderTop: "1px solid #D8D2C6",
-              }}
-            >
-              <p
-                style={{
-                  margin: "0",
-                  fontSize: "20px",
-                  lineHeight: "1.5",
-                  textWrap: "pretty",
-                }}
-              >
-                {
-                  "\u201cI could not recommend them more highly. They submitted a very detailed quote which was competitively priced, and went on to do the work very quickly to a high standard.\u201d"
-                }
-              </p>
-              <footer style={{ fontSize: "15px", color: "#4D5B4B" }}>
-                {"Louise Thorogood \u00b7 "}
-                <a
-                  href="https://www.houzz.co.uk/viewReview/1802745/better-homes-studio-review"
-                  style={{
-                    color: "#4D5B4B",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  {"Houzz"}
-                </a>
-              </footer>
-            </blockquote>
-          </div>
-
           <div
             id="faq"
             style={{
@@ -1842,7 +1676,7 @@ export default class ReferenceExtension extends React.Component {
                   textWrap: "pretty",
                 }}
               >
-                {"Send us your brief"}
+                {"Which room isn't working?"}
               </h2>
               <p
                 style={{
@@ -1853,7 +1687,7 @@ export default class ReferenceExtension extends React.Component {
                 }}
               >
                 {
-                  "Tell us what you would love the extra space to make possible. We will talk through your ideas, your budget and where to begin. Bring drawings if you have them, or simply tell us what is missing at home."
+                  "Tell us which room isn't working and your postcode. If you've got drawings, send them. If you haven't, we'll tell you whether you need them yet."
                 }
               </p>
               <div

@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import PortfolioExplorer from "@/components/brand/PortfolioExplorer";
 import RelatedGuides from "@/components/brand/RelatedGuides";
 import Link from "next/link";
@@ -10,14 +11,14 @@ import { FaqSchema } from "@/components/brand/Schema";
 import { ProjectCards, ProjectCTA } from "@/components/brand/ServicePage";
 import { getPortfolioProjects } from "@/libs/portfolio-projects";
 export const metadata = getSEOTags({
-  title: "Renovation Case Studies London | Better Homes Portfolio",
+  title: "Extensions, Lofts & Renovations in London | Our Finished Homes",
   description:
-    "Explore completed London renovation, kitchen, bathroom, extension and loft conversion projects with real outcomes, scope and client feedback.",
+    "See London homes we've finished: extensions, lofts, kitchens, bathrooms and whole houses. Real photos, the area and what was done. Find one like yours.",
   canonicalUrlRelative: "/portfolio",
   openGraph: {
-    title: "Renovation Case Studies London | Better Homes Portfolio",
+    title: "Extensions, Lofts & Renovations in London | Our Finished Homes",
     description:
-      "See real project outcomes from London renovations, extensions, kitchens, bathrooms and loft conversions.",
+      "Real photos of finished extensions, lofts, kitchens, bathrooms and whole houses across London.",
     url: `https://${config.domainName}/portfolio`,
   },
   keywords: [
@@ -32,11 +33,9 @@ export default function Page() {
     <main>
       <section className="bh-wrap bh-section">
         <p className="bh-eyebrow">Our work</p>
-        <h1 className="bh-title">Real homes. Considered transformations.</h1>
+        <h1 className="bh-title">London homes we&apos;ve finished</h1>
         <p className="bh-lead">
-          Explore London extensions, loft conversions, renovations, kitchens and
-          bathrooms. Each case study sets out the brief, the work delivered and
-          the details that needed careful management.
+          Find the one that looks most like yours. Same type of house, same awkward kitchen, same missing bedroom. Every photo is of a home we worked on, and each page says what was done.
         </p>
       </section>
       <section className="bh-wrap" style={{ paddingBottom: 80 }}>
@@ -46,7 +45,24 @@ export default function Page() {
           tags:p.serviceTags || [p.category.includes("Extension") && "extension", p.category.includes("Renovation") && "renovation", p.category.includes("Kitchen") && "kitchen", p.category.includes("Bathroom") && "bathroom"].filter(Boolean),
         }))} />
       </section>
-      <ProjectCTA />
+      <Faq items={getPageFaqs("portfolio")} title="About these projects" />
+      <FaqSchema items={getPageFaqs("portfolio")} path="/portfolio" />
+      <PageSchema
+        type="CollectionPage"
+        name="London homes we've finished"
+        description="Finished extensions, loft conversions, renovations, kitchens and bathrooms by Better Homes in London."
+        path="/portfolio"
+        mainEntity={{
+          "@type": "ItemList",
+          itemListElement: getPortfolioProjects().map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: p.title,
+            url: `https://${config.domainName}/portfolio/${p.slug}`,
+          })),
+        }}
+      />
+      <ProjectCTA title="Seen one that looks like yours?" />
     <RelatedGuides context="portfolio" /></main>
   );
 }

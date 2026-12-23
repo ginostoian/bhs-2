@@ -6,7 +6,7 @@ const config = {
   appName: "Better Homes",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)
   appDescription:
-    "Better Homes is the one stop shop for all your design and build needs. Take the hassle out of construction.",
+    "London builders for extensions, loft conversions and renovations. One named person runs your project, with weekly updates and no extras you haven't approved.",
   // REQUIRED (no https://, not trialing slash at the end, just the naked domain)
   domainName: "bhstudio.co.uk",
   crisp: {

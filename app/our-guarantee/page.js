@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import { businessFacts } from "@/libs/businessFacts";
 import Link from "next/link";
 import { getSEOTags } from "@/libs/seo";
@@ -6,22 +7,22 @@ import { FaqSchema } from "@/components/brand/Schema";
 import styles from "./page.module.css";
 
 export const metadata = getSEOTags({
-  title: "Our Workmanship Guarantee | Better Homes",
-  description: "Care that continues after handover. Explore our workmanship guarantees and how Better Homes manages aftercare through your online client portal.",
+  title: "Our Building Work Guarantee: Up to 10 Years | Better Homes",
+  description: "10 years on extensions, lofts and structure, 2 on kitchens and bathrooms, 1 on decorating. What's covered, what isn't and how to get something put right.",
   canonicalUrlRelative: "/our-guarantee",
 });
 
 const steps = [
-  ["Tell us what needs attention", "Raise a ticket in your client portal. Describe what you have noticed, where it is and when it started. You can attach photographs or documents to help us understand the issue."],
-  ["We review it and explain the next step", "Our team reviews the details and lets you know if we need more information or a closer look. We clarify the relevant cover and discuss what needs to happen next, including access if a visit is needed."],
-  ["Keep the details together", "Follow the ticket’s status, read updates and add information in the same place. This gives you and our team a shared record as we coordinate the agreed next steps and work towards resolving the issue."],
+  ["Tell us what you've seen", "Open a ticket in your client portal. Say where it is and when it started, and add a photo if you can."],
+  ["We tell you what happens next", "We look at it, say whether it's covered and arrange a visit if we need one."],
+  ["You can see where it's up to", "The ticket shows its status and every update until it's closed. No chasing."],
 ];
 const faqs = [
-  { question: "How do I request aftercare support?", answer: "Sign in to your client portal and raise a support ticket. Include the location of the issue, when you noticed it and any helpful photographs. If you cannot access your account, contact the team and we will help you get started." },
-  { question: "Can I follow progress online?", answer: "Yes. Your ticket shows its current status and updates. You can add further information and attachments, keeping the details together as the issue is reviewed and the next steps are arranged." },
+  { question: "How do I report a problem?", answer: "Sign in to your client portal and open a ticket, with a photo if you can. If you can't get in, call us and we'll sort it out." },
+  { question: "Can I see what's happening with it?", answer: "Yes. Your ticket shows its status and every update, and you can add photos or notes at any time." },
   { question: "What does the workmanship guarantee cover?", answer: businessFacts.workmanship },
-  { question: "What if an appliance or fitting breaks?", answer: "Item breakages are excluded from our workmanship guarantee and fall under the manufacturers’ own guarantees. Keep the product details and warranty documents from handover. If you are unsure whether an issue concerns the product or its installation, explain it in your ticket so we can review the details and clarify the appropriate next step." },
-  { question: "What should I do if the issue is urgent?", answer: "If an issue needs urgent attention, call the team as well as recording it in the portal. The ticket system is not an emergency response service. If there is an immediate danger, contact the appropriate emergency service first." },
+  { question: "What if an appliance or fitting breaks?", answer: "Broken items come under the manufacturer’s own guarantee, not ours, so keep the paperwork from handover. If you can't tell whether it's the product or the way it was fitted, ask us. Working that out is our job." },
+  { question: "What if it's urgent?", answer: "Call us as well as opening a ticket. The portal isn't an emergency service. If you can smell gas or anyone is in danger, ring the emergency services first." },
 ];
 
 export default function Page() {
@@ -29,11 +30,11 @@ export default function Page() {
     <main>
       <section className="bh-wrap bh-section">
         <p className="bh-eyebrow">Aftercare</p>
-        <h1 className="bh-title">Confidence that continues after handover.</h1>
-        <p className="bh-lead">Settling into your finished home should feel reassuring. If something needs attention, you have a team to turn to and a clear way to put it in our hands.</p>
-        <p className={styles.intro}>We complete a snagging review and provide the relevant handover documents and workmanship terms. Our care continues beyond that point: we help you understand the issue, explain the next steps and coordinate the agreed follow-up.</p>
+        <h1 className="bh-title">If something isn&apos;t right, here&apos;s who puts it right.</h1>
+        <p className="bh-lead">We do. For ten years on extensions, loft conversions and structural work, two on kitchens and bathrooms, and one on decorating.</p>
+        <p className={styles.intro}>The fear with any builder is that the phone stops being answered once the last invoice is paid. So the process is written down, you can see it working, and it doesn&apos;t depend on catching somebody in a good mood.</p>
         <div className="bh-actions">
-          <Link href="/dashboard/tickets" className="bh-button">Request aftercare support</Link>
+          <Link href="/dashboard/tickets" className="bh-button">Report a problem</Link>
           <Link href="/contact" className="bh-text-link">Contact the team</Link>
         </div>
       </section>
@@ -41,9 +42,9 @@ export default function Page() {
       <section className={`bh-wrap bh-section ${styles.process}`} aria-labelledby="aftercare-process">
         <div>
           <p className="bh-eyebrow">A clear process</p>
-          <h2 id="aftercare-process" className="bh-heading">One place to raise it.<br />A clear way forward.</h2>
-          <p className={styles.intro}>Our online ticket system helps us manage aftercare carefully. Your description, photographs and updates stay together, giving the team the context to follow your request through.</p>
-          <p className={styles.intro}>You do not need to diagnose the problem yourself. Start by telling us what you have noticed. We will review it with you and explain how we can help.</p>
+          <h2 id="aftercare-process" className="bh-heading">Send a photo.<br />See what&apos;s happening.</h2>
+          <p className={styles.intro}>Everything about the problem stays in one place: your photos, our replies and what&apos;s been arranged. You won&apos;t have to explain it again to somebody new.</p>
+          <p className={styles.intro}>You don&apos;t need to know what&apos;s causing it. &ldquo;There&apos;s a brown mark on the ceiling&rdquo; is a perfectly good report.</p>
           <Link href="/dashboard/tickets" className="bh-text-link">Open your client portal →</Link>
         </div>
         <ol className={styles.steps}>
@@ -58,17 +59,17 @@ export default function Page() {
 
       <section className={`bh-wrap bh-section ${styles.cover}`} aria-labelledby="workmanship-cover">
         <p className="bh-eyebrow">Your workmanship cover</p>
-        <h2 id="workmanship-cover" className="bh-heading">Care backed by clear guarantees.</h2>
-        <p className={styles.intro}>Knowing where you stand matters. These are the guarantee periods for our work, with product guarantees kept separate so the right cover is clear.</p>
+        <h2 id="workmanship-cover" className="bh-heading">What&apos;s covered, and for how long</h2>
+        <p className={styles.intro}>This covers the way we did the work. Products such as taps, boilers and appliances have their own guarantees from whoever made them.</p>
         <dl className="bh-facts" style={{ marginTop: 40 }}>
           <div><dt>Structural work, extensions and loft conversions</dt><dd>{businessFacts.guaranteePeriods.structural}</dd></div>
           <div><dt>Kitchen and bathroom installations</dt><dd>{businessFacts.guaranteePeriods.kitchen}</dd></div>
           <div><dt>Decoration</dt><dd>{businessFacts.guaranteePeriods.decoration}</dd></div>
         </dl>
-        <p className={styles.exclusion}>Item breakages are excluded from our workmanship guarantee and fall under the manufacturers’ own guarantees. If you are unsure which cover applies, include the details in your support request so we can clarify the next step.</p>
+        <p className={styles.exclusion}>Broken items aren’t covered by our workmanship guarantee and come under the manufacturers’ own. If you’re not sure which applies, ask and we’ll tell you.</p>
       </section>
       <Faq items={faqs} />
-      <FaqSchema items={faqs} path="/our-guarantee" />
+      <FaqSchema items={faqs} path="/our-guarantee" /><PageSchema type="WebPage" name="Workmanship guarantee" description="What the Better Homes workmanship guarantee covers, for how long, and how to report a problem." path="/our-guarantee" />
     </main>
   );
 }

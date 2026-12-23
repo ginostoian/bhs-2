@@ -86,3 +86,15 @@ export const getRootSchema = () => ({
   "@context": "https://schema.org",
   "@graph": [getOrganizationSchema(), getWebsiteSchema(), getLocalBusinessSchema({ areaServed: { "@type": "City", name: "London" } })],
 });
+
+// `trail` is [name, path] pairs below the home page.
+export const getBreadcrumbSchema = (trail) => ({
+  "@type": "BreadcrumbList",
+  "@id": `${SITE_URL}${trail[trail.length - 1][1]}#breadcrumb`,
+  itemListElement: [["Home", "/"], ...trail].map(([name, path], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    item: `${SITE_URL}${path}`,
+  })),
+});

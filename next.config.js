@@ -31,6 +31,21 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/sitemap-0.xml",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
+      {
+        source: "/blog/loft-conversion-vs-house-extension-london",
+        destination: "/blog/loft-conversions-london-complete-guide-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/planning-permission-loft-conversion-london",
+        destination: "/blog/loft-conversions-london-complete-guide-2026",
+        permanent: true,
+      },
+      {
         source: "/blog/home-renovation-cost-in-london-the-complete-2026-price-guide",
         destination: "/blog/home-renovation-cost-london-2026",
         permanent: true,

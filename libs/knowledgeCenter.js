@@ -35,7 +35,6 @@ const CONTEXT_PROFILES = {
   loft: {
     preferredSlugs: [
       "loft-conversion-cost-london",
-      "planning-permission-loft-conversion-london",
       "loft-conversions-london-complete-guide-2026",
       "house-extension-mistakes-london",
     ],
@@ -82,7 +81,7 @@ const CONTEXT_PROFILES = {
     preferredSlugs: [
       "how-to-finance-house-extension-renovation-london-2026",
       "home-renovation-cost-london-2026",
-      "planning-permission-loft-conversion-london",
+      "loft-conversions-london-complete-guide-2026",
       "bathroom-renovation-london-trends-2026",
       "kitchen-renovation-full-guide-2025",
     ],
@@ -94,7 +93,7 @@ const CONTEXT_PROFILES = {
     preferredSlugs: [
       "how-to-finance-house-extension-renovation-london-2026",
       "home-renovation-cost-london-2026",
-      "planning-permission-loft-conversion-london",
+      "loft-conversions-london-complete-guide-2026",
       "bathroom-renovation-london-trends-2026",
       "kitchen-renovation-full-guide-2025",
     ],
@@ -107,7 +106,7 @@ const CONTEXT_PROFILES = {
       "how-to-finance-house-extension-renovation-london-2026",
       "home-renovation-cost-london-2026",
       "house-extension-mistakes-london",
-      "planning-permission-loft-conversion-london",
+      "loft-conversions-london-complete-guide-2026",
       "bathroom-renovation-cost-2025",
     ],
     primaryCategories: ["full-home", "extension", "bathroom", "kitchen"],

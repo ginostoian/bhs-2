@@ -3,14 +3,14 @@ import { getSEOTags } from "@/libs/seo";
 import { getPageFaqs } from "@/libs/pageFaqs";
 import ServicePage from "@/components/brand/ServicePage";
 export const metadata = getSEOTags({
-  title: "Basement Conversion London | Cellar & Excavation | Better Homes",
+  title: "Basement Conversion London | Cellars & New Basements | Better Homes",
   description:
-    "Cellar conversions, basement excavations and basement extensions in London, with structural design, waterproofing and fit-out managed by one experienced team.",
+    "Cellar conversions and new basements in London. What it costs per m², how it stays dry and what your council will ask, before you spend on drawings.",
   canonicalUrlRelative: "/basement-conversion",
   openGraph: {
-    title: "Basement Conversion London | Cellar & Excavation | Better Homes",
+    title: "Basement Conversion London | Cellars & New Basements | Better Homes",
     description:
-      "Create a dry, bright and properly engineered basement with managed construction and optional architect coordination in London.",
+    "Cellar conversions and new basements in London. What it costs per m², how it stays dry and what your council will ask, before you spend on drawings.",
     url: `https://${config.domainName}/basement-conversion`,
     images: [
       {
@@ -33,123 +33,28 @@ export const metadata = getSEOTags({
   ],
 });
 const conversionRoutes = [
-  {
-    title: "Existing cellar conversion",
-    body:
-      "Turn an underused cellar or lower-ground floor into comfortable living space, with headroom, damp protection, insulation, services and finishes resolved together.",
-    bestFor: "Homes that already have usable space below ground",
-  },
-  {
-    title: "New basement excavation",
-    body:
-      "Create a new storey beneath the existing footprint. This is the most structurally involved route and needs careful feasibility, temporary works, logistics and approvals.",
-    bestFor: "Homes with no existing basement but strong development potential",
-  },
-  {
-    title: "Basement extension",
-    body:
-      "Extend an existing lower-ground level beneath part of the house, rear garden or side area where planning policy, trees, drainage and site conditions allow.",
-    bestFor: "Properties where existing below-ground space can be enlarged",
-  },
-  {
-    title: "Shell, waterproofing and fit-out",
-    body:
-      "Take a basement from structural shell through waterproofing, mechanical and electrical services, joinery, bathrooms, flooring, decoration and final commissioning.",
-    bestFor: "Clients who want one accountable team through to handover",
-  },
+  { title: "Convert the cellar you have", body: "Make it dry, warm and legal to live in. The least risky route, if there's enough height." },
+  { title: "Lower the floor", body: "For a cellar where you can nearly stand up. It means digging and supporting the walls in short sections." },
+  { title: "Dig a new basement", body: "A whole new storey under the house. The biggest job a home can have, and one to start with an engineer, not a builder." },
+  { title: "Finish a shell", body: "Someone else has dug it. We waterproof, wire, plaster and fit it out so you can use it." },
 ];
 const includedItems = [
-  {
-    title: "Feasibility and scope definition",
-    body:
-      "We start with the property, access, existing structure, drainage, neighbours, likely approvals and your intended use. The aim is to identify costly assumptions before they become drawings or contracts.",
-  },
-  {
-    title: "Design and consultant coordination",
-    body:
-      "Architectural design, structural input, waterproofing strategy and building-services planning are coordinated around one buildable scheme rather than developed in isolation.",
-  },
-  {
-    title: "Planning and pre-construction",
-    body:
-      "We help coordinate the correct route for planning, Building Regulations, structural calculations, Party Wall matters and the information needed before site starts.",
-  },
-  {
-    title: "Excavation and structural shell",
-    body:
-      "Temporary works, excavation, underpinning or alternative structural solutions are sequenced to the engineer's design, with access and spoil removal planned around the site.",
-  },
-  {
-    title: "Waterproofing and drainage",
-    body:
-      "The waterproofing approach is designed for the ground conditions and intended use, with drainage routes, maintainable pump access and failure points considered at design stage.",
-  },
-  {
-    title: "Services, fit-out and handover",
-    body:
-      "Heating, ventilation, lighting, electrics, plumbing, walls, floors, joinery and decoration are brought together into a finished space, followed by snagging and a documented handover.",
-  },
+  { title: "An honest look first", body: "Access, neighbours, drains, trees and what's likely to be allowed. If it won't work, you should find out before you pay for drawings." },
+  { title: "Working with your design team", body: "Your architect, engineer and waterproofing designer each lead on their part. We tell all of them what can be built and what it costs." },
+  { title: "Digging and structure", body: "Done in the engineer's sequence, with the house supported throughout and the soil taken away." },
+  { title: "Keeping water out", body: "A system designed for your ground, with drains and pumps somebody can reach to service." },
+  { title: "Making it a room", body: "Heat, light, fresh air, plaster, floors and joinery, so that it doesn't feel like a basement." },
+  { title: "Inspections and papers", body: "We meet building control at each stage. You get the certificates at the end." },
 ];
 const faqs = [
-  {
-    question: "Do I need planning permission for a basement conversion in London?",
-    answer:
-      "It depends on the work and the property. An internal conversion of an existing cellar may not need planning permission if there is no material external change or change of use. New excavation, enlarging a basement, adding a visible lightwell, creating a separate dwelling, or working on a listed building commonly changes the route. London boroughs can also apply their own basement policies, so the correct answer should be checked for your address.",
-  },
-  {
-    question: "How much does a basement conversion cost in London?",
-    answer:
-      "For early planning, converting existing cellar space may fall around £2,000 to £4,000+ per square metre, while creating a new basement can start around £4,000 to £7,000+ per square metre before premium fit-out. Access, depth, groundwater, structural method, spoil removal, lightwells, bathrooms, joinery, professional fees and VAT can materially change the total. A site-specific feasibility and cost plan is more useful than relying on one generic rate.",
-  },
-  {
-    question: "How long does a London basement project take?",
-    answer:
-      "A straightforward conversion of existing below-ground space may take several months on site. A new excavation is a larger structural project and the full journey often runs 6 to 12 months or more once surveys, design, planning, Party Wall matters, construction and fit-out are included. The programme should be built around the specific structural sequence and approvals rather than a generic promise.",
-  },
-  {
-    question: "Can you convert a cellar without digging it deeper?",
-    answer:
-      "Sometimes. If the existing headroom, floor construction, damp condition, access and intended use all work, the project may focus on waterproofing, insulation, services and fit-out. Where finished headroom is inadequate or the floor build-up needs to change, excavation or structural lowering may be required.",
-  },
-  {
-    question: "How do you prevent damp and water ingress?",
-    answer:
-      "The waterproofing strategy should be designed for the site's water risk and the intended use of the room. Depending on the property, that may involve a drained-cavity membrane, barrier protection, integral waterproof concrete, or a combined approach, with maintainable drainage and pump systems where required. The design should follow current professional guidance, including BS 8102 principles.",
-  },
-  {
-    question: "Will I need a Party Wall agreement?",
-    answer:
-      "Basement work frequently falls within the Party Wall etc. Act because it may deepen a party wall or excavate below and near a neighbour's foundations. The exact notices depend on the design and distances involved. Party Wall matters should be addressed early, with the necessary drawings and engineering information, rather than left until the planned start date.",
-  },
-  {
-    question: "Do basement conversions need Building Regulations approval?",
-    answer:
-      "Yes, habitable basement work needs Building Regulations approval. The review can cover structure, fire safety and escape, ventilation, thermal performance, damp protection, drainage, electrical work, stairs and guarding. Planning permission and Building Regulations are separate processes.",
-  },
-  {
-    question: "Can we stay in the house during the basement works?",
-    answer:
-      "It can be possible, but it depends on the structural method, access route, utilities, dust and noise tolerance, and whether the house can be separated safely from the work. We discuss the practical reality during pre-construction so you can decide based on the actual programme rather than optimism.",
-  },
-  {
-    question: "What ceiling height should a converted basement have?",
-    answer:
-      "There is no single comfortable height that suits every layout, but finished headroom has a major effect on whether the room feels like genuine living space. Floor build-up, services, structure and Building Control requirements all reduce the available height, so the finished dimension–not the current excavation height–should guide feasibility.",
-  },
-  {
-    question: "Does a basement conversion add value to a London home?",
-    answer:
-      "It can, particularly where the space is bright, dry, useful and proportionate to the house. The commercial case is property-specific: build cost, local ceiling values, quality of natural light and how well the new floor connects to the rest of the home all matter. We recommend testing value with a local agent or valuer before committing to a major excavation.",
-  },
-  {
-    question: "Which areas of London do you cover?",
-    answer:
-      "Better Homes works across Central, West, North, North West, East and North East London, including Kensington, Chelsea, Westminster, Camden, Hampstead, Islington, Hackney, Walthamstow, Leytonstone, Woodford and surrounding neighbourhoods. Project fit, access and scope are reviewed at enquiry stage.",
-  },
-  {
-    question: "What happens at the first basement consultation?",
-    answer:
-      "We discuss your property, the space you want to create, any existing surveys or drawings, your budget, timing and likely constraints. From there we can recommend the right next step, which may be a site feasibility review, measured survey, planning advice or an outline scope and cost exercise.",
-  },
+  { question: "Do I need planning permission for a basement in London?", answer: "Converting a cellar you already have often doesn't need it, if nothing changes outside. Digging a new basement, making one bigger or adding a lightwell usually does. Some councils are strict: Kensington and Chelsea requires full planning permission for every basement." },
+  { question: "How much does a basement conversion cost in London?", answer: "Roughly £2,000 to £4,000 or more per square metre to convert an existing cellar, and £4,000 to £7,000 or more to dig a new one, before a high-end finish. Depth, water in the ground and access decide where you land. Fees and VAT are extra." },
+  { question: "How long does it take?", answer: "Several months on site for an existing cellar. For a new basement, allow 6 to 12 months or more from first survey to moving in, including design, planning and party wall." },
+  { question: "How do you keep a basement dry?", answer: "With a system designed for your ground, not a coat of paint. That usually means a cavity membrane with drainage and a pump, waterproof concrete, or both. The design should follow the British Standard for this, BS 8102, and you should be able to reach the pump to service it." },
+  { question: "Is it safe to dig under my house?", answer: "Yes, when it's engineered. A structural engineer designs how each section is supported, and the work follows that order. It's not a place to save money." },
+  { question: "Can I convert a cellar without digging?", answer: "Sometimes. It depends on how much height is left once you've added a floor, a ceiling and insulation. Measure what you have now and expect to lose some of it." },
+  { question: "Will my neighbours be involved?", answer: "Almost certainly. Digging near or below their foundations needs written notice under the Party Wall Act, and usually an agreement drawn up by a surveyor. Start early, and talk to them before the letter arrives." },
+  { question: "Can we stay in the house?", answer: "Sometimes, if there's a separate way in for the work and the services can stay on. It's noisy for months. We'd talk it through honestly before you decide." },
+  { question: "Does a basement add value?", answer: "It can, if it's bright, dry and in proportion to the house. On many streets it costs more than it adds. Ask a local agent what homes sell for with and without one before you commit." },
 ];
-export default function Page(){return <ServicePage heading="Basement conversions in London" name="Basement conversions" path="/basement-conversion" title="Cellars, lowered floors and new basements." intro="A basement starts with the ground: structure, water, and how the spoil gets out. We have waterproofed a basement as part of a whole-house renovation in Tufnell Park and built a basement bathroom in Limehouse. For a new basement we work with your engineer and architect and fix the price after a site survey." image="/assets/extension-calculator/basement-extension.jpg" range="Existing cellars £2,000 to £4,000+ per m²; new basements £4,000 to £7,000+ per m²" timeline="6 to 12 months for a new basement, from design to handover" guarantee="10 years structural; 2 years kitchen and bathroom installation; 1 year decoration" costs={conversionRoutes} scope={includedItems} faqs={faqs} projects={[]}  />;}
+export default function Page(){return <ServicePage heading="Basement conversions in London" name="Basement conversions" path="/basement-conversion" title="Find out if it's worth doing before you dig." intro="The expensive mistake with a basement is falling for the drawings before anybody has looked at the ground. So we start there: structure, water, and how the soil gets out. We've waterproofed a basement as part of a renovation in Tufnell Park and built a basement bathroom in Limehouse. For a new basement, we work with your engineer and architect and price it after the survey." image="/assets/extension-calculator/basement-extension.jpg" range="Existing cellars £2,000 to £4,000+ per m²; new basements £4,000 to £7,000+ per m²" timeline="6 to 12 months for a new basement, from design to handover" guarantee="10 years structural; 2 years kitchen and bathroom installation; 1 year decoration" costs={conversionRoutes} scope={includedItems} faqs={faqs} projects={[]}  />;}

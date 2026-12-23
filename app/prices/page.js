@@ -10,9 +10,9 @@ import styles from "./prices.module.css";
 const SITE = `https://${config.domainName}`;
 const UPDATED = "2026-10-30";
 const UPDATED_LABEL = "30 October 2026";
-const TITLE = "London Renovation Prices 2026: Extensions, Lofts, Kitchens | Better Homes";
+const TITLE = "London Renovation Prices 2026: Extensions, Lofts & Kitchens";
 const DESCRIPTION =
-  "Every London renovation price in one place for 2026: extensions, lofts, kitchens, bathrooms, full renovations, fees and day rates, checked against Checkatrade, BCIS and more.";
+  "What London building work costs in 2026: extensions, lofts, kitchens, bathrooms, renovations, fees and day rates, checked against national price guides.";
 
 export const metadata = getSEOTags({
   title: TITLE,
@@ -766,7 +766,7 @@ export default function PricesPage() {
       </div>
       <section className="bh-dark">
         <div className="bh-wrap bh-section">
-          <p className="bh-eyebrow">From price list to fixed price</p>
+          <p className="bh-eyebrow">From price list to your price</p>
           <h2 className="bh-heading">Get the number for your home</h2>
           <p className="bh-lead">
             Run your own project through our free calculators, or send us your

@@ -106,7 +106,7 @@ export default function CommonMistakesExtensionArticle() {
         "Value uplift, ROI ranges and cost-vs-value benchmarks for 2026 projects.",
     },
     {
-      href: "/blog/planning-permission-loft-conversion-london",
+      href: "/blog/loft-conversions-london-complete-guide-2026#planning",
       title: "Permitted Development Guide for London Homeowners",
       description:
         "Clear rules on what can be built without full planning permission.",
@@ -163,8 +163,7 @@ export default function CommonMistakesExtensionArticle() {
           financial commitments you will ever make outside of buying the
           property itself. With average extension costs in the capital running
           between £3,000 and £5,000 per square metre – and full home renovation
-          budgets regularly exceeding £150,000 – the margin for error is razor
-          thin.
+          budgets regularly exceeding £150,000 – a small mistake is rarely a cheap one.
         </p>
         <p className={styles.p}>
           Yet every year, thousands of London homeowners fall into the same

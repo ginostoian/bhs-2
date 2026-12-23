@@ -95,10 +95,10 @@ export default function BathroomRenovationArticle() {
 
       {/* ── Introduction ── */}
       <p className={styles.p}>
-        A bathroom renovation is one of the most transformative investments a London homeowner can make. Whether you own a Victorian terrace in Islington, a Georgian townhouse in Chelsea, or a modern apartment in Canary Wharf, the bathroom has evolved far beyond a purely functional room. In 2026, it is a personal sanctuary – a space where considered design, sustainable materials, and intelligent technology converge to elevate your daily routine and add measurable value to your property.
+        Trends are easy to photograph and hard to live with. The matt black tap that shows every water mark. The open shower that soaks the towels. Before you choose anything, ask how it will look on a Tuesday in November, five years from now.
       </p>
       <p className={styles.p}>
-        This guide brings together the most significant bathroom design trends, refurbishment strategies, and practical insights shaping London homes right now. We have drawn on industry research, real-world renovation data, and the latest thinking from leading designers to give you a complete picture – whether you are planning a full bathroom refurbishment or a thoughtful refresh. At <a href="https://bhstudio.co.uk">Better Homes</a>, we believe an informed client makes the best decisions, and that is exactly what this guide is designed to help you do.
+        This guide goes through what&apos;s popular in London homes in 2026, what it costs and what we&apos;d think twice about. At <a href="https://bhstudio.co.uk">Better Homes</a>, we fit these rooms, so we also see which ones last.
       </p>
 
       {/* ── Section 1 ── */}

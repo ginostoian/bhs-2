@@ -709,7 +709,7 @@ export default function SideReturnExtensionCostLondonArticle() {
         it may be the better answer.
       </p>
       <p className={styles.p}>
-        When you're ready to turn a budget into a fixed price, we'll survey the
+        When you're ready to turn a budget into a written quote, we'll survey the
         house, check the drains and the boundary, and give you an itemised
         quote. One construction contract covers the build, and we coordinate
         your architect and every approval. Start with the{" "}

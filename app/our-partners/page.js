@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,14 +18,14 @@ import classes from "./page.module.css";
 const siteUrl = `https://${config.domainName}`;
 
 export const metadata = getSEOTags({
-  title: "Our Trusted Brands & Suppliers | Better Homes",
+  title: "Brands & Suppliers We Use for London Renovations | Better Homes",
   description:
-    "Explore the bathroom, kitchen, appliance, flooring, window, door and heating brands Better Homes specifies and sources for London renovations.",
+    "Kitchen, bathroom, flooring, window and heating brands we fit in London homes, and where to buy them. Choose what you like. We'll check it fits and chase it.",
   canonicalUrlRelative: "/our-partners",
   openGraph: {
-    title: "Our Trusted Brands & Suppliers | Better Homes",
+    title: "Brands & Suppliers We Use for London Renovations | Better Homes",
     description:
-      "Established manufacturers and specialist suppliers selected for dependable products, considered design and reliable aftercare.",
+      "The kitchen, bathroom, flooring, window and heating brands we fit in London homes.",
     url: `${siteUrl}/our-partners`,
   },
   keywords: [
@@ -337,7 +338,6 @@ function PartnerLink({ partner }) {
 
 export default function OurPartnersPage() {
   const itemListSchema = {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Brands and suppliers used by Better Homes",
     numberOfItems: allPartners.length,
@@ -354,15 +354,13 @@ export default function OurPartnersPage() {
       <section className={`${classes.hero} container`}>
         <div className={classes.heroCopy}>
           <h1 className={classes.title}>
-            Trusted names.
-            <span> Beautifully built.</span>
+            Brands we fit in <span>London homes</span>
           </h1>
           <p className={classes.lead}>
-            We work with established manufacturers and specialist suppliers to
-            source dependable products for every room.
+            There are ten thousand taps. You need one, and it has to fit. Start with these names. Tell us what you like, and we&apos;ll put it on the list, check it works with everything else and take the delivery.
           </p>
           <a href="#supplier-directory" className={classes.jumpLink}>
-            Explore our supplier directory
+            See the brands
             <ArrowRight aria-hidden="true" />
           </a>
         </div>
@@ -413,11 +411,9 @@ export default function OurPartnersPage() {
         aria-labelledby="directory-title"
       >
         <div className={classes.directoryIntro}>
-          <h2 id="directory-title">The brands behind the finish</h2>
+          <h2 id="directory-title">Brands by room</h2>
           <p>
-            Every project is specified around the home, budget and brief. These
-            are many of the names we turn to when choosing the right product for
-            the job.
+            These are names we come back to. You&apos;re not tied to any of them, and if you&apos;ve already bought something else, we&apos;ll fit that.
           </p>
         </div>
 
@@ -457,21 +453,23 @@ export default function OurPartnersPage() {
 
       <section className={`${classes.cta} container`}>
         <div>
-          <h2>Planning a renovation?</h2>
+          <h2>Rather not choose taps?</h2>
           <p>
-            We&apos;ll help you choose products that suit your home, priorities
-            and budget.
+            Tell us the look and the budget. We&apos;ll suggest the rest and keep the list.
           </p>
         </div>
         <Link href="/contact" className={classes.ctaButton}>
-          Start your project
+          Tell us about it
           <ArrowRight aria-hidden="true" />
         </Link>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      <PageSchema
+        type="CollectionPage"
+        name="Brands and suppliers"
+        description="Brands and suppliers used by Better Homes for London renovations."
+        path="/our-partners"
+        mainEntity={itemListSchema}
       />
     </main>
   );

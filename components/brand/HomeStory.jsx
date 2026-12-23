@@ -1,47 +1,51 @@
 import Image from "next/image";
 import styles from "./HomeStory.module.css";
 
-export function HomeLiving() {
+export function HomeLoad() {
   return (
-    <section className="bh-band" aria-labelledby="home-living-title">
+    <section className="bh-band" aria-labelledby="home-load-title">
       <div className={`bh-wrap bh-section ${styles.living}`}>
         <figure className={styles.photo}>
           <Image
             src="/assets/portfolio/extension-ava-e7/side-return-extension-1.webp"
-            alt="Daylight falling into a completed kitchen and dining space in E7"
+            alt="Finished kitchen and dining space with rooflights in a side return extension in E7"
             width={900}
             height={1100}
             sizes="(max-width: 760px) 100vw, 50vw"
           />
           <figcaption>
             <a href="/portfolio/ava-e7">
-              A kitchen made for everyday life, E7 →
+              Ava&apos;s side return in E7, finished →
             </a>
           </figcaption>
         </figure>
         <div>
-          <p className="bh-eyebrow">More from the home you love</p>
-          <h2 id="home-living-title" className="bh-heading">
-            Room for the moments that make it yours.
+          <p className="bh-eyebrow">What you won&apos;t have to do</p>
+          <h2 id="home-load-title" className="bh-heading">
+            The building work isn&apos;t what wears people out. The managing is.
           </h2>
           <p className="bh-lead">
-            You know the things you would change. The kitchen that feels
-            crowded. The dark corner. The bags that never quite find a home. A
-            good renovation starts there.
+            Most people can live with dust for a few weeks. What they
+            can&apos;t face is running the job from their desk. So here&apos;s
+            what comes off your list.
           </p>
           <div className={styles.moments}>
             {[
               [
-                "A kitchen that brings you together",
-                "Space to cook while someone tells you about their day. A table you can gather around, on an ordinary Tuesday or when friends stay for dinner.",
+                "Chase anybody",
+                "One named person runs your job from the first visit to handover. You get a weekly update and photos, so you know what's happening before you think to ask.",
               ],
               [
-                "A brighter place to spend your time",
-                "Daylight reaching further into the house. A view of the garden from your favourite chair. Rooms you want to settle into, whatever the season.",
+                "Argue about extras",
+                "If something changes, you get the reason and the price in writing. If you don't approve it, we don't do it, and it can't turn up on a bill.",
               ],
               [
-                "A little more ease, every day",
-                "Storage where you need it. Room to move past each other. A place to work, unwind or welcome someone for the weekend.",
+                "Take the day off for a delivery",
+                "We hold the keys, let people in, check what arrives, meet the building inspector and keep the neighbours informed.",
+              ],
+              [
+                "Work out what a shower valve needs",
+                "We keep the shopping list, with sizes, quantities and dates. You choose the things you'll see and touch.",
               ],
             ].map(([title, text]) => (
               <article key={title}>
@@ -65,20 +69,21 @@ export function HomeHow() {
     >
       <div className="bh-grid-two">
         <div>
-          <p className="bh-eyebrow">Getting there, together</p>
+          <p className="bh-eyebrow">How it works</p>
           <h2 id="home-how-title" className="bh-heading">
-            A big change to your home. A clear way forward.
+            Three points where we need you. The rest we get on with.
           </h2>
         </div>
         <div>
           <p className="bh-lead">
-            Bring your own architect or choose one we recommend. They draw, we
-            build. If you wish, we can look after the conversations between
-            everyone, leaving you less to organise and clear choices to make.
+            You don&apos;t need drawings to start. If you have an architect,
+            we&apos;ll work with them. If you don&apos;t, we can recommend one.
+            Either way, we&apos;ll do the talking between everyone, if
+            you&apos;d like us to.
           </p>
           <p className={styles.link}>
             <a href="/about#design-and-build" className="bh-text-link">
-              Choose the support that suits you →
+              How we work with architects →
             </a>
           </p>
         </div>
@@ -86,16 +91,16 @@ export function HomeHow() {
       <ol className={styles.steps}>
         {[
           [
-            "Start with your everyday",
-            "Tell us what works, what frustrates you and what you would love to change. We listen, talk through your budget and help you find a sensible next step.",
+            "Tell us what's wrong with it",
+            "Twenty minutes on the phone, then a visit. We'll say whether your budget fits what you want. If it doesn't, you'll hear it from us now rather than in month three.",
           ],
           [
-            "Know what to expect",
-            "Before building begins, you receive a detailed quote and a clear plan. You choose what feels right for your home and agree the cost.",
+            "Say yes to a price you can read",
+            "Every item on its own line, VAT shown, and what isn't included written down too. Change it until it's right. Nothing starts before you agree.",
           ],
           [
-            "Feel looked after",
-            "Your project lead updates you each week. If something needs a decision, we explain your options. We check the finishing details together before handing your home back.",
+            "Walk round at the end",
+            "In between, you get a weekly update and the odd decision. At the end we go through every room together, fix what you point at and hand back the keys.",
           ],
         ].map(([title, text], i) => (
           <li key={title}>
@@ -113,21 +118,29 @@ export function HomeAftercare() {
   return (
     <div className="bh-grid-two">
       <div>
-        <p className="bh-eyebrow">Once you are home</p>
+        <p className="bh-eyebrow">After we&apos;ve gone</p>
         <h2 className="bh-heading">
-          Someone to turn to, even after the work is done.
+          The test of a builder is what happens when you ring a year later.
         </h2>
       </div>
       <div>
-        <p className="bh-lead">
-          Settling into your finished home should feel good. If a question comes
-          up, you have a clear aftercare contact. Our workmanship cover is ten
-          years for extensions and lofts, two for kitchens and bathrooms, and
-          one for decorating.
+        <figure style={{ margin: 0 }}>
+          <blockquote className="bh-lead" style={{ margin: 0 }}>
+            “A year later, I experienced a small problem with the plumbing and
+            within a short time, someone from Better Homes was over to check.”
+          </blockquote>
+          <figcaption className="bh-small" style={{ marginTop: 10 }}>
+            Chris, on Houzz
+          </figcaption>
+        </figure>
+        <p style={{ marginTop: 24 }}>
+          Our workmanship is covered for ten years on extensions, lofts and
+          structural work, two on kitchens and bathrooms, and one on
+          decorating.
         </p>
         <p className={styles.link}>
           <a href="/our-guarantee" className="bh-text-link">
-            Read about your workmanship cover →
+            What the guarantee covers →
           </a>
         </p>
       </div>

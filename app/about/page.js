@@ -1,3 +1,5 @@
+import { BUSINESS_IDS } from "@/libs/structuredData";
+import PageSchema from "@/components/brand/PageSchema";
 import { businessFacts } from "@/libs/businessFacts";
 import RelatedGuides from "@/components/brand/RelatedGuides";
 import Link from "next/link";
@@ -11,9 +13,9 @@ import ProofStrip from "@/components/brand/ProofStrip";
 import styles from "./page.module.css";
 
 export const metadata = getSEOTags({
-  title: "About Better Homes | People Who Care About Your Home",
+  title: "About Better Homes | London Builders Based in Chingford",
   description:
-    "Get to know Gino, Celli and the Better Homes team. London renovation expertise, five-star Houzz reviews and clear workmanship guarantees.",
+    "Meet Gino, Celli and the team. London builders for 12+ years, 5.0 from 51 Houzz reviews. One named person runs your job, and answers for it afterwards.",
   canonicalUrlRelative: "/about",
 });
 
@@ -21,32 +23,32 @@ const services = [
   [
     "Extensions",
     "/house-extension",
-    "Bringing structure, daylight and everyday living together, from the foundations to the kitchen that becomes the heart of your home.",
+    "When the kitchen has stopped working for the number of people in it.",
   ],
   [
     "Loft conversions",
     "/loft-conversion",
-    "Making the roof space feel like a natural part of the house, with care for the stairs, warmth, headroom and the rooms below.",
+    "When you need a bedroom and don't want to move for it.",
   ],
   [
     "Whole-home renovations",
     "/general-renovation",
-    "Seeing how the whole house fits together, so changes to the layout, heating, lighting and finishes work as one.",
+    "When everything needs doing, and it needs doing in the right order.",
   ],
   [
     "Kitchens",
     "/kitchen-renovation",
-    "Getting the practical details right, from where you prepare dinner to how the cupboards fit and the appliances connect.",
+    "When you've bought the units and now need five trades to turn up.",
   ],
   [
     "Bathrooms",
     "/bathroom-renovation",
-    "Giving as much attention to plumbing, preparation and waterproofing as we do to the tiles and fittings you see every day.",
+    "When it leaks, or it's about to, or you just can't look at it any longer.",
   ],
   [
     "Basements",
     "/basement-conversion",
-    "Working with your appointed specialists to understand the structure, moisture and ventilation before creating comfortable space below ground.",
+    "When the space is already under your feet, and you want it dry.",
   ],
 ];
 
@@ -58,17 +60,13 @@ export default function Page() {
         <div>
           <p className="bh-eyebrow">About Better Homes</p>
           <h1 className="bh-title">
-            Your home matters. So does who you trust with it.
+            You&apos;re giving someone your keys. You should know who they are.
           </h1>
           <p className="bh-lead">
-            Inviting a building team into your home is a big decision. You want
-            people who know their work, listen to what matters to you and stay
-            involved until the details are right.
+            Most people choose a builder once or twice in their lives, with a lot of money at stake and no real way of checking. That&apos;s an uncomfortable position. This page is here to make it less so.
           </p>
           <p className={styles.intro}>
-            We are Better Homes. Gino, Celli and a team of skilled tradespeople,
-            bringing care and renovation expertise to homes across
-            London.
+            We&apos;re Gino, Celli and a team of tradespeople, based in Chingford. We&apos;ve been working in London homes for more than 12 years.
           </p>
           <div className="bh-actions">
             <Link href="/contact#brief" className="bh-button">
@@ -100,41 +98,30 @@ export default function Page() {
         <div>
           <p className="bh-eyebrow">The people behind the work</p>
           <h2 className="bh-heading">
-            Gino, Celli and a team that cares how it turns out.
+            One person answers for your job. You&apos;ll know their name.
           </h2>
         </div>
         <div className={styles.copy}>
           <p className="bh-lead">
-            Our story is in the homes we have worked on and the relationships we
-            have built along the way. A first flat made your own. A kitchen with
-            room for everyone. A family house ready for its next chapter.
+            Building projects go wrong in the gaps. The electrician thought the plumber was doing it. The office didn&apos;t tell the site. Nobody rang you.
           </p>
           <p>
-            Gino and Celli are part of that story, working with homeowners and
-            the people carrying out the work. You will find their names
-            throughout our customer reviews, alongside the craftspeople whose
-            care shows in the finished rooms.
+            So we don&apos;t leave a gap. Before work begins, you&apos;re given one name. That person is with you from first visit to handover. They hold the keys, meet the deliveries and the inspectors, and know what you agreed in March when it&apos;s June.
           </p>
           <p>
-            Before work begins, you will know your project lead and who to
-            contact. They coordinate the people working in your home and keep
-            you updated each week. You should never have to wonder who to ask
-            when you need an answer.
+            You&apos;ll see Gino and Celli named throughout our reviews. That isn&apos;t an accident. When people know who&apos;s responsible, they remember.
           </p>
         </div>
       </section>
 
       <section className="bh-band">
         <div className="bh-wrap bh-section">
-          <p className="bh-eyebrow">Experience that makes a difference</p>
+          <p className="bh-eyebrow">What we do</p>
           <h2 className="bh-heading">
-            From one important room to a whole new way of living.
+            One room or the whole house, run the same way
           </h2>
           <p className="bh-lead">
-            Years of working in London homes teach you to look beyond the
-            surface. How a room will feel. What needs attention behind a wall.
-            Which decisions are worth making early. We bring that practical care
-            to every size of project.
+            A single bathroom gets the same named contact, the same written price and the same rule about extras as a £200,000 renovation.
           </p>
           <div className={styles.services}>
             {services.map(([title, href, body]) => (
@@ -155,12 +142,10 @@ export default function Page() {
         <div>
           <p className="bh-eyebrow">Earned in real homes</p>
           <h2 className="bh-heading">
-            Five-star feedback. Personal reasons behind it.
+            Don&apos;t take our word for it
           </h2>
           <p className="bh-lead">
-            Our 5.0 out of 5 rating from 51 Houzz reviews reflects more than the
-            finish. Homeowners write about feeling listened to, having questions
-            answered and getting support when they need it.
+            We have 5.0 out of 5 from 51 reviews on Houzz. Read the long ones. People rarely write about the tiles. They write about being listened to, and about what happened when something needed putting right.
           </p>
           <p className={styles.intro}>
             <a
@@ -186,33 +171,26 @@ export default function Page() {
           <div>
             <p className="bh-eyebrow">Taking responsibility</p>
             <h2 className="bh-heading">
-              If something is not right, we want to hear about it.
+              Things go wrong on building sites. Here&apos;s what happens next.
             </h2>
           </div>
           <div className={styles.copy}>
             <p className="bh-lead">
-              We want you to feel proud of your home and happy you chose us.
-              That means listening when you raise a concern, taking it seriously
-              and working with you to put things right.
+              Any builder who says nothing ever goes wrong hasn&apos;t built much. What matters is whether you hear about it from us first, and whether the bill is yours.
             </p>
             <p>
-              Before we finish, we walk through the work together, record
-              anything that needs attention and follow it through. If a question
-              comes up afterwards, you have a clear aftercare contact. We
-              explain what happens next and how any issue will be handled under
-              your agreed cover.
+              If we find a problem, we show you a photo and explain it. If fixing it costs extra, you get a price in writing and we wait for your answer. If it&apos;s our workmanship, we put it right under the guarantee.
             </p>
             <p>
-              Our commitment is simple: care about the outcome, take
-              responsibility for our work and keep the conversation open.
+              Before we leave, we walk round with you, write down whatever you point at and finish it. After that, you have a portal, a phone number and people who remember your house.
             </p>
           </div>
         </div>
       </section>
 
       <section className="bh-wrap bh-section">
-        <p className="bh-eyebrow">Care that continues</p>
-        <h2 className="bh-heading">Workmanship we stand behind.</h2>
+        <p className="bh-eyebrow">The guarantee</p>
+        <h2 className="bh-heading">How long we&apos;re responsible for it</h2>
         <dl className="bh-facts">
           <div>
             <dt>Structural work, extensions and loft conversions</dt>
@@ -240,33 +218,27 @@ export default function Page() {
       <section id="design-and-build" className="bh-band">
         <div className="bh-wrap bh-section bh-grid-two">
           <div>
-            <p className="bh-eyebrow">Support that suits you</p>
+            <p className="bh-eyebrow">Architects</p>
             <h2 className="bh-heading">
-              Your architect. Our recommendation. The same care either way.
+              Bring your architect, or use one we recommend
             </h2>
           </div>
           <div className={styles.copy}>
             <p className="bh-lead">
-              Bring your own architect or choose one we recommend. They prepare
-              the drawings. We build, and can look after the conversations
-              between everyone if you would like less to organise.
+              They design it and we build it. What you shouldn&apos;t be is the messenger, carrying questions from one to the other on your lunch break.
             </p>
             <p>
-              With your agreement, we can speak on your behalf, follow up
-              questions and help you understand what the choices mean for the
-              build and your budget. You stay informed and approve the
-              decisions.
+              So, if you&apos;d like, we talk to them directly and bring you only the decisions. As they draw, we tell you what each version would cost to build.
             </p>
             <p>
-              Before you commit, our proposal explains the support you have
-              chosen, the separate professional appointments and their fees.
+              You appoint the architect yourself, and they&apos;re responsible for the design. Their fee and ours are both written down before you commit.
             </p>
           </div>
         </div>
       </section>
       <Faq items={faqs} />
-      <FaqSchema items={faqs} path="/about" />
-      <ProjectCTA title="Let’s talk about the home you have in mind." />
+      <FaqSchema items={faqs} path="/about" /><PageSchema type="AboutPage" name="About Better Homes" description="Who runs Better Homes, how we work and who answers for your project." path="/about" mainEntity={{ "@id": BUSINESS_IDS.localBusiness }} />
+      <ProjectCTA title="Ask us the awkward questions first." />
     <RelatedGuides context="about" /></main>
   );
 }

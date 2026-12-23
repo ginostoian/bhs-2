@@ -1,3 +1,5 @@
+import PageSchema from "@/components/brand/PageSchema";
+import { ProjectCTA } from "@/components/brand/ServicePage";
 import Link from "next/link";
 
 import config from "@/config";
@@ -8,14 +10,14 @@ import classes from "./page.module.css";
 const siteUrl = `https://${config.domainName}`;
 
 export const metadata = getSEOTags({
-  title: "London Areas We Serve | Better Homes",
+  title: "Builders in North, East & Central London | Areas We Cover",
   description:
-    "Explore all London locations served by Better Homes for house extensions, loft conversions, and full home renovations.",
+    "Builders covering Chingford, Walthamstow, Woodford, Hackney, Islington, Hampstead, Kensington, Chelsea and nearby. See local prices, rules and advice.",
   canonicalUrlRelative: "/locations",
   openGraph: {
-    title: "London Areas We Serve | Better Homes",
+    title: "Builders in North, East & Central London | Areas We Cover",
     description:
-      "Dedicated service pages for London homeowners planning house extensions, loft conversions, and premium renovations.",
+      "What it costs, what the council allows and how we'd run it, area by area.",
     url: `${siteUrl}/locations`,
   },
   keywords: [
@@ -29,7 +31,6 @@ export const metadata = getSEOTags({
 export default function LocationsPage() {
   const groupedLocations = getGroupedLocations();
   const itemListSchema = {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "London Locations Served by Better Homes",
     itemListElement: LONDON_LOCATIONS.map((location, index) => ({
@@ -44,9 +45,9 @@ export default function LocationsPage() {
     <main className={classes.page}>
       <section className={classes.hero}>
         <div className="container">
-          <h1 className={classes.title}>London Areas We Serve</h1>
+          <h1 className={classes.title}>Where we work in London</h1>
           <p className={classes.subtitle}>
-            Our focus is Central, North and East London, with selected projects in South London. Explore your area and send us your postcode and brief to confirm project coverage.
+            A Chingford semi and a Kensington mansion flat are different jobs, with different rules and different neighbours. Pick your area for what applies there. If it isn&apos;t listed, send us your postcode. We also take some projects south of the river.
           </p>
         </div>
       </section>
@@ -74,10 +75,14 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      <PageSchema
+        type="CollectionPage"
+        name="Where we work in London"
+        description="London areas covered by Better Homes."
+        path="/locations"
+        mainEntity={itemListSchema}
       />
+      <ProjectCTA title="Not sure if we cover you?" />
     </main>
   );
 }

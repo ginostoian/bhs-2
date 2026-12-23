@@ -33,9 +33,7 @@ export default function ExtensionCosts() {
         Walthamstow came to £88,900 + VAT, or £106,700 with VAT.
       </p>
       <p style={{ marginTop: 16 }}>
-        The build phase is often 12 to 24 weeks. Allow around 6 to 10 months for
-        the wider journey, including design, approvals and preconstruction,
-        depending on the property.
+        Most take 12 to 24 weeks on site. Counting drawings, permissions and party wall notices, allow 6 to 10 months from first call to first dinner. For a full breakdown, see our{" "}<a className="bh-text-link" href="/blog/single-storey-extension-cost-london">extension cost guide</a> or{" "}<a className="bh-text-link" href="/blog/house-extension-types">compare every type of house extension</a>.
       </p>
     </section>
   );

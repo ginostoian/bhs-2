@@ -126,7 +126,7 @@ export function generateCalculatorPdf({ calc, result, summary, email, priceBookD
   doc.setFillColor(...OLIVE);
   doc.roundedRect(M, y, W - 2 * M, 24, 3, 3, "F");
   y += 9;
-  text("Want a fixed price for your home?", M + 6, 12, [255, 255, 255], "bold");
+  text("Want a written price for your own home?", M + 6, 12, [255, 255, 255], "bold");
   y += 7;
   text("Book a free 20-minute call: cal.com/bhstudio/discovery  ·  bhstudio.co.uk/contact", M + 6, 9.5, [244, 241, 234]);
   y += 16;

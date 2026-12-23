@@ -1,7 +1,7 @@
 import config from "@/config";
 import { getSEOTags } from "@/libs/seo";
 
-const pageTitle = "Renovation & Refurbishment Cost Calculator UK 2026 | Better Homes";
+const pageTitle = "House Renovation Cost Calculator London & UK 2026 | Better Homes";
 const pageDescription =
   "Free 2026 house renovation and refurbishment cost calculator. Enter size, scope and finish to get a low, expected and high budget with VAT, fees and contingency.";
 

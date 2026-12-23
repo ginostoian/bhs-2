@@ -11,11 +11,10 @@ export default function PlanningLinks({ servicePath, article = false }) {
     >
       <p className="bh-eyebrow">Plan your project</p>
       <h2 className="bh-heading" style={{ fontSize: "clamp(24px, 3vw, 32px)" }}>
-        Apply the guidance to your home.
+        {article ? "What would yours cost?" : "Do the homework in ten minutes"}
       </h2>
       <p>
-        Explore the scope and investment for your {resource.name}, then discuss
-        the work your home needs. See our <Link href="/locations">London service areas</Link> for local project information.
+        Get a figure for your own {resource.name}, see a finished one, or check we cover <Link href="/locations">your part of London</Link>.
       </p>
       <div className="bh-actions">
         {resource.tool ? (
@@ -28,7 +27,7 @@ export default function PlanningLinks({ servicePath, article = false }) {
           href={article ? servicePath : resource.guide[1]}
         >
           {article
-            ? `Discuss your ${resource.name} project`
+            ? `How we run ${resource.name}`
             : resource.guide[0]}{" "}
           →
         </Link>

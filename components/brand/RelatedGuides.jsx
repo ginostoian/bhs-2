@@ -7,9 +7,9 @@ export default function RelatedGuides({ context = "home" }) {
   if (!articles.length) return null;
   return (
     <section id="related-guides" className="bh-wrap bh-section" aria-label="Related guides from our blog">
-      <p className="bh-eyebrow">From the blog</p>
-      <h2 className="bh-heading">A little guidance for your next step.</h2>
-      <p className="bh-lead">Explore the costs, choices and practical details behind a project like yours.</p>
+      <p className="bh-eyebrow">Guides</p>
+      <h2 className="bh-heading">Worth reading before you decide</h2>
+      <p className="bh-lead">Plain answers on cost, permission and what tends to go wrong.</p>
       <div className="bh-project-grid" style={{ marginTop: 32 }}>
         {articles.map((article) => (
           <article className="bh-project-card" key={article.slug}>
@@ -21,7 +21,7 @@ export default function RelatedGuides({ context = "home" }) {
           </article>
         ))}
       </div>
-      <p style={{ marginTop: 32 }}><Link href="/blog" className="bh-text-link">Explore all blog articles →</Link></p>
+      <p style={{ marginTop: 32 }}><Link href="/blog" className="bh-text-link">All guides →</Link></p>
     </section>
   );
 }

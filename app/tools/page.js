@@ -1,17 +1,21 @@
+import PageSchema from "@/components/brand/PageSchema";
+import Faq from "@/components/brand/Faq";
+import { FaqSchema } from "@/components/brand/Schema";
+import { getPageFaqs } from "@/libs/pageFaqs";
 import RelatedGuides from "@/components/brand/RelatedGuides";
 import Link from "next/link";
 import Image from "next/image";
 import config from "@/config";
 import { getSEOTags } from "@/libs/seo";
 export const metadata = getSEOTags({
-  title: "Renovation Cost Calculators UK 2026 | Free Tools | Better Homes",
+  title: "Renovation Cost Calculators London 2026 | Fees & VAT Included",
   description:
-    "Use our free London-focused renovation calculators for kitchens, bathrooms, home refurbishments, extensions and BTU heating estimates.",
+    "Find out what your extension, loft, kitchen, bathroom or renovation could cost in London, in about two minutes. No email needed to see the figure.",
   canonicalUrlRelative: "/tools",
   openGraph: {
-    title: "Renovation Cost Calculators UK 2026 | Free Tools | Better Homes",
+    title: "Renovation Cost Calculators London 2026 | Fees & VAT Included",
     description:
-      "Free calculators to estimate London renovation, extension, kitchen, bathroom and heating project costs.",
+      "See what your London project could cost, in private, in about two minutes.",
     url: `https://${config.domainName}/tools`,
   },
   keywords: [
@@ -26,7 +30,7 @@ export default function Page() {
     {
       title: "Kitchen Renovation Calculator",
       description:
-        "Explore an early planning estimate for your kitchen renovation project. Our calculator considers your kitchen size, materials, and specific requirements.",
+        "What a new kitchen costs fitted, not just the cabinets.",
       image: "/assets/img/kitchen/contemporary-kitchen.webp",
       link: "/kitchen-calculator",
       features: [
@@ -41,7 +45,7 @@ export default function Page() {
     {
       title: "Bathroom Renovation Calculator",
       description:
-        "Calculate the cost of your bathroom renovation with our comprehensive tool. Includes tiling, fixtures, and underfloor heating options.",
+        "The whole job, from strip-out to the last tile. Try it with your layout, then with the one you want.",
       image: "/assets/img/bathroom/industrial-bathroom.webp",
       link: "/tools/bathroom-cost-calculator",
       features: [
@@ -56,7 +60,7 @@ export default function Page() {
     {
       title: "House Extension Calculator",
       description:
-        "Plan your house extension with our detailed cost calculator. Covers single and double-storey extensions with various finishes.",
+        "Rear, side return, wraparound or two storeys, with the fees and VAT other calculators leave out.",
       image: "/assets/img/extension/extension-1.webp",
       link: "/extension-calculator",
       features: [
@@ -79,7 +83,7 @@ export default function Page() {
     {
       title: "General Renovation Calculator",
       description:
-        "Comprehensive calculator for general home renovation projects. Perfect for whole house refurbishments and building refurbishment projects.",
+        "From a fresh coat of paint to back-to-brick, sized to your home.",
       image: "/assets/img/general/london-grey-living-room.webp",
       link: "/renovation-calculator",
       features: [
@@ -94,7 +98,7 @@ export default function Page() {
     {
       title: "BTU Calculator",
       description:
-        "Estimate the BTU output for heating your room with gas or electric radiators. Explore heating requirements based on room size and insulation.",
+        "Find the right size of radiator, so the room is warm and you haven't bought two too many.",
       image: "/assets/img/general/living-room-1.webp",
       link: "/btu-calculator",
       features: [
@@ -112,20 +116,17 @@ export default function Page() {
       <section className="bh-wrap bh-section">
         <p className="bh-eyebrow">Cost planning</p>
         <h1 className="bh-title">
-          Understand the investment before you commit.
+          Find out what it costs, before you talk to a builder.
         </h1>
         <p className="bh-lead">
-          Use our calculators to explore the scope and choices behind your
-          budget. Each tool shows its own assumptions and allowances. A property
-          review and itemised quotation turn a planning range into an agreed
-          construction price.
+          It&apos;s hard to ask the price when you suspect the answer will hurt. So ask here first. You&apos;ll see the figure on the page, with what&apos;s in it and what isn&apos;t, and nobody will ring you unless you ask.
         </p>
         <p className="bh-lead" style={{ marginTop: 16 }}>
-          Want the going rate first? See our{" "}
+          Rather see a list? Here are our{" "}
           <Link className="bh-text-link" href="/prices">
             London renovation prices for 2026
           </Link>
-          , with every figure checked against the national price guides.
+          , checked against the national price guides.
         </p>
       </section>
       <section className="bh-wrap bh-section">
@@ -149,6 +150,23 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <Faq items={getPageFaqs("tools")} title="About the calculators" />
+      <FaqSchema items={getPageFaqs("tools")} path="/tools" />
+      <PageSchema
+        type="CollectionPage"
+        name="Renovation cost calculators"
+        description="Free cost calculators for London extensions, lofts, kitchens, bathrooms and renovations."
+        path="/tools"
+        mainEntity={{
+          "@type": "ItemList",
+          itemListElement: calculators.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.title,
+            url: `https://${config.domainName}${c.link}`,
+          })),
+        }}
+      />
     <RelatedGuides context="tools" /></main>
   );
 }

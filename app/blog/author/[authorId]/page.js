@@ -1,3 +1,4 @@
+import PageSchema from "@/components/brand/PageSchema";
 import {notFound} from "next/navigation";
 import Link from "next/link";
 import { authors, articles } from "../../_assets/content";
@@ -30,6 +31,7 @@ export default function Author({ params }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteUrl}/blog/author/${author.slug}#person`,
     name: author.name,
     jobTitle: author.job,
     description: author.description,
@@ -41,6 +43,7 @@ export default function Author({ params }) {
 
   return (
     <main className="bh-wrap">
+      <PageSchema type="ProfilePage" name={author.name} description={author.description} path={`/blog/author/${author.slug}`} mainEntity={{ "@id": `${siteUrl}/blog/author/${author.slug}#person` }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="bh-section">
         <p className="bh-eyebrow">The blog · Author</p>

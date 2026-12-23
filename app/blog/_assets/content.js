@@ -9,7 +9,6 @@ import kitchenCostGuide2025Img from "/public/assets/portfolio/kitchen-lawrence-e
 import kitchenComparisonImg from "/public/assets/portfolio/kitchen-alice-e4/kitchen-renovation-e4-5.webp";
 import PermittedDevelopmentImg from "/public/assets/illustrations/Permitted-development-in-london.jpg";
 import bathroomTrends2026Img from "/public/assets/blog/bathroom-renovation-2026/infographic-01-colour-palette-mood-board.png";
-import loftPlanningGuideImg from "/public/assets/blog/loft-planning/permitted-development-rules-loft-conversion.png";
 import loftCostByTypeImg from "/public/assets/blog/loft-conversion-cost-london/loft-conversion-cost-london-by-type-2026.png";
 import LoftConversionCostLondonArticle from "./articles/LoftConversionCostLondonArticle";
 import sideReturnCostImg from "/public/assets/blog/side-return-extension-cost-london/side-return-extension-cost-london-2026.png";
@@ -18,7 +17,6 @@ import kitchenExtensionLadderImg from "/public/assets/blog/kitchen-extension-cos
 import KitchenExtensionCostLondonArticle from "./articles/KitchenExtensionCostLondonArticle";
 import homeRenovationCostGuideImg from "/public/assets/blog/home-renovation-guide/home-renovation-cost-london-specification-levels.png";
 import propertyBuyingChecklistGuideImg from "/public/assets/blog/property-buying-checklist-london-2026/red-flags.png";
-import loftVsExtensionGuideImg from "/public/assets/blog/loft-conversion-vs-house-extension/02-value-added.png";
 import homeExtensionFinanceGuideImg from "/public/assets/blog/home-extension-finance/london-project-costs-2026.png";
 import planningPermissionRefusedGuideImg from "/public/assets/blog/planning-permission-refused-london/planning-refusal-reasons-london-infographic.png";
 import bespokeVsHowdensVsIkeaKitchenImg from "/public/assets/blog/bespoke-vs-howdens-vs-ikea-kitchen/kitchen-cost-comparison-london.png";
@@ -27,11 +25,11 @@ import Link from "next/link";
 import HouseExtensionValueArticle from "./articles/HouseExtensionValueArticle";
 import CommonMistakesExtensionArticle from "./articles/CommonMistakesExtensionArticle";
 import BathroomRenovationArticle from "./articles/BathroomRenovationArticle";
+import loftStaircaseImg from "/public/assets/portfolio/mannie-e17/mannie-e17-staircase.webp";
 import LoftConversionsLondonGuide from "./articles/LoftConversionsLondonGuide";
-import PlanningPermissionLoftConversionLondonArticle from "./articles/PlanningPermissionLoftConversionLondonArticle";
+import { loftGuideFaqs } from "./articles/loftGuideFaqs";
 import HomeRenovationCostLondon2026Article from "./articles/HomeRenovationCostLondon2026Article";
 import PropertyBuyingChecklistLondon2026Article from "./articles/PropertyBuyingChecklistLondon2026Article";
-import LoftConversionVsHouseExtensionArticle from "./articles/LoftConversionVsHouseExtensionArticle";
 import HomeExtensionFinanceArticle from "./articles/HomeExtensionFinanceArticle";
 import PlanningPermissionRefusedArticle from "./articles/PlanningPermissionRefusedArticle";
 import BespokeVsHowdensVsIkeaKitchenArticle from "./articles/BespokeVsHowdensVsIkeaKitchenArticle";
@@ -66,7 +64,7 @@ export const categories = [
     titleShort: "Bathrooms",
     // The description of the category to display in the category page. Up to 160 characters.
     description:
-      "Everything about bathroom renovation - from design to budgets and planning.",
+      "What bathrooms cost in London, how to choose a fitter and how to make sure it doesn't leak.",
     // A short version of the description above, only displayed in the <Header /> on mobile. Up to 60 characters.
     descriptionShort: "Everything about bathroom renovation",
   },
@@ -79,7 +77,7 @@ export const categories = [
     titleShort: "Extensions",
     // The description of the category to display in the category page. Up to 160 characters.
     description:
-      "Everything about extending your house - from design to budgets and planning.",
+      "What London house extensions cost, what you're allowed to build and the mistakes worth avoiding.",
     // A short version of the description above, only displayed in the <Header /> on mobile. Up to 60 characters.
     descriptionShort: "Everything about house extensions",
   },
@@ -92,7 +90,7 @@ export const categories = [
     titleShort: "Kitchens",
     // The description of the category to display in the category page. Up to 160 characters.
     description:
-      "Everything about kitchen renovations - from design to budgets and planning.",
+      "What a fitted kitchen really costs in London, and how the main suppliers compare.",
     // A short version of the description above, only displayed in the <Header /> on mobile. Up to 60 characters.
     descriptionShort: "Everything about Kitchen renovation",
   },
@@ -105,7 +103,7 @@ export const categories = [
     titleShort: "Home Renovation",
     // The description of the category to display in the category page. Up to 160 characters.
     description:
-      "Everything about home renovation - from design to budgets and planning.",
+      "What it costs to renovate a London home, how to pay for it and where to start.",
     // A short version of the description above, only displayed in the <Header /> on mobile. Up to 60 characters.
     descriptionShort: "Everything about home renovations",
   },
@@ -286,6 +284,8 @@ export const articles = [
     title: "Kitchen extension cost in London (2026): is £50k enough?",
     description:
       "A 3 m kitchen extension costs about £93,500 all-in in London in 2026 with a new kitchen. What £50k really buys, costs by depth, planning and the glazing rule.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "Most people start with a number in their head, and it's often £50,000. Here's what that buys, what it doesn't, and where the rest of the money goes. A 3 m deep kitchen extension with a new kitchen comes to about £93,500 all-in.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.kitchen),
@@ -338,6 +338,8 @@ export const articles = [
     title: "Side return extension cost in London (2026): what you'll really pay",
     description:
       "A 10 m² side return costs about £64,500 all-in in London in 2026, or £85,500 with a kitchen. Line-by-line costs, cost per m², planning, party wall and drains.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "The strip beside your kitchen holds the bins and a broken bike. Turning it into a room costs about £64,500 all-in for 10 m², or £85,500 with a new kitchen. This is where every pound goes, including the ones quotes leave out.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
     ],
@@ -394,6 +396,8 @@ export const articles = [
     title: "Loft conversion cost in London (2026): prices by type, from Velux to mansard",
     description:
       "What a loft conversion costs in London in 2026: Velux £50k, rear dormer £80k, hip-to-gable £88k, mansard £116k all-in. Fees, VAT, postcode and house type explained.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "A builder quotes £51,000. The final bill is £80,000. Nobody lied; the first number just wasn't the whole job. Here's the full cost of every type of loft in London, with fees and VAT included.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -447,10 +451,12 @@ export const articles = [
   },
   {
     slug: "home-improvement-loans-london",
-    title: "Home improvement loans London: the complete 2026 guide",
-    seoTitle: "Home Improvement Loans London | 2026 Guide | BH Studio",
+    title: "Home improvement loans in London: what you can borrow and what it costs (2026)",
+    seoTitle: "Home Improvement Loans London 2026: Rates & Limits | Better Homes",
     description:
-      "Home improvement loans in London in 2026: compare secured and unsecured borrowing, APRs, loan limits, total cost, eligibility and how to fund an extension or renovation.",
+      "Home improvement loans for London homes in 2026: what lenders offer unsecured, when a secured loan or remortgage is cheaper, and how to match it to your project.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "The wrong loan can cost you more than the wrong kitchen. This guide compares what's on offer, what it costs over the full term and which type fits which size of project. We're builders, not financial advisers, so check today's rates before you sign.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -504,10 +510,12 @@ export const articles = [
   },
   {
     slug: "single-storey-extension-cost-london",
-    title: "Single Storey Extension Cost London: 2026 Price Guide",
-    seoTitle: "Single Storey Extension Cost London 2026 | BH Studio",
+    title: "Single storey extension cost in London (2026): what you'll pay, all-in",
+    seoTitle: "Single Storey Extension Cost London 2026: £80k–£135k All-In",
     description:
-      "Single storey extension cost in London in 2026: £2,500-£4,600 per m² to build, £80,000-£135,000 all-in for 20-30m², plus real E8 project costs, fees and depth economics.",
+      "A 20 m² single storey extension in London costs £80,000 to £104,000 all-in in 2026, and 30 m² £105,000 to £135,000. Cost per m², fees, VAT and real examples.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "The price per square metre is the number everybody quotes and nobody ends up paying. Fees, VAT and the kitchen come on top. So here's the whole figure: £80,000 to £104,000 for 20 m², finished, before the kitchen.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
     ],
@@ -562,6 +570,8 @@ export const articles = [
       "Bespoke vs Howdens vs IKEA kitchen: London 2026 cost and quality guide",
     description:
       "Fitted kitchen prices in London for 2026: IKEA £12k–£22k, Howdens £18k–£38k, bespoke £45k–£90k+. Compare quality, worktops, timelines and which suits your home.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "The showroom price is for boxes. This is what the kitchen costs once somebody has fitted it: £12,000 to £22,000 for IKEA, £18,000 to £38,000 for Howdens and £45,000 or more for bespoke, and how to tell which one your home deserves.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.kitchen),
     ],
@@ -577,11 +587,12 @@ export const articles = [
   },
   {
     slug: "planning-permission-refused-london",
-    seoTitle: "Planning Permission Refused in London? Reasons, Appeals & Next Steps",
-    title:
-      "Planning permission refused in London? Why it happens and what to do next",
+    seoTitle: "Planning Permission Refused in London? What to Do Next (2026)",
+    title: "Planning permission refused in London? What to do next",
     description:
-      "Extension or loft planning refused in London? The most common refusal reasons, how to appeal or resubmit, typical timescales and costs, and how to win approval next time.",
+      "Planning refused for your extension or loft? Why London councils say no, whether to appeal, resubmit or build something smaller, and what each route costs.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "A refusal feels final. It rarely is. The council has to give you reasons, and those reasons tell you what to change. You can redesign and resubmit, appeal, or build something that doesn't need permission.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
     ],
@@ -597,11 +608,12 @@ export const articles = [
   },
   {
     slug: "how-to-finance-house-extension-renovation-london-2026",
-    seoTitle: "How to Finance an Extension or Renovation in London (2026 Options)",
-    title:
-      "How to finance a house extension or renovation in London (2026 guide)",
+    seoTitle: "How to Pay for an Extension or Renovation in London (2026)",
+    title: "How to pay for a house extension or renovation in London (2026)",
     description:
-      "Remortgage, further advance, renovation mortgage, personal loan or grant? Compare every way to fund a London extension, loft or renovation in 2026, with real costs.",
+      "Remortgage, further advance, second charge, personal loan or savings? What each costs, who it suits and how to pay for a London extension or renovation in 2026.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "You know roughly what the build costs. The next question keeps more people awake: where does the money come from? These are the main ways to pay, who each one suits and what to watch for. Rates move, so check them before you decide.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -616,30 +628,13 @@ export const articles = [
     content: <HomeExtensionFinanceArticle />,
   },
   {
-    slug: "loft-conversion-vs-house-extension-london",
-    title:
-      "Loft conversion vs house extension in London: which adds more value? (2026 guide)",
-    description:
-      "London-focused comparison of loft conversions versus house extensions covering costs, ROI, planning permission, timelines, disruption, property types and move-vs-improve economics.",
-    categories: [
-      categories.find((category) => category.slug === categorySlugs.extension),
-    ],
-    author: authors.find((author) => author.slug === authorSlugs.gino),
-    publishedAt: "2026-03-17",
-    image: {
-      src: loftVsExtensionGuideImg,
-      urlRelative:
-        "/assets/blog/loft-conversion-vs-house-extension/02-value-added.png",
-      alt: "Loft conversion versus house extension value uplift in London",
-    },
-    content: <LoftConversionVsHouseExtensionArticle />,
-  },
-  {
     slug: "property-buying-checklist-london-2026",
-    title:
-      "Property buying checklist London 2026: what to check before you buy",
+    seoTitle: "London Property Buying Checklist 2026: What to Check First",
+    title: "Buying a home in London? What to check before you're committed (2026)",
     description:
-      "Practical London property buying checklist for 2026 covering viewings, surveys, stamp duty, hidden costs, legal process, timeline and negotiation strategy.",
+      "What to check before buying a London home in 2026: viewing red flags, which survey to choose, stamp duty, hidden costs and the building work people miss.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "You'll spend longer choosing a sofa than you'll spend inside the home you're about to buy. This checklist makes those twenty minutes count: what to look at, which survey to pay for and what it will all cost on top of the price.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.fullHome),
     ],
@@ -655,10 +650,10 @@ export const articles = [
   },
   {
     slug: "home-renovation-cost-london-2026",
-    seoTitle: "House Renovation Cost London 2026: Real Prices From Our Jobs | Better Homes",
+    seoTitle: "House Renovation Cost London 2026: Real Prices From Our Jobs",
     title: "House renovation cost in London: real 2026 prices from our jobs",
     description:
-      "What renovating a London flat or house really costs, from our own 2025 and 2026 jobs: flats £29k to £71k + VAT, houses £60k to £200k, bathrooms, kitchens and structural prices.",
+      "What renovating a London flat or house really costs, from our 2025 and 2026 jobs: flats £29k to £71k + VAT, houses £60k to £200k, plus room prices.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.fullHome),
     ],
@@ -674,49 +669,36 @@ export const articles = [
     content: <HomeRenovationCostLondon2026Article />,
   },
   {
-    slug: "planning-permission-loft-conversion-london",
-    title:
-      "Planning permission for loft conversions in London: complete 2026 guide",
-    description:
-      "Do you need planning permission for a loft conversion in London? Complete 2026 guide covering permitted development, conservation areas, Article 4 zones, costs and timelines.",
-    categories: [
-      categories.find((category) => category.slug === categorySlugs.extension),
-      categories.find((category) => category.slug === categorySlugs.fullHome),
-    ],
-    author: authors.find((author) => author.slug === authorSlugs.gino),
-    publishedAt: "2026-03-11",
-    image: {
-      src: loftPlanningGuideImg,
-      urlRelative:
-        "/assets/blog/loft-planning/permitted-development-rules-loft-conversion.png",
-      alt: "Planning permission guide for loft conversions in London",
-    },
-    content: <PlanningPermissionLoftConversionLondonArticle />,
-  },
-  {
     slug: "loft-conversions-london-complete-guide-2026",
-    seoTitle: "Loft Conversions London 2026: Costs £45k–£130k, Types & Planning",
-    title: "Loft conversions in London: the complete 2026 guide",
+    seoTitle: "Loft Conversions London 2026: Types, Planning & Loft vs Extension",
+    title: "Loft conversions in London: types, planning rules and whether to extend instead (2026)",
     description:
-      "London loft conversions in 2026 cost £45k–£130k, from Velux to mansard. Compare types, planning and permitted development, building regs, timelines and value added.",
+      "Can your loft be converted? What each type costs in London (£50,000 to £116,000 all-in), when you need planning permission, and when an extension is better.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "You need another bedroom and you'd rather not move. Here's how to tell whether your loft will work, what it costs, whether you need permission, and when you'd be better off extending instead.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
     ],
     author: authors.find((author) => author.slug === authorSlugs.gino),
     publishedAt: "2026-03-06",
+    dateModified: "2026-12-23",
     image: {
-      src: extensionTypes2025Img,
-      urlRelative: "/assets/img/extension/diagram-of-popular-house-extensions.webp",
-      alt: "Loft conversions in London guide for homeowners in 2026",
+      src: loftStaircaseImg,
+      urlRelative: "/assets/portfolio/mannie-e17/mannie-e17-staircase.webp",
+      alt: "New staircase up to a finished loft conversion in Walthamstow, E17",
     },
     content: <LoftConversionsLondonGuide />,
+    faqs: loftGuideFaqs,
   },
   {
     slug: "bathroom-renovation-london-trends-2026",
-    title: "Bathroom renovation London: design trends and ideas for 2026",
+    seoTitle: "Bathroom Renovation Ideas London 2026: What's Worth Paying For",
+    title: "Bathroom renovation ideas for London homes in 2026, and which are worth the money",
     description:
-      "A practical 2026 guide for London homeowners covering bathroom design trends, smart technology, sustainability, realistic cost tiers and value impact.",
+      "Bathroom ideas for London homes in 2026: which trends last, which date quickly, what each level of finish costs and what works in a small room.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "You'll look at this room every morning for ten years or more. So this guide is less about what's new and more about what you'll still like: layouts, materials and technology for London bathrooms, with what they cost.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.bathroom),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -733,9 +715,12 @@ export const articles = [
   },
   {
     slug: "house-extension-mistakes-london",
-    title: "15 house extension mistakes London homeowners make",
+    seoTitle: "15 House Extension Mistakes to Avoid in London | Better Homes",
+    title: "15 house extension mistakes London homeowners make, and how to avoid them",
     description:
-      "Avoid costly house extension, loft conversion and home renovation mistakes with a practical London-focused guide on budgets, planning, builders and design pitfalls.",
+      "The 15 mistakes that make London extensions late, over budget or hard to live with, from thin quotes to forgotten drains, and how to avoid each one.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "Almost nobody who regrets their extension regrets the idea. They regret something they signed, skipped or didn't ask. Here are fifteen of those things, while there's still time to do them differently.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -752,9 +737,11 @@ export const articles = [
   {
     slug: "house-extension-value-london-guide",
     seoTitle: "How Much Value Does an Extension Add in London? (Up to 25%, 2026)",
-    title: "How much value does a house extension add in London? (2026 guide)",
+    title: "How much value does an extension add in London? (2026)",
     description:
-      "An extension or loft can add up to 25% to a London home's value. See cost vs value by extension type, ROI by borough, and when extending beats moving in 2026.",
+      "How much value an extension or loft adds to a London home in 2026, by type, against what it costs. When it pays, when it doesn't and when to move instead.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "An extension can add up to 25% to a home. It can also cost more than it adds, and on some streets it will. Here's how to find out which side of that line your house is on before you spend anything.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
       categories.find((category) => category.slug === categorySlugs.fullHome),
@@ -770,10 +757,12 @@ export const articles = [
   },
   {
     slug: "house-extension-types",
-    title: "Types of House Extensions in London: 2026 Guide",
-    seoTitle: "Types of House Extensions London | 2026 Guide | Better Homes",
+    title: "House extensions in London: types, costs and what your home will allow",
+    seoTitle: "House Extensions London 2026: Types, Costs & What's Allowed",
     description:
-      "The nine types of house extensions used on London homes, with 2026 costs per m², permitted development limits by type and which your plot actually allows.",
+      "House extensions in London compared: nine types, 2026 costs per m², which need planning permission, and how to tell what your own plot will allow.",
+    // Opening shown under the heading. Falls back to the description.
+    lead: "You don't really choose a type of extension. Your plot does. Once you know which ones will fit, the decision gets much smaller. Here are all nine, with what they cost in London and what the council usually allows.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.extension),
     ],
@@ -829,12 +818,14 @@ export const articles = [
     // The unique slug to use in the URL. It&apos;s also used to generate the canonical URL.
     slug: "kitchen-providers-comparison-guide",
     // The title to display in the article page (h1). Less than 60 characters. It&apos;s also used to generate the meta title.
-    seoTitle: "10 Kitchen Companies Compared: UK Prices, Quality & Fitting | Better Homes",
-    title: "Top 10 Kitchen Providers Compared: Options for all London Homes",
+    seoTitle: "10 Kitchen Companies Compared: Prices, Quality & Fitting (UK)",
+    title: "10 UK kitchen companies compared on price, quality and fitting",
     // The description of the article to display in the article page. Up to 160 characters. It&apos;s also used to generate the meta description.
     description:
-      "Ten UK kitchen providers compared side by side on price, build quality, design service and fitting, with advice on which suits your London home and budget.",
+      "Magnet, Wickes, IKEA, B&Q, Howdens, Wren, John Lewis, DIY Kitchens, Benchmarx and Homebase compared on price, quality and who actually fits it.",
     // An array of categories of the article. It&apos;s used to generate the category badges, the category filter, and more.
+    // Opening shown under the heading. Falls back to the description.
+    lead: "Every showroom looks good. The differences turn up later: who fits it, who replaces the damaged door and what the quote didn't mention. Here are ten UK kitchen companies, compared on the things you'll care about in month three.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.kitchen),
     ],
@@ -2177,11 +2168,14 @@ export const articles = [
     // The unique slug to use in the URL. It&apos;s also used to generate the canonical URL.
     slug: "kitchen-renovation-full-guide-2025",
     // The title to display in the article page (h1). Less than 60 characters. It&apos;s also used to generate the meta title.
-    title: "Kitchen Renovation Cost in London (2026): Full Price Guide",
+    seoTitle: "Kitchen Renovation Cost London 2026: £12k to £60k+ Explained",
+    title: "Kitchen renovation cost in London (2026): the full price, not just the units",
     // The description of the article to display in the article page. Up to 160 characters. It&apos;s also used to generate the meta description.
     description:
       "What a kitchen renovation costs in London in 2026: £12k–£20k budget, £20k–£38k mid-range, £45k+ bespoke. Labour rates, worktops, appliances and hidden costs.",
     // An array of categories of the article. It&apos;s used to generate the category badges, the category filter, and more.
+    // Opening shown under the heading. Falls back to the description.
+    lead: "The units are the part with a price tag. Fitting, plumbing, electrics, worktops and floor are the part that surprises people. In London in 2026, expect £12,000 to £20,000 on a budget, £20,000 to £38,000 mid-range and £45,000 or more for bespoke.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.kitchen),
     ],
@@ -2212,22 +2206,11 @@ export const articles = [
         />
         <section>
           <p className={styles.p}>
-            If you&apos;re planning a kitchen renovation in London, one of the
-            first questions on your mind is likely:{" "}
-            <strong>how much is this going to cost?</strong> And it&apos;s a
-            smart question. Kitchen renovations aren&apos;t just about sleek
-            cabinetry or stylish splashbacks–they&apos;re a significant
-            investment in your home&apos;s value, lifestyle, and functionality.
+            The hard part of budgeting for a kitchen isn&apos;t the kitchen. It&apos;s everything needed to make it work: moving a pipe, adding a circuit, levelling a floor that hasn&apos;t been level since 1890. <strong>Leave those out and any figure looks affordable.</strong>
           </p>
 
           <p className={styles.p}>
-            In 2026, the cost of a kitchen renovation in London ranges widely
-            depending on the size, materials, labour, and level of finish you
-            choose. From £12,000 refits to bespoke £60,000+
-            transformations, understanding the full picture–
-            <strong>including labour, materials, and hidden extras</strong>–is
-            essential if you want to stay in control and avoid unexpected
-            surprises.
+            So this guide puts them in. You&apos;ll find what each level of kitchen costs in London, what the trades charge and the extras that catch people out.
           </p>
 
           <p className={styles.p}>
@@ -2240,9 +2223,7 @@ export const articles = [
           </p>
 
           <p className={styles.p}>
-            In this complete guide, we&apos;ll break down exactly what goes into
-            the cost of a kitchen renovation in the capital. We&apos;ll cover
-            everything from{" "}
+            We&apos;ll go from{" "}
             <Link href="#labour-costs-in-london-who-does-what--how-much-they-charge">
               labour rates
             </Link>{" "}
@@ -2250,14 +2231,11 @@ export const articles = [
             <Link href="#material-costs-from-cabinets-to-countertops">
               material choices
             </Link>
-            , explore real-world examples, and offer tips to maximise your
-            budget–without compromising on the luxurious finish you deserve.
+            , look at worked examples and show you where you can save without regretting it.
           </p>
 
           <p className={styles.p}>
-            Whether you&apos;re considering a modern open-plan layout or a
-            timeless shaker style, this article will give you all the financial
-            clarity you need to plan with confidence.
+            If you only read one section, make it the one on hidden costs.
           </p>
 
           <h2 className={styles.h2}>
@@ -3985,11 +3963,14 @@ export const articles = [
     // The unique slug to use in the URL. It&apos;s also used to generate the canonical URL.
     slug: "bathroom-renovation-cost-2025",
     // The title to display in the article page (h1). Less than 60 characters. It&apos;s also used to generate the meta title.
-    title: "How Much Does a Bathroom Renovation Cost in London in 2026?",
+    seoTitle: "Bathroom Renovation Cost London 2026: £5k to £20k+ by Level",
+    title: "How much does a bathroom renovation cost in London in 2026?",
     // The description of the article to display in the article page. Up to 160 characters. It&apos;s also used to generate the meta description.
     description:
-      "London bathroom renovation costs in 2026: £5k–£8k refresh, £8k–£12k mid-range, £12k–£20k full, £20k+ luxury. What drives the price and how to save.",
+      "London bathroom renovation costs in 2026: £5k–£8k for a refresh, £8k–£12k mid-range, £12k–£20k for a full renovation. What drives the price and where to save.",
     // An array of categories of the article. It&apos;s used to generate the category badges, the category filter, and more.
+    // Opening shown under the heading. Falls back to the description.
+    lead: "£5,000 to £8,000 for a refresh, £8,000 to £12,000 for mid-range and £12,000 to £20,000 for a full renovation, including labour, materials and VAT. What moves you from one to the next is mostly hidden behind the tiles.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.bathroom),
     ],
@@ -4019,16 +4000,7 @@ export const articles = [
         />
         <section>
           <p className={styles.p}>
-            Planning a <b className={styles.accent}>bathroom renovation</b> in
-            London? One of the first questions you&apos;ll likely have is,
-            &apos;How much will it cost?&apos; Bathroom renovation costs in
-            London can vary significantly depending on the scope of the project,
-            the materials you choose, and the{" "}
-            <b className={styles.accent}>bathroom fitter</b> you hire. This
-            comprehensive guide will break down the costs you can expect in
-            2026, providing realistic estimates and helping you budget
-            effectively for your dream bathroom. All prices include labour,
-            materials and VAT.
+            Two bathrooms the same size can cost £7,000 and £19,000. The difference is usually whether the toilet moved, how much is tiled and what the old floor looked like once it came up. This guide shows what each choice adds. All prices include labour, materials and VAT.
           </p>
 
           <p className={styles.p}>
@@ -4788,11 +4760,14 @@ export const articles = [
     // The unique slug to use in the URL. It&apos;s also used to generate the canonical URL.
     slug: "how-to-choose-a-bathroom-fitter",
     // The title to display in the article page (h1). Less than 60 characters. It&apos;s also used to generate the meta title.
-    title: "How to choose your bathroom fitter/renovation company",
+    seoTitle: "How to Choose a Bathroom Fitter in London: What to Ask",
+    title: "How to choose a bathroom fitter you won't regret",
     // The description of the article to display in the article page. Up to 160 characters. It&apos;s also used to generate the meta description.
     description:
-      "Tips and trick on how to find and hire a reliable bathroom fitter or renovation company.",
+      "How to choose a bathroom fitter in London: what to ask, what a proper quote includes, and the warning signs to notice before you pay a deposit.",
     // An array of categories of the article. It&apos;s used to generate the category badges, the category filter, and more.
+    // Opening shown under the heading. Falls back to the description.
+    lead: "A bad bathroom looks fine on the day you pay for it. The leak comes later. So the time to be difficult is before you hire anyone. Here's what to ask, what a proper quote should say and when to walk away.",
     categories: [
       categories.find((category) => category.slug === categorySlugs.bathroom),
     ],
@@ -4821,34 +4796,19 @@ export const articles = [
         />
         <section>
           <h2 className={styles.h2}>
-            Dreaming of a Sparkling New Bathroom in London? Finding the Right
-            Fitter is Key!
+            What are you really hiring for?
           </h2>
 
           <p className={styles.p}>
-            A <b className={styles.accent}>bathroom renovation</b> can transform
-            your London home, adding value, comfort, and a touch of luxury. But
-            let&apos;s be honest, the thought of finding a reliable, skilled
-            bathroom fitter can be daunting. London is a vast city, and the
-            sheer number of options can feel overwhelming. This guide will walk
-            you through the process, helping you navigate the search and find
-            the perfect professional to bring your bathroom dreams to life.
+            Not tiling. Plenty of people can tile. You&apos;re hiring someone to do the parts you&apos;ll never see, properly, on a day when you&apos;re not there to check. That&apos;s hard to judge from a photo of a nice shower.
           </p>
 
           <h2 className={styles.h2}>
-            Why is Choosing the Right Bathroom Fitter So Important? (And Why
-            This Article is for You)
+            Why the wrong bathroom fitter costs so much
           </h2>
 
           <p className={styles.p}>
-            A bathroom isn&apos;t just a functional space; it&apos;s a
-            sanctuary. A poorly executed renovation can lead to endless
-            headaches, costly repairs, and a bathroom that&apos;s more
-            stress-inducing than serene. Choosing the right fitter ensures a
-            smooth process, a high-quality finish, and a bathroom you&apos;ll
-            love for years to come. This article focuses on the specific
-            challenges and opportunities of finding a bathroom fitter in London,
-            addressing your concerns and providing actionable advice.
+            Water finds every shortcut. If the waterproofing is missed, you find out through the ceiling below, and by then you&apos;re paying to take out a bathroom you&apos;ve already paid for. An hour of awkward questions now is the cheapest insurance there is.
           </p>
 
           <h2 className={styles.h2}>

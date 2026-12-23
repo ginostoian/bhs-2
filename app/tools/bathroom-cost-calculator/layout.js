@@ -1,7 +1,7 @@
 import config from "@/config";
 import { getSEOTags } from "@/libs/seo";
 
-const pageTitle = "Bathroom Cost Calculator UK 2026 | Renovation Estimator | Better Homes";
+const pageTitle = "Bathroom Cost Calculator London & UK 2026 | Better Homes";
 const pageDescription =
   "Free 2026 bathroom renovation cost estimator. Choose room, size, layout, tiling and products to see a realistic all-in price range for London and the UK.";
 

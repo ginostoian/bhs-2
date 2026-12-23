@@ -9,7 +9,9 @@ import HeroProof from "./HeroProof";
 import MobileTrust from "./MobileTrust";
 import { serviceStories } from "./serviceStories";
 import { FaqSchema, ServiceSchema } from "./Schema";
+import PageSchema from "./PageSchema";
 import { BOOKING_URL } from "@/libs/booking";
+import { SITE_URL } from "@/libs/structuredData";
 import { getPortfolioProjects } from "@/libs/portfolio-projects";
 import { ClientVoices, RecentJobs } from "./RealProof";
 const serviceKeys = {
@@ -60,7 +62,7 @@ export function ProjectCards({ projects }) {
   );
 }
 export function ProjectCTA({
-  title = "Tell us what you would love to change.",
+  title = "What's bothering you about the house?",
   service,
 }) {
   return (
@@ -72,9 +74,7 @@ export function ProjectCTA({
         </div>
         <div>
           <p className="bh-lead">
-            Whether you have drawings ready or just the beginnings of an idea,
-            we would love to hear about it. Tell us about your home and your
-            budget, and we will help you work out a sensible next step.
+            A few lines are enough. You don&apos;t need drawings or a finished plan. We&apos;ll tell you honestly what&apos;s possible, roughly what it costs and whether we&apos;re the right people for it.
           </p>
           <div className="bh-actions">
             <a className="bh-button" href={BOOKING_URL}>
@@ -129,12 +129,13 @@ export default function ServicePage({
         path={path}
         description={introduction}
       />
+      <PageSchema name={heading ?? `${name} in London`} description={introduction} path={path} mainEntity={{ "@id": `${SITE_URL}${path}#service` }} />
       <FaqSchema items={faqs} path={path} />
       <section id="overview" className="bh-wrap bh-section bh-mobile-hero">
         <div className="bh-grid-two">
           <div>
             <h1 className="bh-title">{heading ?? `${name} in London`}</h1>
-            <p className="bh-lead" style={{ fontStyle: "italic" }}>{title}</p>
+            <p className="bh-lead" style={{ fontWeight: 500, color: "#4D5B4B" }}>{title}</p>
             <p className="bh-lead">{introduction}</p>
             <MobileTrust />
             <div className="bh-actions">
@@ -145,7 +146,7 @@ export default function ServicePage({
                 Send us your brief
               </Link>
               <a className="bh-text-link" href="#costs">
-                Explore costs
+                See what it costs
               </a>
             </div>
             <HeroProof path={path} />
@@ -194,14 +195,11 @@ export default function ServicePage({
       <section className="bh-wrap bh-section" id="types">
         <div className="bh-grid-two">
           <div>
-            <p className="bh-eyebrow">Life in your finished home</p>
+            <p className="bh-eyebrow">What people worry about</p>
             <h2 className="bh-heading">{Noun} options for London homes</h2>
           </div>
           <p className="bh-lead">
-            {story?.heading ? <strong>{story.heading} </strong> : null}
-            Start with the moments you would like to make easier. We will help
-            you think through the possibilities, the space you have and what
-            feels right for your budget.
+            {story?.optionsLead}
           </p>
         </div>
         {story ? (
@@ -223,7 +221,7 @@ export default function ServicePage({
         ) : null}
         {costs.length ? (
           <h3 className="bh-heading" style={{ marginTop: 56 }}>
-            Explore your options
+            {costs[0].price || costs[0].range ? "Your options, and what each costs" : "Your options"}
           </h3>
         ) : null}
         <div className="bh-project-grid" style={{ marginTop: 40 }}>
@@ -260,9 +258,9 @@ export default function ServicePage({
             <p className="bh-eyebrow">Your quotation</p>
             <h2 className="bh-heading">What your {noun} quote includes</h2>
             <p className="bh-lead">
-              Your quote explains the work, what it costs and the choices still
-              to make. We talk it through with you, so you feel comfortable with
-              the plan before work begins.
+              Every item has its own line and its own price, and VAT is shown. So
+              is what we&apos;ve left out, because that&apos;s usually where the
+              surprises live.
             </p>
           </div>
           <ul className="bh-list">
@@ -290,34 +288,29 @@ export default function ServicePage({
           <div className="bh-grid-two">
             <article>
               <h3 style={{ fontSize: 24, marginBottom: 16 }}>
-                You need design support
+                You don&apos;t have one yet
               </h3>
               <p>
-                If your project needs an architect, we can recommend one. They
-                prepare the drawings. We help you understand what the options
-                mean for the build and your budget, and can look after the
-                conversations and follow-up questions. You choose the design and
-                approve the cost.
+                Not every job needs one. If yours does, we can recommend
+                someone. They draw it, and we tell you what each version would
+                cost to build while it&apos;s still easy to change your mind.
               </p>
             </article>
             <article>
               <h3 style={{ fontSize: 24, marginBottom: 16 }}>
-                You have your own architect
+                You already have one
               </h3>
               <p>
-                We are happy to work with them, whether your drawings are
-                underway or complete. If you wish, we can speak with them on
-                your behalf and keep the plans and building work moving
-                together. You stay informed and make the decisions that matter
-                to you.
+                Good. We&apos;ll work from their drawings and deal with them
+                directly if you&apos;d like, so you&apos;re not passing messages
+                between two people who should be talking to each other.
               </p>
             </article>
           </div>
           <p className="bh-small" style={{ marginTop: 28 }}>
-            Your architect prepares the drawings and agreed professional
-            submissions; we manage construction. Our proposal sets out the
-            coordination support you want, each appointment and the fees before
-            you commit.
+            The architect is appointed by you and is responsible for the design.
+            We&apos;re responsible for the building. Fees for both are written
+            down before you commit.
           </p>
         </div>
       </section>
@@ -327,16 +320,16 @@ export default function ServicePage({
         <ol className="bh-list">
           {[
             [
-              "Tell us what you have in mind",
-              "We listen to what you want from your home, talk through your budget and explain the next steps. You do not need every detail decided.",
+              "Tell us what's wrong",
+              "A call, then a visit. We'll say whether your budget fits what you want. If it doesn't, you'll hear it now.",
             ],
             [
-              "Make a plan you feel good about",
-              "We work through the drawings and choices with you and your design team, then agree the work, price and timing before building starts.",
+              "Agree the price",
+              "A written quote, line by line, with dates. Change it until it's right. Nothing starts until you say so.",
             ],
             [
-              "Stay informed while we build",
-              "Your project lead updates you each week and explains any decisions you need to make. We check the finishing details with you and give you a clear aftercare contact.",
+              "Get on with your life",
+              "A weekly update with photos, and the odd decision. At the end we walk round together, fix what you find and hand over the paperwork.",
             ],
           ].map(([t, b], i) => (
             <li className="bh-grid-two" key={t}>
@@ -358,8 +351,8 @@ export default function ServicePage({
             How much does a {noun} cost in London?
           </h2>
           <p className="bh-lead">
-            {range}. Our written quote lists every item, says what is included
-            and shows VAT separately, so you can compare it line by line.
+            {range}. Your own quote lists every item and shows VAT
+            separately, so you can hold it next to anybody else&apos;s.
           </p>
           {notes.length ? (
             <ul className="bh-list">
@@ -412,34 +405,13 @@ export default function ServicePage({
         <span id="why-us" />
         <div className="bh-grid-two">
           <div>
-            <p className="bh-eyebrow">Built on trust</p>
+            <p className="bh-eyebrow">After we&apos;ve gone</p>
             <h2 className="bh-heading">
               {Noun} guarantee and aftercare
             </h2>
           </div>
           <div>
-            {["/general-renovation", "/loft-conversion"].includes(path) ? <ServiceAftercare /> : <>
-            <p className="bh-lead">
-              We want you to feel looked after while we work and once you are
-              settled in. Your project lead keeps you informed, and you have a
-              clear contact for questions afterwards. Your workmanship cover is
-              matched to the work we have done and explained before you commit.
-            </p>
-            <p style={{ marginTop: 16 }}>
-              Manufacturer warranties and insurance are separate.{" "}
-              <Link className="bh-text-link" href="/our-guarantee">
-                Read about our guarantee
-              </Link>{" "}
-              and{" "}
-              <a
-                className="bh-text-link"
-                href="https://www.houzz.co.uk/pro/betterhomeslondon/better-homes"
-              >
-                read independent homeowner reviews
-              </a>
-              .
-            </p>
-            </>}
+            <ServiceAftercare />
           </div>
         </div>
       </section>
