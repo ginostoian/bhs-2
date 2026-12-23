@@ -25,7 +25,7 @@ import Link from "next/link";
 import HouseExtensionValueArticle from "./articles/HouseExtensionValueArticle";
 import CommonMistakesExtensionArticle from "./articles/CommonMistakesExtensionArticle";
 import BathroomRenovationArticle from "./articles/BathroomRenovationArticle";
-import loftStaircaseImg from "/public/assets/portfolio/mannie-e17/mannie-e17-staircase.webp";
+import loftStaircaseImg from "/public/assets/portfolio/mannie-e17/mannie-e17-stairwell.webp";
 import LoftConversionsLondonGuide from "./articles/LoftConversionsLondonGuide";
 import { loftGuideFaqs } from "./articles/loftGuideFaqs";
 import HomeRenovationCostLondon2026Article from "./articles/HomeRenovationCostLondon2026Article";
@@ -685,8 +685,8 @@ export const articles = [
     dateModified: "2026-12-23",
     image: {
       src: loftStaircaseImg,
-      urlRelative: "/assets/portfolio/mannie-e17/mannie-e17-staircase.webp",
-      alt: "New staircase up to a finished loft conversion in Walthamstow, E17",
+      urlRelative: "/assets/portfolio/mannie-e17/mannie-e17-stairwell.webp",
+      alt: "Stairwell and landing of a finished loft conversion in Walthamstow, E17",
     },
     content: <LoftConversionsLondonGuide />,
     faqs: loftGuideFaqs,

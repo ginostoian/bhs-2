@@ -135,7 +135,7 @@ export default function ServicePage({
         <div className="bh-grid-two">
           <div>
             <h1 className="bh-title">{heading ?? `${name} in London`}</h1>
-            <p className="bh-lead" style={{ fontWeight: 500, color: "#4D5B4B" }}>{title}</p>
+            <p className="bh-lead" style={{ fontWeight: 500, color: "#4D5B4B", marginBottom: 12 }}>{title}</p>
             <p className="bh-lead">{introduction}</p>
             <MobileTrust />
             <div className="bh-actions">
