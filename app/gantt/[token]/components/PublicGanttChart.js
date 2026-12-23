@@ -21,7 +21,7 @@ export default function PublicGanttChart({
     const rows = [
       ...layout.scheduled.map(
         (task) =>
-          `${task.name}  |  ${formatGanttDate(task.start)} - ${formatGanttDate(task.end)}  |  ${task.status}`,
+          `${task.name}  |  ${formatGanttDate(task.start)} - ${formatGanttDate(task.end)}  |  ${task.status}${task.estimated ? " (estimated)" : ""}`,
       ),
       ...layout.milestones.map(
         (milestone) =>

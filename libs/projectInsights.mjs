@@ -2,7 +2,8 @@ import { buildGanttLayout, utcDay } from "./ganttTimeline.mjs";
 
 export function getProjectInsights({ tasks = [], adminTasks = [], milestones = [], changes = [] }, now = new Date()) {
   const today = utcDay(now);
-  const schedule = buildGanttLayout({ tasks, milestones });
+  // "Late" must only count real dates, never estimated ones
+  const schedule = buildGanttLayout({ tasks, milestones, autoSchedule: false });
   const siteDone = tasks.filter((task) => task.status === "Done").length;
   const siteBlocked = tasks.filter((task) => task.status === "Blocked");
   const siteLate = schedule.scheduled.filter((task) => task.status !== "Done" && task.end < today);

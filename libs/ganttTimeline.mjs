@@ -77,6 +77,11 @@ export function scheduleTasks({
       start = actual || planned;
       end = completed < start ? start : completed;
       source = "actual";
+    } else if (task.status === "Done" && completed) {
+      // Only the finish was recorded, so count the duration back from it
+      start = addDays(completed, 1 - estimate);
+      end = completed;
+      source = "estimated";
     } else if (actual && task.status !== "Scheduled") {
       start = actual;
       end = addDays(start, estimate - 1);
